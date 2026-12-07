@@ -175,6 +175,19 @@ return {id:1000+i,name:g("name"),cat:g("category")||"Food",brand:g("brand")||"",
 if(mapped.length>0){products=mapped;document.getElementById('liveText').innerText="Live from Google Sheet - "+mapped.length+" products - "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
 else{document.getElementById('liveText').innerText="Sheet is empty - check your Sheet";}
 render();
+}catch(e){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";}
+  }
+try{
+document.getElementById('liveText').innerText="Updating from Google Sheet...";
+let res=await fetch(SHEET_URL+"?action=products");
+let loaded=await res.json();
+let mapped=loaded.map((r,i)=>{
+let g=(k)=>{let key=Object.keys(r).find(x=>x.toLowerCase().replace(/[^a-z]/g,"")==k);return key?r[key]:""};
+return {id:1000+i,name:g("name"),cat:g("category")||"Food",brand:g("brand")||"",price:parseInt(g("price"))||0,old:parseInt(g("oldprice"))||parseInt(g("price"))||0,market:g("market")||"",seller:g("seller")||"Seller",type:(g("type")||"small").toLowerCase(),wholesale:parseInt(g("wholesale"))||0,minOrder:g("minorder")||"",whatsapp:String(g("whatsapp")||"").replace(/\D/g,"")||OWNER_WHATSAPP,img:g("image")||g("img")||FB,desc:g("description")||g("desc")||"",tag:g("tag")||""};
+}).filter(p=>p.name && p.price>0);
+if(mapped.length>0){products=mapped;document.getElementById('liveText').innerText="Live from Google Sheet - "+mapped.length+" products - "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+else{document.getElementById('liveText').innerText="Sheet is empty - check your Sheet";}
+render();
 }catch(e){document.getElementById('liveText').innerText="ERROR: "+e.message;}
                                        }
 try{
