@@ -175,7 +175,7 @@ return {id:1000+i,name:g("name"),cat:g("category")||"Food",brand:g("brand")||"",
 if(mapped.length>0){products=mapped;document.getElementById('liveText').innerText="Live from Google Sheet - "+mapped.length+" products - "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
 else{document.getElementById('liveText').innerText="Sheet is empty - check your Sheet";}
 render();
-}catch(e){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";}
+}catch(e){document.getElementById('liveText').innerText="ERROR: "+e.message;}
                                        }
 try{
 document.getElementById('liveText').innerText="Updating from Google Sheet...";
