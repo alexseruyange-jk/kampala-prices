@@ -171,13 +171,34 @@ let defaultProducts=[
 let products=[...defaultProducts];
 let cart={};let activeCat="All";let cats=["All","Food","Electronics","Clothes","Home","Big"];
 let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,TZS:1.45,RWF:2.6,CDF:1.3,ZAR:210,NGN:2.4,INR:44,AED:1013,SAR:992,CAD:2650,AUD:2430};
+let ratesLoadedFromLive = false;
 let currNames={UGX:"Uganda Shilling",USD:"US Dollar",GBP:"British Pound",EUR:"Euro",JPY:"Japanese Yen",CNY:"Chinese Yuan",KES:"Kenya Shilling",TZS:"Tanzania Shilling",RWF:"Rwanda Franc",CDF:"Congo Franc",ZAR:"South Africa Rand",NGN:"Nigeria Naira",INR:"India Rupee",AED:"UAE Dirham",SAR:"Saudi Riyal",CAD:"Canada Dollar",AUD:"Australia Dollar"};
-function initCurrency(){
-let from=document.getElementById('convFrom');let to=document.getElementById('convTo');
-let opts=Object.keys(rates).map(c=>`<option value="${c}">${c} - ${currNames[c]}</option>`).join('');
-from.innerHTML=opts;to.innerHTML=opts;from.value="USD";to.value="UGX";
-document.getElementById('allRates').innerHTML=Object.keys(rates).map(c=>`<div><b>${c}</b> - ${currNames[c]}<br>1 ${c} = UGX ${rates[c].toLocaleString()}</div>`).join('');
-}
+async function initCurrency(){
+  // Try LIVE rates first - FREE, 0 shillings
+  try{
+    let res = await fetch("https://open.er-api.com/v6/latest/USD");
+    let data = await res.json();
+    if(data && data.rates && data.rates.UGX){
+      let ugxPerUsd = data.rates.UGX;
+      // Convert: 1 XXX = UGX ?  Formula: UGX per USD / XXX per USD
+      // open.er-api gives: 1 USD = X XXX, so 1 XXX = UGX per USD / X
+      let newRates = {UGX:1};
+      Object.keys(rates).forEach(c=>{
+        if(c==="UGX") return;
+        if(data.rates[c]) newRates[c] = ugxPerUsd / data.rates[c];
+      });
+      rates = newRates;
+      ratesLoadedFromLive = true;
+      document.getElementById('liveText').innerText = "Live Rates - Updated " + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    }
+  }catch(e){ console.log("Live rates failed, using backup rates"); }
+
+  let from=document.getElementById('convFrom');let to=document.getElementById('convTo');
+  let opts=Object.keys(rates).map(c=>`<option value="${c}">${c} - ${currNames[c]}</option>`).join('');
+  from.innerHTML=opts;to.innerHTML=opts;from.value="USD";to.value="UGX";
+  document.getElementById('allRates').innerHTML=Object.keys(rates).map(c=>`<div><b>${c}</b> - ${currNames[c]}<br>1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}</div>`).join('');
+  convert();
+                                          }
 async function loadFromSheet(){
 if(!SHEET_URL){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";return;}
 try{
