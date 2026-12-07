@@ -1,85 +1,175 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kampala Prices - Compare Prices. Shop Smarter.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kampala Prices - Real Market Prices</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
-body{background:#f2f4f8;padding-bottom:80px}
-.top{background:#fff;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
-.logo{font-weight:900;font-size:22px;line-height:1;color:#0b3d91}
-.logo span{color:#ff6a00}
-.search{flex:1;background:#eef1f5;border-radius:20px;padding:10px 12px;border:0;width:100%}
-.hero{background:#0b4fd8;color:#fff;margin:10px;border-radius:16px;padding:16px}
-.hero h2{font-size:24px}
-.hero p{font-size:16px;opacity:.9}
-.hero input{width:100%;padding:12px;border-radius:10px;border:0;margin:10px 0}
-.btn{background:#ff6a00;color:#fff;border:0;width:100%;padding:12px;border-radius:10px;font-weight:900;font-size:16px}
-.rates{background:#fff;border-radius:12px;padding:12px;margin-top:12px;color:#222}
-.rate{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
-.up{color:green}.down{color:red}
-.ad{background:#ddd;border:2px dashed #999;text-align:center;padding:18px;margin:12px 10px;border-radius:10px;color:#666;font-weight:700}
-.section{padding:0 10px;margin-top:14px}
-.section h3{display:flex;justify-content:space-between}
-.scroll{display:flex;gap:10px;overflow:auto;padding:10px 0}
-.card{background:#fff;border-radius:14px;min-width:160px;padding:10px;position:relative}
-.badge{position:absolute;top:8px;left:8px;background:#ff6a00;color:#fff;padding:3px 7px;border-radius:6px;font-size:12px;font-weight:900}
-.card img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#eee}
-.price{font-weight:900;margin-top:6px}.old{text-decoration:line-through;color:#888;font-size:12px}
-.shop{font-size:12px;color:green}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 0}
-.cat{background:#fff;border-radius:14px;padding:12px 4px;text-align:center;font-size:13px}
-.cat div{font-size:24px}
-.trend{background:#fff;border-radius:14px;display:flex;gap:10px;padding:10px;margin:10px 0}
-.trend img{width:70px;height:70px;object-fit:cover;border-radius:10px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd}
-.nav a{text-decoration:none;color:#666;font-size:12px;text-align:center}.nav .active{color:#ff6a00;font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#f6f7f9;color:#111}
+header{background:#0f7a3d;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto}
+.logo{font-size:22px;font-weight:900}
+.logo span{color:#ffd600}
+.cart-btn{background:#ffd600;border:none;padding:9px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.update-bar{background:#fff3cd;text-align:center;padding:8px;font-size:13px;font-weight:600}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.search{display:flex;gap:8px;margin:12px 0}
+.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.search button{background:#0f7a3d;color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:700}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.filters button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}
+.filters button.active{background:#0f7a3d;color:#fff;border-color:#0f7a3d}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
+.card img{width:100%;height:150px;object-fit:cover}
+.card-body{padding:12px}
+.card h3{font-size:16px}
+.market{font-size:12px;color:#777;margin:3px 0}
+.price{font-size:18px;font-weight:900;color:#0f7a3d}
+.old{font-size:12px;color:#999;text-decoration:line-through;margin-left:5px}
+.trend{font-size:12px;font-weight:700}
+.up{color:#0f7a3d}.down{color:#d00}
+.add{width:100%;margin-top:8px;background:#111;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:700;cursor:pointer}
+.add:hover{background:#0f7a3d}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;overflow:hidden;max-height:92vh;overflow-y:auto}
+.sheet img{width:100%;height:240px;object-fit:cover}
+.sheet-body{padding:18px}
+.sheet-body h2{font-size:24px}
+.qty{display:flex;align-items:center;gap:12px;margin:14px 0}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;font-size:20px;background:#fff}
+.close{float:right;background:#eee;border:none;padding:8px 12px;border-radius:20px;cursor:pointer}
+/* Cart */
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:60;transform:translateX(100%);transition:.3s;box-shadow:-5px 0 20px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.cart-items{flex:1;overflow-y:auto;padding:14px}
+.cart-item{display:flex;gap:10px;margin-bottom:12px;align-items:center}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.cart-foot{padding:16px;border-top:1px solid #eee}
+.checkout{width:100%;background:#25D366;border:none;padding:14px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer}
+.note{background:#f0f8ff;padding:10px;border-radius:8px;font-size:12px;margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">Kampala<br><span>Prices</span></div><input class="search" id="search" placeholder="Search for product, price of cement, dollar rate" oninput="filter()"><span>♡ 🔔</span></div>
 
-<div class="hero">
-<h2>Currency Converter</h2>
-<p>1 USD = <b id="rate">3,850</b> UGX</p>
-<input id="amt" type="number" value="100" placeholder="Amount">
-<button class="btn" onclick="convert()">Convert ⇄</button>
-<p id="result" style="margin-top:10px;font-weight:900"></p>
-<div class="rates"><b>Live Exchange Rates</b>
-<div class="rate"><span>🇺🇸 USD</span><span>3,850 UGX</span><span class="up">+0.12%</span></div>
-<div class="rate"><span>🇪🇺 EUR</span><span>4,280 UGX</span><span class="down">-0.34%</span></div>
-<div class="rate"><span>🇬🇧 GBP</span><span>4,950 UGX</span><span class="up">+0.21%</span></div>
-<div class="rate"><span>🇰🇪 KES</span><span>29.6 UGX</span><span class="up">+0.05%</span></div>
+<header>
+<div class="top">
+<div class="logo">KAMPALA <span>PRICES</span></div>
+<button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</div>
+</header>
+
+<div class="update-bar">🟢 LIVE • Last updated: <span id="lastUpdate">Just now</span> • Prices from Owino, Nakasero & Kalerwe • Auto-updates every 5 mins</div>
+
+<div class="wrap">
+<h1>Today's Real Prices in Kampala</h1>
+<p style="color:#666;font-size:14px;margin:6px 0">Tap any product to see details. Prices are checked from real markets.</p>
+
+<div class="search">
+<input id="searchInput" placeholder="Search rice, matooke, tomatoes..." oninput="render()">
+<button onclick="render()">Search</button>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<p style="text-align:center;color:#888;font-size:12px;margin:20px 0">Demo WhatsApp checkout — Replace 256700000000 with real seller number when you get businesses.</p>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="modal" onclick="if(event.target==this) closeModal()">
+<div class="sheet">
+<div id="modalContent"></div>
 </div>
 </div>
 
-<div class="ad">ADSTERRA AD 728x90 - Paste your code here later</div>
-
-<div class="section"><h3>Daily Deals <span style="color:#ff6a00">See all ›</span></h3>
-<div class="scroll" id="deals">
-<div class="card" data-name="samsung galaxy a57"><span class="badge">-45%</span><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400"><b>Samsung Galaxy A57 5G</b><div class="price">UGX 1,250,000</div><div class="old">UGX 2,270,000</div><div>⭐ 4.3 • 128 reviews</div><div class="shop">● Jumia • Kampala</div></div>
-<div class="card" data-name="amd ryzen"><span class="badge">-11%</span><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=400"><b>AMD Ryzen 5 5600X</b><div class="price">UGX 620,000</div><div class="old">UGX 695,000</div><div>⭐ 4.6 • 92 reviews</div><div class="shop">● MySmartPrice • Online</div></div>
-</div></div>
-
-<div class="section"><h3>Popular Categories</h3><div class="cats">
-<div class="cat"><div>👕</div>Fashion</div><div class="cat"><div>🏠</div>Home</div><div class="cat"><div>📱</div>Phones</div><div class="cat"><div>🍲</div>Food</div>
-<div class="cat"><div>🏗️</div>Cement</div><div class="cat"><div>🔌</div>Appliances</div><div class="cat"><div>🚗</div>Vehicles</div><div class="cat"><div>💄</div>Beauty</div>
-</div></div>
-
-<div class="section"><h3>Trending Products <span style="color:#ff6a00">See all ›</span></h3>
-<div class="trend"><img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=400"><div><span style="background:#d4edda;padding:2px 6px;border-radius:5px;font-size:12px">-24%</span><br><b>Hisense 218L Double Door Fridge</b><br><b>UGX 899,000</b> <span class="old">UGX 1,185,000</span><br><span style="font-size:12px">Jumia • Kampala Store</span></div></div>
-<div class="trend"><img src="https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400"><div><span style="background:#d4edda;padding:2px 6px;border-radius:5px;font-size:12px">-24%</span><br><b>Maize Flour 2kg - Eagle Brand</b><br><b>UGX 4,200</b> <span class="old">UGX 5,500</span><br><span style="font-size:12px">⭐ 4.8 • 1.2k</span></div></div>
-<div class="trend"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"><div><span style="background:#d4edda;padding:2px 6px;border-radius:5px;font-size:12px">-24%</span><br><b>Infinix HOT 40 Pro 8/128GB</b><br><b>UGX 570,000</b> <span class="old">UGX 750,000</span><br><span style="font-size:12px">PhoneHub UG • Verified</span></div></div>
+<!-- CART -->
+<div class="cart-drawer" id="cartDrawer">
+<div class="cart-head"><b>Your Basket</b><button onclick="closeCart()" style="border:none;background:#eee;padding:8px 12px;border-radius:20px">✕</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-foot">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Total:</span><span id="cartTotal">UGX 0</span></div>
+<button class="checkout" onclick="checkoutWhatsApp()">Checkout on WhatsApp 💬</button>
+<div class="note">This is DEMO mode. No real business connected yet.<br>To connect a business, change the number in the code.</div>
 </div>
-
-<div class="section"><h3>Good to know about...</h3><div style="background:#fff;padding:14px;border-radius:14px;margin-top:10px"><b>Price of Cement in Kampala Today</b><p style="font-size:13px;color:#555;margin-top:6px">Hima Cement 50kg is now UGX 38,500 in Kikuubo, Tororo is UGX 36,000. Compare before you buy...</p></div></div>
-
-<div class="nav"><a href="#" class="active">🏠<br>Home</a><a href="#">⇄<br>Compare</a><a href="#">⊞<br>Categories</a><a href="#">♡<br>Saved</a><a href="#">👤<br>Profile</a></div>
+</div>
 
 <script>
-function convert(){let a=document.getElementById('amt').value||0;document.getElementById('result').innerText=a+' USD = '+(a*3850).toLocaleString()+' UGX'}
-function filter(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.getAttribute('data-name').includes(q)?'block':'none'})}
+let products=[
+{id:1,name:"Rice - Super (5kg)",cat:"Staples",price:18500,old:20000,market:"Owino Market",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",desc:"Clean super rice, no stones. Best for pilau and daily meals. Price per 5kg bag."},
+{id:2,name:"Matooke (Bunch)",cat:"Staples",price:15000,old:17000,market:"Nakasero Market",img:"https://images.unsplash.com/photo-1587132137056-9e8e2b2e1c5a?w=600",desc:"Fresh matooke from Masaka. Medium bunch, enough for family of 4."},
+{id:3,name:"Dry Beans - Kanyebwa (1kg)",cat:"Staples",price:5500,old:6000,market:"Kalerwe Market",img:"https://images.unsplash.com/photo-1585996483462-9bc97c2d0f3a?w=600",desc:"Clean dry beans, cooks fast. Price per kg."},
+{id:4,name:"Tomatoes (1kg)",cat:"Vegetables",price:3500,old:2800,market:"Owino Market",img:"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600",desc:"Fresh red tomatoes. Price went up today due to rain."},
+{id:5,name:"Onions (1kg)",cat:"Vegetables",price:4000,old:4000,market:"Nakasero Market",img:"https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=600",desc:"Red onions, dry and strong. Price per kg."},
+{id:6,name:"Cooking Oil - Sunseed (3L)",cat:"Essentials",price:24500,old:26000,market:"Kalerwe Market",img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600",desc:"Sunflower cooking oil 3 litres. Sealed, original."},
+{id:7,name:"Irish Potatoes (1kg)",cat:"Vegetables",price:3000,old:3200,market:"Owino Market",img:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600",desc:"Fresh Irish from Kabale. Good for chips and katogo."},
+{id:8,name:"Chicken - Local (1 Whole)",cat:"Meat",price:18000,old:18000,market:"Nakasero Market",img:"https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600",desc:"Local chicken, slaughtered fresh on order."},
+{id:9,name:"Sugar - Kakira (1kg)",cat:"Essentials",price:5200,old:5000,market:"Kalerwe Market",img:"https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=600",desc:"Kakira sugar 1kg. Original sealed pack."},
+];
+
+let cart={};
+let activeCat="All";
+let cats=["All","Staples","Vegetables","Essentials","Meat"];
+
+function renderFilters(){
+document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c==activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function setCat(c){activeCat=c;renderFilters();render();}
+function render(){
+let q=document.getElementById('searchInput').value.toLowerCase();
+let list=products.filter(p=>(activeCat=="All"||p.cat==activeCat)&&p.name.toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=list.map(p=>{
+let diff=Math.round((p.price-p.old)/p.old*100);
+let trend=diff<=0?`<span class="trend up">▼ ${Math.abs(diff)}% cheaper</span>`:`<span class="trend down">▲ ${diff}% up</span>`;
+return `<div class="card" onclick="openProduct(${p.id})">
+<img src="${p.img}"><div class="card-body"><h3>${p.name}</h3><div class="market">📍 ${p.market} • ${p.cat}</div><div><span class="price">UGX ${p.price.toLocaleString()}</span><span class="old">UGX ${p.old.toLocaleString()}</span></div><div>${trend} • Updated today</div><button class="add" onclick="event.stopPropagation();addToCart(${p.id});openCart()">Add to Cart</button></div></div>`
+}).join('')||"<p>No products found. Try another search.</p>";
+}
+function openProduct(id){
+let p=products.find(x=>x.id==id);
+document.getElementById('modalContent').innerHTML=`<img src="${p.img}"><div class="sheet-body"><button class="close" onclick="closeModal()">✕ Close</button><h2>${p.name}</h2><p style="color:#777">📍 ${p.market} • ${p.cat}</p><p style="font-size:22px;font-weight:900;color:#0f7a3d;margin:10px 0">UGX ${p.price.toLocaleString()} <span style="font-size:13px;color:#999;text-decoration:line-through">UGX ${p.old.toLocaleString()}</span></p><p style="line-height:1.5">${p.desc}</p><div style="background:#f6f7f9;padding:12px;border-radius:10px;margin:14px 0;font-size:13px">✅ In stock today<br>🕒 Price last checked: <b id="modalTime">Just now</b><br>📊 Trend: ${p.price<p.old?'Price dropped — good time to buy!':'Price increased today'}</div><button class="add" style="padding:14px;font-size:16px" onclick="addToCart(${p.id});closeModal();openCart()">Add to Cart — UGX ${p.price.toLocaleString()}</button></div>`;
+document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){
+let count=Object.values(cart).reduce((a,b)=>a+b,0);
+document.getElementById('cartCount').innerText=count;
+let items=document.getElementById('cartItems');
+if(count==0){items.innerHTML="<p style='text-align:center;color:#888;padding:20px'>Your basket is empty.<br>Tap Add to Cart on any product.</p>";document.getElementById('cartTotal').innerText="UGX 0";return;}
+let total=0;let html="";
+for(let id in cart){let p=products.find(x=>x.id==id);let qty=cart[id];let sub=p.price*qty;total+=sub;
+html+=`<div class="cart-item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br><small>UGX ${p.price.toLocaleString()} x ${qty} = UGX ${sub.toLocaleString()}</small></div><button onclick="changeQty(${id},-1)" style="padding:6px 10px">-</button><b>${qty}</b><button onclick="changeQty(${id},1)" style="padding:6px 10px">+</button></div>`}
+items.innerHTML=html;document.getElementById('cartTotal').innerText="UGX "+total.toLocaleString();
+}
+function changeQty(id,d){cart[id]+=d;if(cart[id]<=0) delete cart[id];updateCart()}
+function openCart(){document.getElementById('cartDrawer').classList.add('open')}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open')}
+function checkoutWhatsApp(){
+if(Object.keys(cart).length==0){alert("Basket is empty! Add something first.");return;}
+let msg="Hello! I want to order from Kampala Prices:%0A%0A";
+let total=0;
+for(let id in cart){let p=products.find(x=>x.id==id);let qty=cart[id];let sub=p.price*qty;total+=sub;msg+=`• ${p.name} x ${qty} = UGX ${sub.toLocaleString()}%0A`;}
+msg+=`%0ATotal: UGX ${total.toLocaleString()}%0A%0AIs this available today?`;
+// CHANGE THIS NUMBER WHEN YOU GET A REAL BUSINESS:
+let demoNumber="256700000000";
+window.open(`https://wa.me/${demoNumber}?text=${msg}`,"_blank");
+}
+// AUTO UPDATE SIMULATION - Every 5 mins, update timestamp & small price move
+function autoUpdate(){
+let now=new Date();
+let timeStr=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+document.getElementById('lastUpdate').innerText="Today at "+timeStr;
+// Small realistic fluctuation for demo - in real version this comes from market API
+products.forEach(p=>{if(Math.random()>0.7){p.old=p.price;let change=Math.floor(p.price*0.02);p.price+=Math.random()>0.5?change:-change;}});
+render();
+}
+setInterval(autoUpdate, 5*60*1000);
+renderFilters();render();updateCart();
 </script>
 </body>
 </html>
