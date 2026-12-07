@@ -67,7 +67,7 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <div class="hero"><h1>Real prices.<br><span>Real sellers.</span><br>Zero overpay.</h1><p>Small sellers from Owino, Nakasero, Kikuubo + Verified Big Suppliers. Tap any product to chat and confirm today.</p><div class="hero-btns"><button class="y" onclick="setCat('Electronics')">ELECTRONICS</button><button class="w" onclick="setCat('Clothes')">CLOTHES</button><button class="w" onclick="setCat('Food')">FOOD</button><button class="w" onclick="setCat('Big')">BIG SUPPLIERS</button></div></div>
 <div class="cat-bar"><div onclick="setCat('Food')">FOOD</div><div onclick="setCat('Electronics')">ELECTRONICS</div><div onclick="setCat('Clothes')">CLOTHES</div><div onclick="setCat('Home')">HOME</div><div onclick="setCat('Big')">BIG SUPPLIERS</div></div>
 <div class="big-banner" onclick="setCat('Big')"><div><b>VERIFIED BIG SUPPLIERS</b><br><small>Mukwano, Keshwala, Kakira Sugar, BMK, Red Dot - Wholesale prices for shops, schools, restaurants</small></div><button>View Wholesale</button></div>
-<div class="curr" onclick="showPage('currency')" style="cursor:pointer"><h3>Currency Today - Tap to Convert All</h3><p style="font-size:12px;color:#666;margin:6px 0">Official rates for traders and travellers</p><div class="curr" id="homeCurrBox" onclick="showPage('currency')" style="cursor:pointer"><h3>Currency Today - Tap to Convert All</h3><p style="font-size:12px;color:#666;margin:6px 0">Official rates for traders and travellers</p><div class="curr-grid" id="homeRatesGrid"></div></div>
+<div class="curr" id="homeCurrBox" onclick="showPage('currency')" style="cursor:pointer"><h3>Currency Today - Tap to Convert All</h3><p style="font-size:12px;color:#666;margin:6px 0">Official rates for traders and travellers</p><div class="curr-grid" id="homeRatesGrid"></div></div>
 <div class="deal" onclick="openProduct(20)"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400"><div><span class="badge">SAVE 150,000</span><br><b>Hisense 32" Smart TV</b><br><span style="color:#0a6b33;font-weight:900">UGX 520,000</span> <s style="color:#999;font-size:13px">670,000</s><br><small style="color:#666">Downtown - Seller: Downtown Electronics - Tap to view</small></div></div>
 <div class="search"><input id="searchInput" placeholder="Search product, brand, seller, market... e.g. Mukwano, Keshwala, Samsung, Owino" oninput="render()"><button onclick="render()">Search</button></div>
 <div class="search-hint">Try: Mukwano - Keshwala - Kakira Sugar - Samsung - Nike - Owino - Wholesale</div>
@@ -94,7 +94,7 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <label>Type</label><select id="pType"><option value="small">Small Seller</option><option value="big">Big Supplier</option></select>
 <button onclick="submitVendorProduct()" style="background:#0a6b33">Add Product to Website</button>
 <p id="addMsg" style="font-size:13px;text-align:center;margin-top:8px"></p>
-                                                                                              </div><div class="info-box" style="margin-top:12px"><b>How it works:</b><br>1. You send your products to Kampala Prices Creator on WhatsApp<br>2. Creator checks your prices and puts you on the site<br>3. Buyers chat you directly. You keep 100% of your money.</div></div>
+</div><div class="info-box" style="margin-top:12px"><b>How it works:</b><br>1. You send your products to Kampala Prices Creator on WhatsApp<br>2. Creator checks your prices and puts you on the site<br>3. Buyers chat you directly. You keep 100% of your money.</div></div>
 <div id="page-about" class="page"><h2>About Kampala Prices</h2><p style="line-height:1.6;margin:10px 0">Know the real price before you go to market. Every product has a real seller on WhatsApp. Tap Chat Seller to confirm if it is available today. We list both small market sellers and verified big suppliers.</p><div class="info-box"><b>Contact Creator - Kampala Prices Creator:</b><br>WhatsApp: <b>0794619736</b> / +256794619736<br>Email: <b>alextakeshi88@gmail.com</b><br><br><b>Updated:</b> Every morning 9:00 AM<br><b>Markets:</b> Owino, Nakasero, Kalerwe, Kikuubo, Downtown, Namanve<br><b>Big Suppliers:</b> Mukwano, Keshwala, Kakira Sugar, BMK, Red Dot, Dembe Trading<br><b>Currencies:</b> 17 world currencies</div><button onclick="chatOwner()" style="width:100%;margin-top:12px;background:#25D366;color:#fff;border:none;padding:13px;border-radius:6px;font-weight:800;cursor:pointer">WhatsApp Kampala Prices Creator - 0794619736</button><button onclick="showPage('vendors')" style="width:100%;margin-top:8px;background:#0a6b33;color:#fff;border:none;padding:13px;border-radius:6px;font-weight:800;cursor:pointer">Are you a Vendor? Join Free</button></div>
 </div>
 <div class="bottomnav">
@@ -188,8 +188,6 @@ async function initCurrency(){
       ratesLoadedFromLive = true;
     }
   }catch(e){ console.log("Live rates failed, using backup rates"); }
-
-  
   let homeEl = document.getElementById('homeRatesGrid');
   if(homeEl){
     homeEl.innerHTML = ["USD","GBP","EUR","JPY","CNY","KES"].map(c=>{
@@ -198,21 +196,12 @@ async function initCurrency(){
       return `<div class="curr-box"><b>${c} - ${currNames[c]}</b><br><small>${label}</small><div>UGX ${val.toLocaleString()}</div></div>`;
     }).join('');
   }
-
   let from=document.getElementById('convFrom');let to=document.getElementById('convTo');
   let opts=Object.keys(rates).map(c=>`<option value="${c}">${c} - ${currNames[c]}</option>`).join('');
   from.innerHTML=opts;to.innerHTML=opts;from.value="USD";to.value="UGX";
   document.getElementById('allRates').innerHTML=Object.keys(rates).map(c=>`<div><b>${c}</b> - ${currNames[c]}<br>1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}</div>`).join('');
   convert();
-  }    }
-  }catch(e){ console.log("Live rates failed, using backup rates"); }
-
-  let from=document.getElementById('convFrom');let to=document.getElementById('convTo');
-  let opts=Object.keys(rates).map(c=>`<option value="${c}">${c} - ${currNames[c]}</option>`).join('');
-  from.innerHTML=opts;to.innerHTML=opts;from.value="USD";to.value="UGX";
-  document.getElementById('allRates').innerHTML=Object.keys(rates).map(c=>`<div><b>${c}</b> - ${currNames[c]}<br>1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}</div>`).join('');
-  convert();
-                                          }
+}
 async function loadFromSheet(){
 if(!SHEET_URL){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";return;}
 try{
@@ -227,7 +216,7 @@ if(mapped.length>0){products=mapped;document.getElementById('liveText').innerTex
 else{document.getElementById('liveText').innerText="Sheet is empty - check your Sheet";}
 render();
 }catch(e){document.getElementById('liveText').innerText="ERROR: "+e.message;}
-  }
+}
 function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav) nav.classList.add('active');window.scrollTo(0,0);if(p=='markets') renderMarkets();if(p=='currency') convert();}
 function renderMarkets(){let markets=["Owino Market","Nakasero Market","Kalerwe Market","Kikuubo","Downtown, Kampala Rd"];document.getElementById('marketList').innerHTML=markets.map(m=>{let count=products.filter(p=>p.market.includes(m.split(',')[0])).length;return `<div class="market-card" onclick="filterByMarket('${m}')"><div><b>${m}</b><br><small>${count} products - Tap to see prices</small></div><span style="font-size:20px;font-weight:900">></span></div>`}).join('');
 let bigs=["Mukwano Group","Keshwala Group","Madhvani Group - Kakira Sugar","Ugaso Sugar","BMK Group","Red Dot Distribution","Dembe Trading","Namanve Suppliers"];
@@ -241,7 +230,7 @@ let tagHtml=p.tag?`<span class="badge ${p.tag=='NEW'?'badge-new':''} ${p.tag=='V
 let wholeHtml=(p.type=='big'&&p.wholesale)?`<div class="wholesale"><b>Wholesale: UGX ${p.wholesale.toLocaleString()}</b><br>${p.minOrder||""} - For shops, schools, restaurants<br><small>Chat Creator to confirm wholesale</small></div>`:"";
 return `<div class="card ${p.type=='big'?'big':''}" onclick="openProduct(${p.id})"><img src="${p.img}" onerror="this.onerror=null;this.src='${FB}'"><div class="card-body"><div>${tagHtml}</div><h3>${p.name}</h3><div class="market">Brand: ${p.brand||""} - ${p.market} - ${p.cat}<br>Seller: ${p.seller||"Seller"} ${p.type=='big'?'- VERIFIED BIG SUPPLIER':''}</div><div class="price-row"><span class="price">UGX ${p.price.toLocaleString()}</span><span class="old">UGX ${p.old.toLocaleString()}</span></div>${wholeHtml}<div>${trend} - Today</div><div class="confirm">Confirm on WhatsApp before paying - Via Kampala Prices Creator</div><button class="add" onclick="event.stopPropagation();addToCart(${p.id});openCart()">Add to Cart</button><button class="wa-btn" onclick="event.stopPropagation();chatSeller(${p.id})">Chat Seller</button></div></div>`;
 }
-  async function submitVendorProduct(){
+async function submitVendorProduct(){
 let name=document.getElementById('pName').value.trim();
 let price=document.getElementById('pPrice').value.trim();
 if(!name||!price){alert("Please enter Product Name and Price!");return;}
@@ -252,7 +241,7 @@ document.getElementById('addMsg').innerText=" Added! Tap Refresh on Home to see 
 alert("Product added! Go to Home and tap Refresh.");
 loadFromSheet();
 }catch(e){document.getElementById('addMsg').innerText="ERROR: "+e.message;}
-  }
+}
 function renderFilters(){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c==activeCat?'active':''}" onclick="setCat('${c}')">${c=="All"?"All":c=="Big"?"BIG SUPPLIERS":c}</button>`).join('')}
 function setCat(c){activeCat=c;renderFilters();render();showPage('home')}
 function render(){
@@ -300,7 +289,6 @@ async function sendOrder(){
   const buyerWhatsApp = document.getElementById('buyerWhatsApp').value.trim();
   if(!buyer){ alert("Please enter your name"); return; }
   if(Object.keys(cart).length==0){ alert("Basket empty!"); return; }
-
   let itemsArr = [];
   let sellers = [];
   let total = 0;
@@ -311,16 +299,15 @@ async function sendOrder(){
     if(!sellers.includes(p.seller)) sellers.push(p.seller);
     total += p.price * qty;
   }
-
   await fetch(SHEET_URL, {
     method: 'POST',
     mode: 'no-cors',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({type: "order", buyer: buyer, buyerWhatsApp: buyerWhatsApp, seller: sellers.join(", "), items: itemsArr.join(", "), total: total})
   });
-
   alert("Order placed! Seller will contact you on WhatsApp.");
   cart = {}; updateCart(); closeCart();
-  }</script>
+}
+</script>
 </body>
-                               </html>
+                                                               </html>
