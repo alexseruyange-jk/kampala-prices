@@ -5,90 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kampala Prices - Real Prices, Real Sellers</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#f4f5f7;color:#111;padding-bottom:70px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f2f3f5;color:#111;padding-bottom:70px}
 header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:20}
 .top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:900;cursor:pointer}.logo span{color:#ffd600}
-.cart-btn{background:#ffd600;border:none;padding:9px 14px;border-radius:20px;font-weight:800;cursor:pointer}
-.live{background:#fff3cd;text-align:center;padding:8px;font-size:12.5px;font-weight:600}
+.logo{font-size:21px;font-weight:900;letter-spacing:.5px;cursor:pointer}.logo span{color:#ffd600}
+.cart-btn{background:#ffd600;border:none;padding:9px 14px;border-radius:4px;font-weight:800;cursor:pointer;font-size:14px}
+.live{background:#fff3cd;text-align:center;padding:8px;font-size:12.5px;font-weight:600;border-bottom:1px solid #eee}
+.live button{border:none;background:#0a6b33;color:#fff;padding:3px 10px;border-radius:20px;cursor:pointer}
 .wrap{max-width:1100px;margin:auto;padding:14px}
 .page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#0a6b33,#12a150);color:#fff;border-radius:16px;padding:18px}
-.hero h1{font-size:27px;line-height:1.1}.hero h1 span{color:#ffd600}
-.hero p{font-size:13.5px;opacity:.9;margin:8px 0 12px;line-height:1.4}
-.hero-btns{display:flex;gap:8px;flex-wrap:wrap}.hero-btns button{border:none;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.hero{background:#0a6b33;color:#fff;border-radius:8px;padding:20px}
+.hero h1{font-size:28px;line-height:1.15}.hero h1 span{color:#ffd600}
+.hero p{font-size:14px;opacity:.92;margin:10px 0 14px;line-height:1.5}
+.hero-btns{display:flex;gap:8px;flex-wrap:wrap}.hero-btns button{border:none;padding:10px 16px;border-radius:4px;font-weight:800;cursor:pointer;font-size:13px}
 .y{background:#ffd600}.w{background:#fff;color:#0a6b33}
-.cat-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.cat-icons div{background:#fff;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.05);font-size:12px;font-weight:700}
-.cat-icons div span{font-size:22px;display:block}
-.curr{background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.curr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.curr-box{background:#f6f7f9;border-radius:10px;padding:10px;text-align:center}.curr-box div{font-size:13px;color:#0a6b33;font-weight:800}
-.deal{background:#fff;border-radius:14px;padding:12px;margin:0 0 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer}
-.deal img{width:82px;height:82px;object-fit:cover;border-radius:10px}
-.badge{display:inline-block;background:#ff3b30;color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:20px;margin-bottom:4px}
+.cat-bar{display:flex;gap:0;margin:14px 0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.06);border:1px solid #eee}
+.cat-bar div{flex:1;text-align:center;padding:13px 4px;cursor:pointer;font-size:13px;font-weight:800;border-right:1px solid #eee}.cat-bar div:last-child{border-right:none}.cat-bar div.active{background:#0a6b33;color:#fff}
+.curr{background:#fff;border-radius:8px;padding:14px;margin:14px 0;box-shadow:0 1px 5px rgba(0,0,0,.06);border:1px solid #eee}
+.curr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.curr-box{background:#f6f7f9;border-radius:6px;padding:11px;text-align:center}.curr-box div{font-size:13px;color:#0a6b33;font-weight:800;margin-top:4px}
+.deal{background:#fff;border-radius:8px;padding:12px;margin:0 0 14px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 5px rgba(0,0,0,.06);border:1px solid #eee;cursor:pointer}
+.deal img{width:84px;height:84px;object-fit:cover;border-radius:6px;background:#eee}
+.badge{display:inline-block;background:#e53935;color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:3px;letter-spacing:.5px}
 .badge-new{background:#0a6b33}
-.search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#fff}.search button{background:#0a6b33;color:#fff;border:none;padding:12px 16px;border-radius:12px;font-weight:700}
-.search-hint{font-size:11px;color:#888;margin:-6px 0 8px}
+.search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:15px;background:#fff}.search button{background:#0a6b33;color:#fff;border:none;padding:12px 18px;border-radius:6px;font-weight:700;cursor:pointer}
+.search-hint{font-size:11.5px;color:#888;margin:-6px 0 8px}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.filters button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:600}.filters button.active{background:#0a6b33;color:#fff;border-color:#0a6b33}
-.sort{display:flex;gap:8px;margin:10px 0;font-size:13px;align-items:center}.sort select{padding:8px;border-radius:8px;border:1px solid #ddd}
+.sort{display:flex;gap:8px;margin:10px 0;font-size:13px;align-items:center}.sort select{padding:8px;border-radius:6px;border:1px solid #ddd}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);cursor:pointer;display:flex;flex-direction:column;position:relative}
-.card img{width:100%;height:148px;object-fit:cover;background:#eee}.card-body{padding:11px;display:flex;flex-direction:column;gap:3px;flex:1}
-.card-body h3{font-size:15px;line-height:1.2;min-height:36px}.market{font-size:12px;color:#777}
-.price-row{display:flex;align-items:baseline;gap:6px}.price{font-size:16px;font-weight:900;color:#0a6b33;white-space:nowrap}.old{font-size:12px;color:#999;text-decoration:line-through;white-space:nowrap}
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.06);border:1px solid #eee;cursor:pointer;display:flex;flex-direction:column;position:relative}
+.card img{width:100%;height:150px;object-fit:cover;background:#eee}.card-body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-body h3{font-size:15px;line-height:1.25;min-height:36px}.market{font-size:12px;color:#666;line-height:1.4}
+.price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.price{font-size:17px;font-weight:900;color:#0a6b33;white-space:nowrap}.old{font-size:12px;color:#999;text-decoration:line-through;white-space:nowrap}
 .trend{font-size:12px;font-weight:700}.up{color:#0a6b33}.down{color:#d00}
 .confirm{font-size:11px;color:#888}
-.add{margin-top:6px;width:100%;background:#111;color:#fff;border:none;padding:10px;border-radius:9px;font-weight:700;cursor:pointer}
-.wa-btn{margin-top:6px;width:100%;background:#25D366;color:#fff;border:none;padding:10px;border-radius:9px;font-weight:800;cursor:pointer}
-.market-card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.conv-box{background:#fff;border-radius:14px;padding:16px;margin:12px 0}.conv-box input,.conv-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}.conv-box button{width:100%;background:#0a6b33;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
-.curr-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.curr-list div{background:#f6f7f9;padding:10px;border-radius:10px;font-size:13px}
-.vendor-form{background:#fff;border-radius:14px;padding:16px}.vendor-form input,.vendor-form select,.vendor-form textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}.vendor-form button{width:100%;background:#25D366;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:8px 0;z-index:30}
-.bottomnav button{border:none;background:none;font-size:12px;font-weight:700;cursor:pointer;color:#666;padding:6px 10px;border-radius:10px}.bottomnav button.active{color:#0a6b33;background:#e8f5ee}
+.add{margin-top:6px;width:100%;background:#111;color:#fff;border:none;padding:11px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px}
+.wa-btn{margin-top:6px;width:100%;background:#25D366;color:#fff;border:none;padding:11px;border-radius:6px;font-weight:800;cursor:pointer;font-size:13px}
+.market-card{background:#fff;border-radius:8px;padding:16px;margin-bottom:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 5px rgba(0,0,0,.06);border:1px solid #eee}
+.conv-box{background:#fff;border-radius:8px;padding:16px;margin:12px 0;border:1px solid #eee}.conv-box input,.conv-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;margin:6px 0;font-size:15px}.conv-box button{width:100%;background:#0a6b33;color:#fff;border:none;padding:13px;border-radius:6px;font-weight:800;font-size:16px;cursor:pointer}
+.curr-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.curr-list div{background:#f6f7f9;padding:10px;border-radius:6px;font-size:13px;line-height:1.4}
+.vendor-form{background:#fff;border-radius:8px;padding:16px;border:1px solid #eee}.vendor-form input,.vendor-form select,.vendor-form textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;margin:6px 0;font-size:15px}.vendor-form button{width:100%;background:#25D366;border:none;padding:13px;border-radius:6px;font-weight:800;font-size:16px;cursor:pointer}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 0;z-index:30}
+.bottomnav button{border:none;background:none;font-size:12px;font-weight:800;cursor:pointer;color:#666;padding:6px 10px;border-radius:6px}.bottomnav button.active{color:#0a6b33;background:#e8f5ee}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}.modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto}.sheet img{width:100%;height:240px;object-fit:cover}.sheet-body{padding:18px}
+.sheet{background:#fff;width:100%;max-width:500px;border-radius:12px 12px 0 0;max-height:92vh;overflow-y:auto}.sheet img{width:100%;height:240px;object-fit:cover}.sheet-body{padding:18px}
 .cart-drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:60;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}.cart-drawer.open{transform:translateX(0)}
-.cart-head{padding:16px;display:flex;justify-content:space-between;border-bottom:1px solid #eee}.cart-items{flex:1;overflow-y:auto;padding:14px}.cart-item{display:flex;gap:10px;margin-bottom:12px;align-items:center}.cart-item img{width:58px;height:58px;object-fit:cover;border-radius:8px}
-.cart-foot{padding:16px;border-top:1px solid #eee}.checkout{width:100%;background:#25D366;border:none;padding:14px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer}
+.cart-head{padding:16px;display:flex;justify-content:space-between;border-bottom:1px solid #eee}.cart-items{flex:1;overflow-y:auto;padding:14px}.cart-item{display:flex;gap:10px;margin-bottom:12px;align-items:center}.cart-item img{width:58px;height:58px;object-fit:cover;border-radius:6px}
+.cart-foot{padding:16px;border-top:1px solid #eee}.checkout{width:100%;background:#25D366;border:none;padding:14px;border-radius:6px;font-weight:900;font-size:16px;cursor:pointer}
+.info-box{background:#fff;padding:14px;border-radius:8px;border:1px solid #eee;line-height:1.8;font-size:14px}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="logo" onclick="showPage('home')">KAMPALA <span>PRICES</span></div><button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
-<div class="live">🟢 LIVE • <span id="liveText">Today • Updated 9:00 AM • All Markets</span> • <button onclick="loadFromSheet()" style="border:none;background:#0a6b33;color:#fff;padding:3px 10px;border-radius:20px;cursor:pointer">↻ Refresh</button></div>
+<header><div class="top"><div class="logo" onclick="showPage('home')">KAMPALA <span>PRICES</span></div><button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button></div></header>
+<div class="live">LIVE <span id="liveText">Today - Updated 9:00 AM - All Markets</span> <button onclick="loadFromSheet()">Refresh</button></div>
 <div class="wrap">
 <div id="page-home" class="page active">
-<div class="hero"><h1>Real prices.<br><span>Real sellers.</span><br>Zero overpay.</h1><p>Every price from a real seller. Tap any product → Chat seller to confirm today.</p><div class="hero-btns"><button class="y" onclick="setCat('Electronics')">⚡ Electronics</button><button class="w" onclick="setCat('Clothes')">👕 Clothes</button><button class="w" onclick="setCat('Food')">🍚 Food</button><button class="w" onclick="showPage('currency')">💱 Currency</button></div></div>
-<div class="cat-icons">
-<div onclick="setCat('Food')"><span>🍚</span>Food</div>
-<div onclick="setCat('Electronics')"><span>⚡</span>Electronics</div>
-<div onclick="setCat('Clothes')"><span>👕</span>Clothes</div>
-<div onclick="setCat('Home')"><span>🏠</span>Home</div>
-</div>
-<div class="curr" onclick="showPage('currency')" style="cursor:pointer"><h3>💱 Currency Today — Tap to Convert All →</h3><div class="curr-grid"><div class="curr-box"><b>🇺🇸 USD</b><br><small>1 $ =</small><div>UGX 3,720</div></div><div class="curr-box"><b>🇬🇧 GBP</b><br><small>1 £ =</small><div>UGX 4,680</div></div><div class="curr-box"><b>🇪🇺 EUR</b><br><small>1 € =</small><div>UGX 4,020</div></div><div class="curr-box"><b>🇯🇵 JPY</b><br><small>100 ¥ =</small><div>UGX 2,480</div></div><div class="curr-box"><b>🇨🇳 CNY</b><br><small>1 ¥ =</small><div>UGX 515</div></div><div class="curr-box"><b>🇰🇪 KES</b><br><small>1 KSh =</small><div>UGX 28.5</div></div></div></div>
-<div class="deal" onclick="openProduct(20)"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400"><div><span class="badge">🔥 HOT - SAVE 150,000</span><br><b>Hisense 32" Smart TV</b><br><span style="color:#0a6b33;font-weight:900">UGX 520,000</span> <s style="color:#999;font-size:13px">670,000</s><br><small style="color:#666">Downtown • Seller: Alex Electronics • Tap →</small></div></div>
+<div class="hero"><h1>Real prices.<br><span>Real sellers.</span><br>Zero overpay.</h1><p>Every price from a real seller. Tap any product to chat seller and confirm today.</p><div class="hero-btns"><button class="y" onclick="setCat('Electronics')">ELECTRONICS</button><button class="w" onclick="setCat('Clothes')">CLOTHES</button><button class="w" onclick="setCat('Food')">FOOD</button><button class="w" onclick="showPage('currency')">CURRENCY</button></div></div>
+<div class="cat-bar"><div onclick="setCat('Food')">FOOD</div><div onclick="setCat('Electronics')">ELECTRONICS</div><div onclick="setCat('Clothes')">CLOTHES</div><div onclick="setCat('Home')">HOME</div></div>
+<div class="curr" onclick="showPage('currency')" style="cursor:pointer"><h3>Currency Today - Tap to Convert All</h3><p style="font-size:12px;color:#666;margin:6px 0">Official rates for traders and travellers</p><div class="curr-grid"><div class="curr-box"><b>USD - US Dollar</b><br><small>1 USD =</small><div>UGX 3,720</div></div><div class="curr-box"><b>GBP - British Pound</b><br><small>1 GBP =</small><div>UGX 4,680</div></div><div class="curr-box"><b>EUR - Euro</b><br><small>1 EUR =</small><div>UGX 4,020</div></div><div class="curr-box"><b>JPY - Japanese Yen</b><br><small>100 JPY =</small><div>UGX 2,480</div></div><div class="curr-box"><b>CNY - Chinese Yuan</b><br><small>1 CNY =</small><div>UGX 515</div></div><div class="curr-box"><b>KES - Kenya Shilling</b><br><small>1 KES =</small><div>UGX 28.5</div></div></div></div>
+<div class="deal" onclick="openProduct(20)"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400"><div><span class="badge">SAVE 150,000</span><br><b>Hisense 32" Smart TV</b><br><span style="color:#0a6b33;font-weight:900">UGX 520,000</span> <s style="color:#999;font-size:13px">670,000</s><br><small style="color:#666">Downtown - Seller: Alex Electronics - Tap to view</small></div></div>
 <div class="search"><input id="searchInput" placeholder="Search product, brand, seller, market... e.g. Samsung, Owino, Nike" oninput="render()"><button onclick="render()">Search</button></div>
-<div class="search-hint">Try: Samsung • Hisense • Nike • Owino • Alex Electronics • Rice • TV</div>
+<div class="search-hint">Try: Samsung - Hisense - Nike - Owino - Alex Electronics - Rice - TV</div>
 <div class="filters" id="filters"></div>
 <div class="sort"><span>Sort:</span><select id="sortSel" onchange="render()"><option value="pop">Most Popular</option><option value="cheap">Cheapest First</option><option value="drop">Biggest Price Drop</option></select><span style="margin-left:auto;color:#777" id="countLabel"></span></div>
 <div class="grid" id="grid"></div>
-<p style="text-align:center;color:#888;font-size:12px;margin:16px 0">Prices are starting prices. Always confirm with seller on WhatsApp before paying.<br>Questions? WhatsApp <b>0794619736</b> • Email <b>alextakeshi88@gmail.com</b></p>
+<p style="text-align:center;color:#888;font-size:12px;margin:16px 0;line-height:1.5">Prices are starting prices. Always confirm with seller on WhatsApp before paying.<br>Questions? WhatsApp 0794619736 - Email alextakeshi88@gmail.com</p>
 </div>
-<div id="page-markets" class="page"><h2>🏪 Markets in Kampala</h2><p style="color:#666;font-size:14px;margin-bottom:12px">Tap a market to see ONLY its prices.</p><div id="marketList"></div></div>
-<div id="page-currency" class="page"><h2>💱 International Currency Converter</h2><p style="color:#666;font-size:14px">Convert ANY currency to ANY currency. For traders, travellers, importers.</p><div class="conv-box"><label>Amount</label><input id="convAmount" type="number" value="100" oninput="convert()"><label>From</label><select id="convFrom" onchange="convert()"></select><label>To</label><select id="convTo" onchange="convert()"></select><div id="convResult" style="background:#e8f5ee;padding:14px;border-radius:10px;margin:12px 0;font-size:18px;font-weight:900;text-align:center">100 USD = UGX 372,000</div><button onclick="convert()">Convert Now</button></div><h3 style="margin:10px 0">All Rates — 1 Unit = UGX</h3><div class="curr-list" id="allRates"></div><button onclick="showPage('home')" style="width:100%;margin-top:12px;padding:13px;border:none;border-radius:10px;font-weight:800;background:#ffd600;cursor:pointer">← Back to Prices</button></div>
-<div id="page-vendors" class="page"><h2>🤝 For Vendors - Join Us</h2><p style="color:#666;font-size:14px;margin:6px 0 12px">Sell more! Put your shop on Kampala Prices for FREE.</p><div class="vendor-form"><label>Your Name</label><input id="vName" placeholder="e.g. Mama Nakitto"><label>Shop / Market</label><select id="vMarket"><option>Owino Market</option><option>Nakasero Market</option><option>Kalerwe Market</option><option>Kikuubo</option><option>Downtown</option><option>Other</option></select><label>WhatsApp Number</label><input id="vPhone" placeholder="e.g. 0772123456"><label>What do you sell?</label><textarea id="vProducts" placeholder="e.g. Rice 18,500, Beans 5,500..."></textarea><button onclick="joinVendor()">Join on WhatsApp →</button><p style="font-size:12px;color:#888;text-align:center;margin-top:8px">Joins go to Kampala Prices owner: 0794619736 • alextakeshi88@gmail.com</p></div></div>
-<div id="page-about" class="page"><h2>About Kampala Prices</h2><p style="line-height:1.6;margin:10px 0">Know the real price before you go to market. Every product has a real seller on WhatsApp. Tap "Chat Seller" to confirm if it's available today.</p><div style="background:#fff;padding:14px;border-radius:12px;line-height:1.8"><b>📞 Contact Owner - Alex:</b><br>WhatsApp: <b>0794619736</b> / +256794619736<br>Email: <b>alextakeshi88@gmail.com</b><br><br><b>🕒 Updated:</b> Every morning 9:00 AM<br><b>📍 Markets:</b> Owino, Nakasero, Kalerwe, Kikuubo, Downtown<br><b>💱 Currencies:</b> 17 world currencies</div><button onclick="chatOwner()" style="width:100%;margin-top:12px;background:#25D366;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer">💬 WhatsApp Alex — 0794619736</button><button onclick="showPage('vendors')" style="width:100%;margin-top:8px;background:#0a6b33;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer">Are you a Vendor? Join Free →</button></div>
+<div id="page-markets" class="page"><h2>Markets in Kampala</h2><p style="color:#666;font-size:14px;margin:8px 0 12px">Tap a market to see only its prices.</p><div id="marketList"></div></div>
+<div id="page-currency" class="page"><h2>International Currency Converter</h2><p style="color:#666;font-size:14px">Convert any currency to any currency. For traders, travellers, importers.</p><div class="conv-box"><label>Amount</label><input id="convAmount" type="number" value="100" oninput="convert()"><label>From</label><select id="convFrom" onchange="convert()"></select><label>To</label><select id="convTo" onchange="convert()"></select><div id="convResult" style="background:#e8f5ee;padding:14px;border-radius:6px;margin:12px 0;font-size:18px;font-weight:900;text-align:center">100 USD = UGX 372,000</div><button onclick="convert()">Convert Now</button></div><h3 style="margin:10px 0">All Rates - 1 Unit = UGX</h3><div class="curr-list" id="allRates"></div><button onclick="showPage('home')" style="width:100%;margin-top:12px;padding:13px;border:none;border-radius:6px;font-weight:800;background:#ffd600;cursor:pointer">Back to Prices</button></div>
+<div id="page-vendors" class="page"><h2>For Vendors - Join Us</h2><p style="color:#666;font-size:14px;margin:8px 0 12px">Sell more. Put your shop on Kampala Prices for FREE. Talk directly to Alex, no group, no middleman.</p><div class="vendor-form"><label>Your Name</label><input id="vName" placeholder="e.g. Mama Nakitto"><label>Shop / Market</label><select id="vMarket"><option>Owino Market</option><option>Nakasero Market</option><option>Kalerwe Market</option><option>Kikuubo</option><option>Downtown</option><option>Other</option></select><label>WhatsApp Number</label><input id="vPhone" placeholder="e.g. 0772123456"><label>What do you sell?</label><textarea id="vProducts" placeholder="e.g. Rice 18,500, Beans 5,500..."></textarea><button onclick="joinVendor()">Message Alex Directly on WhatsApp</button><p style="font-size:12px;color:#888;text-align:center;margin-top:10px;line-height:1.5">Your message goes directly and privately to the owner: 0794619736<br>Email: alextakeshi88@gmail.com - No group, no public channel.</p></div><div class="info-box" style="margin-top:12px"><b>How it works:</b><br>1. You send your products to Alex on WhatsApp<br>2. Alex checks your prices and puts you on the site<br>3. Buyers chat you directly. You keep 100% of your money.</div></div>
+<div id="page-about" class="page"><h2>About Kampala Prices</h2><p style="line-height:1.6;margin:10px 0">Know the real price before you go to market. Every product has a real seller on WhatsApp. Tap Chat Seller to confirm if it is available today.</p><div class="info-box"><b>Contact Owner - Alex:</b><br>WhatsApp: <b>0794619736</b> / +256794619736<br>Email: <b>alextakeshi88@gmail.com</b><br><br><b>Updated:</b> Every morning 9:00 AM<br><b>Markets:</b> Owino, Nakasero, Kalerwe, Kikuubo, Downtown<br><b>Currencies:</b> 17 world currencies</div><button onclick="chatOwner()" style="width:100%;margin-top:12px;background:#25D366;color:#fff;border:none;padding:13px;border-radius:6px;font-weight:800;cursor:pointer">WhatsApp Alex - 0794619736</button><button onclick="showPage('vendors')" style="width:100%;margin-top:8px;background:#0a6b33;color:#fff;border:none;padding:13px;border-radius:6px;font-weight:800;cursor:pointer">Are you a Vendor? Join Free</button></div>
 </div>
 <div class="bottomnav">
-<button id="nav-home" class="active" onclick="showPage('home')">🏠<br>Home</button>
-<button id="nav-markets" onclick="showPage('markets')">🏪<br>Markets</button>
-<button id="nav-currency" onclick="showPage('currency')">💱<br>Currency</button>
-<button id="nav-vendors" onclick="showPage('vendors')">🤝<br>Vendors</button>
-<button id="nav-about" onclick="showPage('about')">ℹ️<br>About</button>
+<button id="nav-home" class="active" onclick="showPage('home')">HOME</button>
+<button id="nav-markets" onclick="showPage('markets')">MARKETS</button>
+<button id="nav-currency" onclick="showPage('currency')">CURRENCY</button>
+<button id="nav-vendors" onclick="showPage('vendors')">VENDORS</button>
+<button id="nav-about" onclick="showPage('about')">ABOUT</button>
 </div>
 <div class="modal" id="modal" onclick="if(event.target==this) closeModal()"><div class="sheet"><div id="modalContent"></div></div></div>
-<div class="cart-drawer" id="cartDrawer"><div class="cart-head"><b>Your Basket</b><button onclick="closeCart()" style="border:none;background:#eee;padding:8px 12px;border-radius:20px">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-foot"><div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Total:</span><span id="cartTotal">UGX 0</span></div><p style="font-size:12px;color:#888;margin:6px 0">Delivery: Discuss on WhatsApp with seller.</p><button class="checkout" onclick="checkoutWhatsApp()">Checkout on WhatsApp 💬</button><button onclick="closeCart();showPage('home')" style="width:100%;margin-top:8px;background:#eee;border:none;padding:10px;border-radius:10px;font-weight:700;cursor:pointer">Continue Shopping</button></div></div>
+<div class="cart-drawer" id="cartDrawer"><div class="cart-head"><b>Your Basket</b><button onclick="closeCart()" style="border:none;background:#eee;padding:8px 12px;border-radius:20px">Close</button></div><div class="cart-items" id="cartItems"></div><div class="cart-foot"><div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Total:</span><span id="cartTotal">UGX 0</span></div><p style="font-size:12px;color:#888;margin:6px 0">Delivery: Discuss on WhatsApp with seller.</p><button class="checkout" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button><button onclick="closeCart();showPage('home')" style="width:100%;margin-top:8px;background:#eee;border:none;padding:10px;border-radius:6px;font-weight:700;cursor:pointer">Continue Shopping</button></div></div>
 <script>
 const SHEET_URL = "";
 const OWNER_WHATSAPP = "256794619736";
@@ -144,41 +140,39 @@ let products=[...defaultProducts];
 let cart={};let activeCat="All";let cats=["All","Food","Electronics","Clothes","Home"];
 let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,TZS:1.45,RWF:2.6,CDF:1.3,ZAR:210,NGN:2.4,INR:44,AED:1013,SAR:992,CAD:2650,AUD:2430};
 let currNames={UGX:"Uganda Shilling",USD:"US Dollar",GBP:"British Pound",EUR:"Euro",JPY:"Japanese Yen",CNY:"Chinese Yuan",KES:"Kenya Shilling",TZS:"Tanzania Shilling",RWF:"Rwanda Franc",CDF:"Congo Franc",ZAR:"South Africa Rand",NGN:"Nigeria Naira",INR:"India Rupee",AED:"UAE Dirham",SAR:"Saudi Riyal",CAD:"Canada Dollar",AUD:"Australia Dollar"};
-let currFlags={UGX:"🇺🇬",USD:"🇺🇸",GBP:"🇬🇧",EUR:"🇪🇺",JPY:"🇯🇵",CNY:"🇨🇳",KES:"🇰🇪",TZS:"🇹🇿",RWF:"🇷🇼",CDF:"🇨🇩",ZAR:"🇿🇦",NGN:"🇳🇬",INR:"🇮🇳",AED:"🇦🇪",SAR:"🇸🇦",CAD:"🇨🇦",AUD:"🇦🇺"};
 function initCurrency(){
 let from=document.getElementById('convFrom');let to=document.getElementById('convTo');
-let opts=Object.keys(rates).map(c=>`<option value="${c}">${currFlags[c]} ${c} - ${currNames[c]}</option>`).join('');
+let opts=Object.keys(rates).map(c=>`<option value="${c}">${c} - ${currNames[c]}</option>`).join('');
 from.innerHTML=opts;to.innerHTML=opts;from.value="USD";to.value="UGX";
-document.getElementById('allRates').innerHTML=Object.keys(rates).map(c=>`<div>${currFlags[c]} <b>${c}</b> - ${currNames[c]}<br>1 ${c} = UGX ${rates[c].toLocaleString()}</div>`).join('');
+document.getElementById('allRates').innerHTML=Object.keys(rates).map(c=>`<div><b>${c}</b> - ${currNames[c]}<br>1 ${c} = UGX ${rates[c].toLocaleString()}</div>`).join('');
 }
 async function loadFromSheet(){
-if(!SHEET_URL){document.getElementById('liveText').innerText="Today • Updated 9:00 AM • All Markets";return;}
+if(!SHEET_URL){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";return;}
 try{
 document.getElementById('liveText').innerText="Updating from Google Sheet...";
 let res=await fetch(SHEET_URL);let text=await res.text();
 let lines=text.trim().split("\n").slice(1);
 let loaded=lines.map((line,i)=>{let c=line.split(",").map(s=>s.trim().replace(/^"|"$/g,""));return {id:100+i,name:c[0],cat:c[1],brand:c[2]||"",price:parseInt(c[3])||0,old:parseInt(c[4])||0,market:c[5],seller:c[6]||"Seller",whatsapp:(c[7]||"").replace(/\D/g,"")||OWNER_WHATSAPP,img:c[8]||FB,desc:c[9]||"",tag:c[10]||""};}).filter(p=>p.name && p.price>0);
-if(loaded.length>0){products=loaded;document.getElementById('liveText').innerText="Live from Google Sheet • "+loaded.length+" products • "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+if(loaded.length>0){products=loaded;document.getElementById('liveText').innerText="Live from Google Sheet - "+loaded.length+" products - "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
 render();
-}catch(e){document.getElementById('liveText').innerText="Today • Updated 9:00 AM • All Markets";}
+}catch(e){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";}
 }
 function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav) nav.classList.add('active');window.scrollTo(0,0);if(p=='markets') renderMarkets();if(p=='currency') convert();}
-function renderMarkets(){let markets=["Owino Market","Nakasero Market","Kalerwe Market","Kikuubo","Downtown, Kampala Rd"];document.getElementById('marketList').innerHTML=markets.map(m=>{let count=products.filter(p=>p.market.includes(m.split(',')[0])).length;return `<div class="market-card" onclick="filterByMarket('${m}')"><div><b>${m}</b><br><small>${count} products • Tap to see prices →</small></div><span style="font-size:24px">→</span></div>`}).join('')}
-function filterByMarket(m){showPage('home');document.getElementById('searchInput').value="";let filtered=products.filter(p=>p.market.includes(m.split(',')[0]));document.getElementById('grid').innerHTML=`<div style="grid-column:1/-1;background:#e8f5ee;padding:10px;border-radius:10px;font-weight:700">Showing ${filtered.length} items from ${m} <button onclick="render()" style="float:right;border:none;background:#fff;padding:4px 10px;border-radius:20px;cursor:pointer">✕ Clear</button></div>`+filtered.map(p=>cardHTML(p)).join('');document.getElementById('countLabel').innerText=filtered.length+" items";}
+function renderMarkets(){let markets=["Owino Market","Nakasero Market","Kalerwe Market","Kikuubo","Downtown, Kampala Rd"];document.getElementById('marketList').innerHTML=markets.map(m=>{let count=products.filter(p=>p.market.includes(m.split(',')[0])).length;return `<div class="market-card" onclick="filterByMarket('${m}')"><div><b>${m}</b><br><small>${count} products - Tap to see prices</small></div><span style="font-size:20px;font-weight:900">></span></div>`}).join('')}
+function filterByMarket(m){showPage('home');document.getElementById('searchInput').value="";let filtered=products.filter(p=>p.market.includes(m.split(',')[0]));document.getElementById('grid').innerHTML=`<div style="grid-column:1/-1;background:#e8f5ee;padding:10px;border-radius:6px;font-weight:700">Showing ${filtered.length} items from ${m} <button onclick="render()" style="float:right;border:none;background:#fff;padding:4px 10px;border-radius:20px;cursor:pointer">Clear</button></div>`+filtered.map(p=>cardHTML(p)).join('');document.getElementById('countLabel').innerText=filtered.length+" items";}
 function cardHTML(p){
 let diff=Math.round((p.price-p.old)/p.old*100);
-let trend=diff<=0?`<span class="trend up">▼ ${Math.abs(diff)}% cheaper</span>`:`<span class="trend down">▲ ${diff}% up</span>`;
-let tagHtml=p.tag?`<span class="badge ${p.tag=='NEW'?'badge-new':''}">${p.tag=='HOT'?'🔥 HOT':p.tag=='NEW'?'✨ NEW':p.tag}</span> `:"";
-return `<div class="card" onclick="openProduct(${p.id})"><img src="${p.img}" onerror="this.onerror=null;this.src='${FB}'"><div class="card-body"><div>${tagHtml}</div><h3>${p.name}</h3><div class="market">🏷️ ${p.brand||""} • 📍 ${p.market} • ${p.cat}<br>👤 ${p.seller||"Seller"}</div><div class="price-row"><span class="price">UGX ${p.price.toLocaleString()}</span><span class="old">UGX ${p.old.toLocaleString()}</span></div><div>${trend} • Today</div><div class="confirm">Confirm on WhatsApp before paying</div><button class="add" onclick="event.stopPropagation();addToCart(${p.id});openCart()">Add to Cart</button><button class="wa-btn" onclick="event.stopPropagation();chatSeller(${p.id})">💬 Chat Seller</button></div></div>`;
+let trend=diff<=0?`<span class="trend up">${Math.abs(diff)}% cheaper</span>`:`<span class="trend down">${diff}% up</span>`;
+let tagHtml=p.tag?`<span class="badge ${p.tag=='NEW'?'badge-new':''}">${p.tag}</span> `:"";
+return `<div class="card" onclick="openProduct(${p.id})"><img src="${p.img}" onerror="this.onerror=null;this.src='${FB}'"><div class="card-body"><div>${tagHtml}</div><h3>${p.name}</h3><div class="market">Brand: ${p.brand||""} - ${p.market} - ${p.cat}<br>Seller: ${p.seller||"Seller"}</div><div class="price-row"><span class="price">UGX ${p.price.toLocaleString()}</span><span class="old">UGX ${p.old.toLocaleString()}</span></div><div>${trend} - Today</div><div class="confirm">Confirm on WhatsApp before paying</div><button class="add" onclick="event.stopPropagation();addToCart(${p.id});openCart()">Add to Cart</button><button class="wa-btn" onclick="event.stopPropagation();chatSeller(${p.id})">Chat Seller</button></div></div>`;
 }
-function renderFilters(){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c==activeCat?'active':''}" onclick="setCat('${c}')">${c=="All"?"✨ All":c=="Food"?"🍚 Food":c=="Electronics"?"⚡ Electronics":c=="Clothes"?"👕 Clothes":"🏠 Home"}</button>`).join('')}
+function renderFilters(){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c==activeCat?'active':''}" onclick="setCat('${c}')">${c=="All"?"All":c}</button>`).join('')}
 function setCat(c){activeCat=c;renderFilters();render();showPage('home')}
 function render(){
 let q=document.getElementById('searchInput').value.toLowerCase().trim();let sort=document.getElementById('sortSel').value;
 let list=products.filter(p=>{
 if(activeCat!="All" && p.cat!=activeCat) return false;
 if(!q) return true;
-// MULTI-SEARCH: product, brand, seller, category, market
 let hay=`${p.name} ${p.brand||""} ${p.seller||""} ${p.cat} ${p.market} ${p.desc||""}`.toLowerCase();
 return hay.includes(q);
 });
@@ -195,10 +189,10 @@ document.getElementById('convResult').innerText=`${amt.toLocaleString()} ${from}
 function chatOwner(){window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent("Hello Alex! I have a question about Kampala Prices.")}`,"_blank");}
 function joinVendor(){let n=document.getElementById('vName').value||"Vendor";let m=document.getElementById('vMarket').value;let ph=document.getElementById('vPhone').value||"";let pr=document.getElementById('vProducts').value||"";if(!ph){alert("Please enter your WhatsApp number first!");return;}let msg=`Hello Alex! I want to join Kampala Prices as a vendor.%0A%0AName: ${n}%0AMarket: ${m}%0AWhatsApp: ${ph}%0AI sell: ${pr}`;window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`,"_blank");}
 function chatSeller(id){let p=products.find(x=>x.id==id);let num=(p.whatsapp||OWNER_WHATSAPP).replace(/\D/g,"");let msg=`Hello ${p.seller||"Seller"}! I saw ${p.name} (${p.brand||""}) on Kampala Prices for UGX ${p.price.toLocaleString()}. Is it available today?`;window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,"_blank");}
-function openProduct(id){let p=products.find(x=>x.id==id);document.getElementById('modalContent').innerHTML=`<img src="${p.img}" onerror="this.src='${FB}'"><div class="sheet-body"><button onclick="closeModal()" style="float:right;background:#eee;border:none;padding:8px 12px;border-radius:20px">✕ Close</button><h2>${p.name}</h2><p style="color:#777">🏷️ Brand: ${p.brand||""}<br>📍 ${p.market} • ${p.cat}<br>👤 Seller: <b>${p.seller||"Seller"}</b></p><p style="font-size:22px;font-weight:900;color:#0a6b33;margin:10px 0">UGX ${p.price.toLocaleString()} <s style="font-size:13px;color:#999">UGX ${p.old.toLocaleString()}</s></p><p style="line-height:1.5">${p.desc}</p><p style="font-size:12px;color:#888">Starting price — Confirm on WhatsApp before paying.</p><div style="background:#f6f7f9;padding:12px;border-radius:10px;margin:14px 0;font-size:13px">✅ Listed today<br>🕒 Updated: <b>Today 9:00 AM</b><br>💬 Seller replies on WhatsApp</div><button class="wa-btn" style="padding:14px;font-size:16px" onclick="chatSeller(${p.id})">💬 Chat Seller on WhatsApp</button><button class="add" style="padding:14px;font-size:16px;margin-top:8px" onclick="addToCart(${p.id});closeModal();openCart()">Add to Cart — UGX ${p.price.toLocaleString()}</button></div>`;document.getElementById('modal').classList.add('open');}
+function openProduct(id){let p=products.find(x=>x.id==id);document.getElementById('modalContent').innerHTML=`<img src="${p.img}" onerror="this.src='${FB}'"><div class="sheet-body"><button onclick="closeModal()" style="float:right;background:#eee;border:none;padding:8px 12px;border-radius:20px">Close</button><h2>${p.name}</h2><p style="color:#666">Brand: ${p.brand||""}<br>${p.market} - ${p.cat}<br>Seller: <b>${p.seller||"Seller"}</b></p><p style="font-size:22px;font-weight:900;color:#0a6b33;margin:10px 0">UGX ${p.price.toLocaleString()} <s style="font-size:13px;color:#999">UGX ${p.old.toLocaleString()}</s></p><p style="line-height:1.5">${p.desc}</p><p style="font-size:12px;color:#888">Starting price - Confirm on WhatsApp before paying.</p><div style="background:#f6f7f9;padding:12px;border-radius:6px;margin:14px 0;font-size:13px">Listed today<br>Updated: <b>Today 9:00 AM</b><br>Seller replies on WhatsApp</div><button class="wa-btn" style="padding:14px;font-size:16px" onclick="chatSeller(${p.id})">Chat Seller on WhatsApp</button><button class="add" style="padding:14px;font-size:16px;margin-top:8px" onclick="addToCart(${p.id});closeModal();openCart()">Add to Cart - UGX ${p.price.toLocaleString()}</button></div>`;document.getElementById('modal').classList.add('open');}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
-function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').innerText=count;let items=document.getElementById('cartItems');if(count==0){items.innerHTML="<p style='text-align:center;color:#888;padding:20px'>Basket empty.</p>";document.getElementById('cartTotal').innerText="UGX 0";return;}let total=0;let html="";for(let id in cart){let p=products.find(x=>x.id==id);let qty=cart[id];let sub=p.price*qty;total+=sub;html+=`<div class="cart-item"><img src="${p.img}" onerror="this.src='${FB}'"><div style="flex:1"><b>${p.name}</b><br><small>UGX ${p.price.toLocaleString()} x ${qty} = UGX ${sub.toLocaleString()}</small><br><small>👤 ${p.seller||""}</small></div><button onclick="changeQty(${id},-1)">-</button><b>${qty}</b><button onclick="changeQty(${id},1)">+</button></div>`}items.innerHTML=html;document.getElementById('cartTotal').innerText="UGX "+total.toLocaleString();}
+function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').innerText=count;let items=document.getElementById('cartItems');if(count==0){items.innerHTML="<p style='text-align:center;color:#888;padding:20px'>Basket empty.</p>";document.getElementById('cartTotal').innerText="UGX 0";return;}let total=0;let html="";for(let id in cart){let p=products.find(x=>x.id==id);let qty=cart[id];let sub=p.price*qty;total+=sub;html+=`<div class="cart-item"><img src="${p.img}" onerror="this.src='${FB}'"><div style="flex:1"><b>${p.name}</b><br><small>UGX ${p.price.toLocaleString()} x ${qty} = UGX ${sub.toLocaleString()}</small><br><small>Seller: ${p.seller||""}</small></div><button onclick="changeQty(${id},-1)">-</button><b>${qty}</b><button onclick="changeQty(${id},1)">+</button></div>`}items.innerHTML=html;document.getElementById('cartTotal').innerText="UGX "+total.toLocaleString();}
 function changeQty(id,d){cart[id]+=d;if(cart[id]<=0) delete cart[id];updateCart()}
 function openCart(){document.getElementById('cartDrawer').classList.add('open')}
 function closeCart(){document.getElementById('cartDrawer').classList.remove('open')}
@@ -213,4 +207,4 @@ else{alert(`You have items from ${sellers.length} different sellers. We will ope
 renderFilters();render();updateCart();initCurrency();convert();loadFromSheet();
 </script>
 </body>
-  </html>
+                              </html>
