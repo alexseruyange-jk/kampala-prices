@@ -174,14 +174,12 @@ let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,TZS:1.45,R
 let ratesLoadedFromLive = false;
 let currNames={UGX:"Uganda Shilling",USD:"US Dollar",GBP:"British Pound",EUR:"Euro",JPY:"Japanese Yen",CNY:"Chinese Yuan",KES:"Kenya Shilling",TZS:"Tanzania Shilling",RWF:"Rwanda Franc",CDF:"Congo Franc",ZAR:"South Africa Rand",NGN:"Nigeria Naira",INR:"India Rupee",AED:"UAE Dirham",SAR:"Saudi Riyal",CAD:"Canada Dollar",AUD:"Australia Dollar"};
 async function initCurrency(){
-  // Try LIVE rates first - FREE, 0 shillings
   try{
     let res = await fetch("https://open.er-api.com/v6/latest/USD");
     let data = await res.json();
     if(data && data.rates && data.rates.UGX){
       let ugxPerUsd = data.rates.UGX;
-      // Convert: 1 XXX = UGX ?  Formula: UGX per USD / XXX per USD
-      // open.er-api gives: 1 USD = X XXX, so 1 XXX = UGX per USD / X
+      
       let newRates = {UGX:1};
       Object.keys(rates).forEach(c=>{
         if(c==="UGX") return;
