@@ -179,7 +179,6 @@ async function initCurrency(){
     let data = await res.json();
     if(data && data.rates && data.rates.UGX){
       let ugxPerUsd = data.rates.UGX;
-      
       let newRates = {UGX:1};
       Object.keys(rates).forEach(c=>{
         if(c==="UGX") return;
@@ -187,14 +186,25 @@ async function initCurrency(){
       });
       rates = newRates;
       ratesLoadedFromLive = true;
-      document.getElementById('liveText').innerText = "Live Rates - Updated " + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-  
-  document.getElementById('homeRates').innerHTML = ["USD","GBP","EUR","JPY","CNY","KES"].map(c=>{
-    let label = c==="JPY" ? "100 JPY =" : `1 ${c} =`;
-    let val = c==="JPY" ? Math.round(rates[c]*100) : Math.round(rates[c]);
-    return `<div class="curr-box"><b>${c} - ${currNames[c]}</b><br><small>${label}</small><div>UGX ${val.toLocaleString()}</div></div>`;
-  }).join('');
     }
+  }catch(e){ console.log("Live rates failed, using backup rates"); }
+
+  
+  let homeEl = document.getElementById('homeRatesGrid');
+  if(homeEl){
+    homeEl.innerHTML = ["USD","GBP","EUR","JPY","CNY","KES"].map(c=>{
+      let label = c==="JPY" ? "100 JPY =" : "1 " + c + " =";
+      let val = c==="JPY" ? Math.round(rates[c]*100) : Math.round(rates[c]);
+      return `<div class="curr-box"><b>${c} - ${currNames[c]}</b><br><small>${label}</small><div>UGX ${val.toLocaleString()}</div></div>`;
+    }).join('');
+  }
+
+  let from=document.getElementById('convFrom');let to=document.getElementById('convTo');
+  let opts=Object.keys(rates).map(c=>`<option value="${c}">${c} - ${currNames[c]}</option>`).join('');
+  from.innerHTML=opts;to.innerHTML=opts;from.value="USD";to.value="UGX";
+  document.getElementById('allRates').innerHTML=Object.keys(rates).map(c=>`<div><b>${c}</b> - ${currNames[c]}<br>1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}</div>`).join('');
+  convert();
+  }    }
   }catch(e){ console.log("Live rates failed, using backup rates"); }
 
   let from=document.getElementById('convFrom');let to=document.getElementById('convTo');
