@@ -260,6 +260,29 @@ if(sellers.length==1){let s=bySeller[sellers[0]];let msg=`Hello ${sellers[0]}! I
 else{alert(`You have items from ${sellers.length} different sellers. We will open WhatsApp for the first seller, then you can checkout the rest.`);let s=bySeller[sellers[0]];let msg=`Hello ${sellers[0]}! I want to order:%0A%0A`+s.items.join("%0A");window.open(`https://wa.me/${s.num.replace(/\D/g,"")}?text=${msg}`,"_blank");}
 }
 renderFilters();render();updateCart();initCurrency();convert();loadFromSheet();
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbySWIePyl4E4HYzCvSY6EP3Uy2550P3hdTv9oT05VqHKUkLtfOI6x_REH1jp1AXNjmmqA/exec";
+
+async function sendOrder(){
+  const buyer = document.getElementById('buyerName').value;
+  const buyerWhatsApp = document.getElementById('buyerWhatsApp').value;
+  if(!buyer){ alert("Please enter your name"); return; }
+
+  // Build items + seller + total from your cart
+  // Change these 3 lines to match your cart variable names
+  const items = cart.map(i => i.Name + " x" + i.qty).join(", ");
+  const seller = cart[0]?.Seller || "";
+  const total = cart.reduce((sum, i) => sum + (i.Price * i.qty), 0);
+
+  await fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({type: "order", buyer: buyer, buyerWhatsApp: buyerWhatsApp, seller: seller, items: items, total: total})
+  });
+
+  alert("Order placed! Seller will contact you on WhatsApp.");
+  cart = []; // clear cart
+  }
 </script>
 </body>
                                </html>
