@@ -177,28 +177,6 @@ else{document.getElementById('liveText').innerText="Sheet is empty - check your 
 render();
 }catch(e){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";}
   }
-try{
-document.getElementById('liveText').innerText="Updating from Google Sheet...";
-let res=await fetch(SHEET_URL+"?action=products");
-let loaded=await res.json();
-let mapped=loaded.map((r,i)=>{
-let g=(k)=>{let key=Object.keys(r).find(x=>x.toLowerCase().replace(/[^a-z]/g,"")==k);return key?r[key]:""};
-return {id:1000+i,name:g("name"),cat:g("category")||"Food",brand:g("brand")||"",price:parseInt(g("price"))||0,old:parseInt(g("oldprice"))||parseInt(g("price"))||0,market:g("market")||"",seller:g("seller")||"Seller",type:(g("type")||"small").toLowerCase(),wholesale:parseInt(g("wholesale"))||0,minOrder:g("minorder")||"",whatsapp:String(g("whatsapp")||"").replace(/\D/g,"")||OWNER_WHATSAPP,img:g("image")||g("img")||FB,desc:g("description")||g("desc")||"",tag:g("tag")||""};
-}).filter(p=>p.name && p.price>0);
-if(mapped.length>0){products=mapped;document.getElementById('liveText').innerText="Live from Google Sheet - "+mapped.length+" products - "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
-else{document.getElementById('liveText').innerText="Sheet is empty - check your Sheet";}
-render();
-}catch(e){document.getElementById('liveText').innerText="ERROR: "+e.message;}
-                                       }
-try{
-document.getElementById('liveText').innerText="Updating from Google Sheet...";
-let res=await fetch(SHEET_URL);let text=await res.text();
-let lines=text.trim().split("\n").slice(1);
-let loaded=lines.map((line,i)=>{let c=line.split(",").map(s=>s.trim().replace(/^"|"$/g,""));return {id:100+i,name:c[0],cat:c[1],brand:c[2]||"",price:parseInt(c[3])||0,old:parseInt(c[4])||0,market:c[5],seller:c[6]||"Seller",type:c[11]||"small",wholesale:parseInt(c[12])||0,minOrder:c[13]||"",whatsapp:(c[7]||"").replace(/\D/g,"")||OWNER_WHATSAPP,img:c[8]||FB,desc:c[9]||"",tag:c[10]||""};}).filter(p=>p.name && p.price>0);
-if(loaded.length>0){products=loaded;document.getElementById('liveText').innerText="Live from Google Sheet - "+loaded.length+" products - "+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
-render();
-}catch(e){document.getElementById('liveText').innerText="Today - Updated 9:00 AM - All Markets";}
-}
 function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav) nav.classList.add('active');window.scrollTo(0,0);if(p=='markets') renderMarkets();if(p=='currency') convert();}
 function renderMarkets(){let markets=["Owino Market","Nakasero Market","Kalerwe Market","Kikuubo","Downtown, Kampala Rd"];document.getElementById('marketList').innerHTML=markets.map(m=>{let count=products.filter(p=>p.market.includes(m.split(',')[0])).length;return `<div class="market-card" onclick="filterByMarket('${m}')"><div><b>${m}</b><br><small>${count} products - Tap to see prices</small></div><span style="font-size:20px;font-weight:900">></span></div>`}).join('');
 let bigs=["Mukwano Group","Keshwala Group","Madhvani Group - Kakira Sugar","Ugaso Sugar","BMK Group","Red Dot Distribution","Dembe Trading","Namanve Suppliers"];
