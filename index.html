@@ -190,6 +190,18 @@ let tagHtml=p.tag?`<span class="badge ${p.tag=='NEW'?'badge-new':''} ${p.tag=='V
 let wholeHtml=(p.type=='big'&&p.wholesale)?`<div class="wholesale"><b>Wholesale: UGX ${p.wholesale.toLocaleString()}</b><br>${p.minOrder||""} - For shops, schools, restaurants<br><small>Chat Creator to confirm wholesale</small></div>`:"";
 return `<div class="card ${p.type=='big'?'big':''}" onclick="openProduct(${p.id})"><img src="${p.img}" onerror="this.onerror=null;this.src='${FB}'"><div class="card-body"><div>${tagHtml}</div><h3>${p.name}</h3><div class="market">Brand: ${p.brand||""} - ${p.market} - ${p.cat}<br>Seller: ${p.seller||"Seller"} ${p.type=='big'?'- VERIFIED BIG SUPPLIER':''}</div><div class="price-row"><span class="price">UGX ${p.price.toLocaleString()}</span><span class="old">UGX ${p.old.toLocaleString()}</span></div>${wholeHtml}<div>${trend} - Today</div><div class="confirm">Confirm on WhatsApp before paying - Via Kampala Prices Creator</div><button class="add" onclick="event.stopPropagation();addToCart(${p.id});openCart()">Add to Cart</button><button class="wa-btn" onclick="event.stopPropagation();chatSeller(${p.id})">Chat Seller</button></div></div>`;
 }
+  async function submitVendorProduct(){
+let name=document.getElementById('pName').value.trim();
+let price=document.getElementById('pPrice').value.trim();
+if(!name||!price){alert("Please enter Product Name and Price!");return;}
+document.getElementById('addMsg').innerText="Adding... please wait...";
+try{
+let res=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({type:"product",Name:name,Category:document.getElementById('pCat').value,Brand:document.getElementById('pBrand').value,Price:price,OldPrice:document.getElementById('pOld').value||price,Market:document.getElementById('pMarket').value,Seller:document.getElementById('pSeller').value,WhatsApp:document.getElementById('pWhatsApp').value,Image:document.getElementById('pImage').value,Description:document.getElementById('pDesc').value,Type:document.getElementById('pType').value})});
+document.getElementById('addMsg').innerText=" Added! Tap Refresh on Home to see it.";
+alert("Product added! Go to Home and tap Refresh.");
+loadFromSheet();
+}catch(e){document.getElementById('addMsg').innerText="ERROR: "+e.message;}
+  }
 function renderFilters(){document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c==activeCat?'active':''}" onclick="setCat('${c}')">${c=="All"?"All":c=="Big"?"BIG SUPPLIERS":c}</button>`).join('')}
 function setCat(c){activeCat=c;renderFilters();render();showPage('home')}
 function render(){
