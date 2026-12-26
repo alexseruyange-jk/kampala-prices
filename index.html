@@ -1,78 +1,80 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kampala Prices - Real Prices, Real Sellers</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f2f3f5;color:#111;padding-bottom:70px;overflow-x:hidden}
-header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+:root{--dark:#04231a;--green:#007a4d;--bright:#00b36b;--gold:#ffb800;--bg:#eef2f0;--ink:#101613}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);padding-bottom:86px;overflow-x:hidden}
+header{background:linear-gradient(90deg,var(--dark),#073d2a);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.logo{font-size:17px;font-weight:900;cursor:pointer;white-space:nowrap}.logo span{color:#ffd600}
-.logo i{background:#ffd600;color:#0a6b33;font-style:normal;padding:3px 7px;border-radius:6px;margin-right:5px}
+.logo{font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap;letter-spacing:.3px}.logo span{color:var(--gold)}
+.logo i{background:var(--gold);color:var(--dark);font-style:normal;padding:4px 8px;border-radius:8px;margin-right:5px}
 .head-right{display:flex;align-items:center;gap:8px}
-.cart-btn{background:#ffd600;border:none;padding:9px 12px;border-radius:20px;font-weight:800;cursor:pointer}
-.prof-btn{background:none;border:none;color:#fff;display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:800;font-size:13px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:#0a6b33;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;border:2px solid #ffd600;flex-shrink:0}
-.avatar img,.big-avatar img,.signup-avatar img{width:100%;height:100%;object-fit:cover}
-.avatar svg{width:22px;height:22px;fill:#0a6b33}
-.live{background:#fff3cd;text-align:center;padding:8px;font-size:13px;font-weight:700}
+.cart-btn{background:var(--gold);color:var(--dark);border:none;padding:9px 12px;border-radius:20px;font-weight:900;cursor:pointer}
+.prof-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:800;font-size:13px;padding:3px 10px 3px 3px;border-radius:24px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
+.avatar img,.big-avatar img,.signup-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar svg{width:22px;height:22px;fill:var(--green)}
+.live{background:#fff7db;color:#6b4e00;text-align:center;padding:8px;font-size:13px;font-weight:800;border-bottom:1px solid #f0df9a}
 .wrap{max-width:1100px;margin:auto;padding:14px}
 .page{display:none}
 .page.active{display:block;animation:pageIn .38s cubic-bezier(.22,.9,.3,1) both}
-@keyframes pageIn{from{opacity:0;transform:translateX(34px) scale(.99)}to{opacity:1;transform:none}}
-.hero{background:linear-gradient(135deg,#0a6b33,#064d24);color:#fff;border-radius:12px;padding:22px;box-shadow:0 8px 20px rgba(10,107,51,.25)}
-.hero h1{font-size:28px;line-height:1.15}.hero h1 span{color:#ffd600}
-.hero p{font-size:14px;margin:10px 0;line-height:1.5;opacity:.95}
-.cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #eee;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:11px;font-weight:800;border-right:1px solid #eee;transition:.2s}
-.cat-bar div.active{background:#0a6b33;color:#fff}
-.more-cats{display:none;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px;animation:pageIn .3s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+.hero{background:radial-gradient(circle at top right,#00b36b 0,#007a4d 38%,#04231a 100%);color:#fff;border-radius:16px;padding:24px;box-shadow:0 12px 28px rgba(4,35,26,.35)}
+.hero h1{font-size:30px;line-height:1.12}.hero h1 span{color:var(--gold)}
+.hero p{font-size:14px;margin:10px 0;line-height:1.55;opacity:.96}
+.cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #dde5e0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:11px;font-weight:900;border-right:1px solid #edf1ee}
+.cat-bar div.active{background:var(--dark);color:var(--gold)}
+.more-cats{display:none;background:#fff;border:1px solid #dde5e0;border-radius:12px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px;animation:pageIn .3s ease both}
 .more-cats.open{display:grid}
-.more-cats button{padding:11px 4px;border:1px solid #ddd;background:#f6f7f9;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
-.more-cats button.active{background:#0a6b33;color:#fff}
-.search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.search button{background:#0a6b33;color:#fff;border:none;padding:12px 16px;border-radius:8px;font-weight:800;cursor:pointer}
+.more-cats button{padding:11px 4px;border:1px solid #dde5e0;background:#f4f7f5;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+.more-cats button.active{background:var(--green);color:#fff}
+.search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;padding:13px;border:1px solid #d5ded8;border-radius:10px;font-size:15px;background:#fff}
+.search button{background:var(--dark);color:var(--gold);border:none;padding:12px 16px;border-radius:10px;font-weight:900;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #eee;box-shadow:0 2px 8px rgba(0,0,0,.05);animation:cardIn .45s ease both}
+.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e1e8e3;box-shadow:0 6px 18px rgba(4,35,26,.08);animation:cardIn .45s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.card img{width:100%;height:150px;object-fit:cover;background:#eee}.cb{padding:12px}
-.card h3{font-size:15px;min-height:36px}.small{font-size:12px;color:#666;line-height:1.5}
-.price{font-size:17px;font-weight:900;color:#0a6b33}.old{color:#999;text-decoration:line-through;font-size:12px}
-.add,.wa,.main{width:100%;border:none;padding:11px;border-radius:8px;font-weight:800;margin-top:6px;cursor:pointer;transition:.15s}
+.card img{width:100%;height:150px;object-fit:cover;background:#e6ece8}.cb{padding:12px}
+.card h3{font-size:15px;min-height:36px}.small{font-size:12px;color:#66736b;line-height:1.5}
+.price{font-size:17px;font-weight:900;color:var(--green)}.old{color:#9aa69e;text-decoration:line-through;font-size:12px}
+.add,.wa,.main{width:100%;border:none;padding:11px;border-radius:9px;font-weight:900;margin-top:6px;cursor:pointer}
 .add:active,.wa:active,.main:active{transform:scale(.98)}
-.add{background:#111;color:#fff}.wa{background:#25D366;color:#fff}.main{background:#0a6b33;color:#fff;padding:13px}
-.box{background:#fff;border-radius:10px;padding:16px;border:1px solid #eee;margin:12px 0;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:15px}
+.add{background:var(--dark);color:#fff}.wa{background:#1faa55;color:#fff}.main{background:var(--green);color:#fff;padding:13px}
+.box{background:#fff;border-radius:14px;padding:16px;border:1px solid #e1e8e3;margin:12px 0;line-height:1.6;box-shadow:0 4px 14px rgba(4,35,26,.05)}
+.box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid #d5ded8;border-radius:9px;margin:6px 0;font-size:15px;background:#fbfcfb}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.choice button{padding:22px;border:2px solid #0a6b33;background:#fff;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 0;z-index:30}
-.bottom button{border:none;background:none;font-weight:800;color:#666;cursor:pointer;padding:4px 8px;border-radius:8px;transition:.2s}
-.bottom button.active{color:#0a6b33;background:#e8f5ee}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:60;transform:translateX(100%);transition:.35s cubic-bezier(.22,.9,.3,1);padding:16px;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.2)}
-.drawer.open{transform:none}a{color:#0a6b33;font-weight:700}
-.profile-head{background:linear-gradient(135deg,#0a6b33,#064d24);color:#fff;border-radius:14px;padding:26px 16px;text-align:center;box-shadow:0 8px 20px rgba(10,107,51,.25)}
-.big-avatar{width:104px;height:104px;border-radius:50%;background:#fff;color:#0a6b33;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;overflow:hidden;border:4px solid #ffd600;cursor:pointer}
-.change-photo{margin-top:12px;background:#ffd600;color:#0a6b33;border:none;padding:10px 18px;border-radius:20px;font-weight:900;cursor:pointer}
+.choice button{padding:22px;border:2px solid var(--green);background:#fff;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;color:var(--dark)}
+.bottom{position:fixed!important;left:0;right:0;bottom:0;z-index:999;background:rgba(4,35,26,.97);backdrop-filter:blur(10px);display:flex;justify-content:space-around;align-items:center;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateZ(0)}
+.bottom button{border:none;background:none;font-weight:900;color:#b9cdc2;cursor:pointer;padding:9px 12px;border-radius:20px;font-size:12px;letter-spacing:.5px}
+.bottom button.active{color:var(--dark);background:var(--gold)}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:1000;transform:translateX(100%);transition:.35s cubic-bezier(.22,.9,.3,1);padding:16px;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
+.drawer.open{transform:none}a{color:var(--green);font-weight:700}
+.profile-head{background:radial-gradient(circle at top right,#00b36b,#04231a 72%);color:#fff;border-radius:18px;padding:28px 16px;text-align:center;box-shadow:0 12px 28px rgba(4,35,26,.3)}
+.big-avatar{width:108px;height:108px;border-radius:50%;background:#fff;color:var(--green);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;overflow:hidden;border:4px solid var(--gold);cursor:pointer}
+.change-photo{margin-top:12px;background:var(--gold);color:var(--dark);border:none;padding:11px 18px;border-radius:22px;font-weight:900;cursor:pointer}
 .signup-avatar-wrap{text-align:center;padding:8px 0 14px}
-.signup-avatar{width:104px;height:104px;border-radius:50%;background:#e8f5ee;color:#0a6b33;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px dashed #0a6b33;cursor:pointer}
-.signup-avatar svg{width:48px;height:48px;fill:#0a6b33}
-.badge{display:inline-block;background:#ffd600;color:#0a6b33;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin:6px 0}
+.signup-avatar{width:108px;height:108px;border-radius:50%;background:#e7f4ec;color:var(--green);margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px dashed var(--green);cursor:pointer}
+.signup-avatar svg{width:50px;height:50px;fill:var(--green)}
+.badge{display:inline-block;background:var(--gold);color:var(--dark);padding:5px 13px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin:7px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.stats div{background:#fff;border:1px solid #eee;border-radius:10px;padding:16px;text-align:center}
-.stats b{font-size:22px;color:#0a6b33;display:block}
-#splash{position:fixed;inset:0;background:#0a6b33;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
+.stats div{background:#fff;border:1px solid #e1e8e3;border-radius:14px;padding:16px;text-align:center}
+.stats b{font-size:24px;color:var(--green);display:block}
+#splash{position:fixed;inset:0;background:radial-gradient(circle at center,#007a4d,#04231a 75%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
-.spinner{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#ffd600;animation:spin .8s linear infinite;position:absolute}
+.spinner{width:56px;height:56px;border-radius:50%;border:5px solid rgba(255,255,255,.22);border-top-color:var(--gold);animation:spin .8s linear infinite;position:absolute}
 @keyframes spin{to{transform:rotate(360deg)}}
-.splash-logo{background:#ffd600;color:#0a6b33;font-weight:900;font-size:34px;padding:14px 20px;border-radius:16px;opacity:0;transform:scale(.6);animation:pop .6s ease .7s forwards}
+.splash-logo{background:var(--gold);color:var(--dark);font-weight:900;font-size:34px;padding:14px 20px;border-radius:16px;opacity:0;transform:scale(.6);animation:pop .6s ease .7s forwards;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 @keyframes pop{to{opacity:1;transform:scale(1)}}
 .splash-name{margin-top:18px;font-size:28px;font-weight:900;opacity:0;transform:translateY(14px);animation:rise .6s ease 1.15s forwards}
-.splash-name span{color:#ffd600}
+.splash-name span{color:var(--gold)}
 .splash-tag{margin-top:6px;font-size:13px;opacity:0;animation:rise .6s ease 1.45s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.splash-bar{width:150px;height:4px;background:rgba(255,255,255,.25);border-radius:20px;margin-top:26px;overflow:hidden}
-.splash-bar div{height:100%;width:0;background:#ffd600;animation:load 1.9s ease forwards}
+.splash-bar{width:150px;height:4px;background:rgba(255,255,255,.22);border-radius:20px;margin-top:26px;overflow:hidden}
+.splash-bar div{height:100%;width:0;background:var(--gold);animation:load 1.9s ease forwards}
 @keyframes load{to{width:100%}}
 </style></head><body>
 
@@ -94,8 +96,7 @@ header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-i
 <section id="page-home" class="page active">
 <div class="hero"><h1>Real prices.<br><span>Real sellers.</span><br>Zero overpay.</h1>
 <p>Kampala Prices connects buyers directly to real market sellers. Every product here was added by a registered seller. Compare the price, chat the seller on WhatsApp, confirm, then buy.</p></div>
-<div class="cat-bar" id="cats"></div>
-<div class="more-cats" id="moreCats"></div>
+<div class="cat-bar" id="cats"></div><div class="more-cats" id="moreCats"></div>
 <div class="search"><input id="q" placeholder="Search product, shop or market" oninput="render()"><button onclick="render()">Search</button></div>
 <div class="grid" id="grid"></div>
 <p class="small" style="text-align:center;margin:16px">Always confirm price and availability with the seller before paying.<br>Questions? WhatsApp 0794619736</p>
@@ -108,7 +109,7 @@ header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-i
 <div class="box"><label>Amount</label><input id="amt" type="number" value="100" oninput="convert()">
 <label>From</label><select id="from" onchange="convert()"></select>
 <label>To</label><select id="to" onchange="convert()"></select>
-<div id="cres" style="background:#e8f5ee;padding:14px;text-align:center;font-weight:900;margin:10px 0"></div>
+<div id="cres" style="background:#e7f4ec;padding:14px;text-align:center;font-weight:900;margin:10px 0;border-radius:9px"></div>
 <button class="main" onclick="convert()">Convert</button></div>
 <div id="rates" class="box"></div></section>
 
@@ -119,7 +120,6 @@ header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-i
 <div id="roleChoice" style="display:none"><p>Continue as:</p><div class="choice">
 <button onclick="roleMode('buyer')">Buyer</button>
 <button onclick="roleMode('seller')">Seller</button></div></div>
-
 <div id="authForm" class="box" style="display:none">
 <div id="signupFields">
 <div class="signup-avatar-wrap">
@@ -135,8 +135,7 @@ header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-i
 <select id="market"><option>Owino Market</option><option>Nakasero Market</option>
 <option>Kalerwe Market</option><option>Kikuubo</option><option>Downtown</option>
 <option>Namanve</option><option>Other</option></select>
-<label>Main category</label><select id="sellerCat"></select>
-</div>
+<label>Main category</label><select id="sellerCat"></select></div>
 <div id="buyerFields"><label>Your area</label><input id="area" placeholder="e.g. Kawempe"></div>
 </div>
 <label>WhatsApp number</label><input id="phone" placeholder="07xxxxxxxx">
@@ -152,8 +151,7 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="uploadAvatar(event)">
 <div id="sellerDash" style="display:none">
 <div class="box"><h3>Add Product</h3>
-<input id="pName" placeholder="Product name *">
-<select id="pCat"></select>
+<input id="pName" placeholder="Product name *"><select id="pCat"></select>
 <input id="pBrand" placeholder="Brand">
 <input id="pPrice" type="number" placeholder="Price UGX *">
 <input id="pOld" type="number" placeholder="Old price UGX">
@@ -193,23 +191,22 @@ const sb=supabase.createClient("https://ofdppxemiapkwlxudxwj.supabase.co",
 let user=null,profile=null,products=[],sellers={},cart={},cat="All",mode="",role="",pendingAvatar=null;
 const FB="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600";
 const ALL_CATS=["Food & Groceries","Electronics","Phones & Accessories","Clothes & Fashion",
-"Home & Kitchen","Beauty & Cosmetics","Health & Pharmacy","Computers & Laptops",
-"Shoes","Bags & Luggage","Furniture","Appliances","Building & Hardware",
-"Agriculture & Farming","Baby & Kids","Sports & Fitness","Vehicles & Parts",
-"Motorcycles & Boda","Stationery & Books","Jewellery & Watches","Toys & Games",
-"Pet Supplies","Cleaning & Laundry","Drinks & Beverages","Meat & Fish",
-"Fruits & Vegetables","Wholesale & Bulk","Services","Rentals & Property","Other"];
+"Home & Kitchen","Beauty & Cosmetics","Health & Pharmacy","Computers & Laptops","Shoes",
+"Bags & Luggage","Furniture","Appliances","Building & Hardware","Agriculture & Farming",
+"Baby & Kids","Sports & Fitness","Vehicles & Parts","Motorcycles & Boda","Stationery & Books",
+"Jewellery & Watches","Toys & Games","Pet Supplies","Cleaning & Laundry","Drinks & Beverages",
+"Meat & Fish","Fruits & Vegetables","Wholesale & Bulk","Services","Rentals & Property","Other"];
 const MAIN_CATS=["All","Food & Groceries","Electronics","Clothes & Fashion","Home & Kitchen"];
 const $=id=>document.getElementById(id);
 const personSVG=`<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>`;
-function initials(n){return (n||'?').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}
+function initials(n){return (n||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()}
 function avatarHTML(p){
-if(p&&p.avatar_url)return `<img src="${p.avatar_url}">`;
+if(p&&p.avatar_url)return `<img src="${p.avatar_url}" alt="">`;
 if(p&&p.full_name)return initials(p.full_name);
 return personSVG;}
 function updateHeader(){
 $('headAvatar').innerHTML=avatarHTML(profile);
-$('profLabel').textContent=profile?profile.full_name.split(' ')[0]:'Login';}
+$('profLabel').textContent=profile&&profile.full_name?profile.full_name.split(' ')[0]:(user?'Profile':'Login');}
 function show(p){
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
 let el=$('page-'+p);void el.offsetWidth;el.classList.add('active');
@@ -294,33 +291,49 @@ let x=c.getContext('2d');let s=Math.min(img.width,img.height);
 x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
 cb(c.toDataURL('image/jpeg',0.8));};
 img.src=URL.createObjectURL(file);}
-function pickSignupAvatar(e){
-let f=e.target.files[0];if(!f)return;
-compressPhoto(f,url=>{pendingAvatar=url;
-$('signupAvatar').innerHTML=`<img src="${url}">`;});}
+function pickSignupAvatar(e){let f=e.target.files[0];if(!f)return;
+compressPhoto(f,url=>{pendingAvatar=url;$('signupAvatar').innerHTML=`<img src="${url}">`;});}
 function emailFromPhone(){return $('phone').value.replace(/\D/g,'')+'@kampalaprices.local'}
+async function saveProfile(){
+let row={id:user.id,role:role||'buyer',
+full_name:$('fullName').value.trim()||'Kampala Prices User',
+whatsapp:$('phone').value.trim(),area:$('area').value,
+shop_name:$('shopName').value,market:$('market').value,
+category:$('sellerCat').value,avatar_url:pendingAvatar};
+let {error}=await sb.from('profiles').upsert(row);
+if(error&&String(error.message).includes('avatar_url')){
+delete row.avatar_url;
+let r=await sb.from('profiles').upsert(row);error=r.error;
+if(!error)alert('Profile saved, but run the avatar SQL in Supabase to save photos.');}
+return error;}
 async function submitAuth(){$('authMsg').textContent='Please wait...';
 if(mode=='signup'&&!$('agree').checked)return $('authMsg').textContent='Please accept Terms first.';
 let res=mode=='signup'
 ?await sb.auth.signUp({email:emailFromPhone(),password:$('pass').value})
 :await sb.auth.signInWithPassword({email:emailFromPhone(),password:$('pass').value});
 if(res.error)return $('authMsg').textContent=res.error.message;
-user=res.data.user;
+user=res.data.user||res.data.session?.user;
+if(!user){let s=await sb.auth.getSession();user=s.data.session?.user;}
 if(!user)return $('authMsg').textContent='Turn OFF Confirm email in Supabase first.';
-if(mode=='signup'){let {error}=await sb.from('profiles').insert({id:user.id,role:role,
-full_name:$('fullName').value,whatsapp:$('phone').value,area:$('area').value,
-shop_name:$('shopName').value,market:$('market').value,category:$('sellerCat').value,
-avatar_url:pendingAvatar});
-if(error)return $('authMsg').textContent=error.message;}
 await getProfile();
-if(profile&&profile.role!=role){let r=profile.role;await sb.auth.signOut();
-user=null;profile=null;updateHeader();
-return $('authMsg').textContent='This number is registered as '+r;}
-await load();show('profile');}
-async function getProfile(){if(!user){updateHeader();return}
-let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();
-profile=data;updateHeader();}
-async function loadProfile(){await getProfile();if(!profile)return;
+if(mode=='signup'||!profile){
+let error=await saveProfile();
+if(error)return $('authMsg').textContent=error.message;
+await getProfile();}
+if(profile&&role&&profile.role!=role){
+let r=profile.role;await sb.auth.signOut();user=null;profile=null;updateHeader();
+return $('authMsg').textContent='This number is registered as '+r+'. Log in as '+r+'.';}
+updateHeader();await load();show('profile');}
+async function getProfile(){if(!user){profile=null;updateHeader();return}
+let {data,error}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+profile=data||null;updateHeader();}
+async function loadProfile(){
+if(!user){profileTap();return}
+await getProfile();
+if(!profile){
+$('profileBox').innerHTML=`<div class="box" style="text-align:center">
+<h3>Finish your profile</h3><p class="small">Your account exists but profile details are missing.</p>
+<button class="main" onclick="profileTap();authMode('signup')">Complete Profile</button></div>`;return}
 let mine=products.filter(p=>p.seller_id==user.id);
 let col=profile.role=='seller'?'seller_id':'buyer_id';
 let {data:orders}=await sb.from('orders').select('*').eq(col,user.id)
@@ -334,10 +347,11 @@ $('profileBox').innerHTML=`
 <div style="font-size:14px;line-height:1.6">
 ${profile.role=='seller'?`<b>${profile.shop_name||''}</b><br>${profile.market||''} • ${profile.category||''}<br>`:''}
 ${profile.role=='buyer'&&profile.area?profile.area+'<br>':''}
-WhatsApp: ${profile.whatsapp}</div></div>
+WhatsApp: ${profile.whatsapp||''}</div></div>
 <div class="stats">
 <div><b>${profile.role=='seller'?mine.length:orders.length}</b>${profile.role=='seller'?'My Products':'My Purchases'}</div>
 <div><b>${orders.length}</b>${profile.role=='seller'?'Orders Received':'Orders Placed'}</div></div>`;
+updateHeader();
 $('sellerDash').style.display=profile.role=='seller'?'block':'none';
 $('ordersTitle').textContent=profile.role=='seller'?'Orders Received / Recent Sales':'My Purchases';
 $('myProducts').innerHTML=mine.map((p,i)=>card(p,true,i)).join('')||'No products yet';
@@ -345,12 +359,12 @@ $('myOrders').innerHTML=orders.map(o=>
 `<div class="box"><b>${o.items}</b><br>UGX ${Number(o.total).toLocaleString()} • ${o.status}
 <br><span class="small">${new Date(o.created_at).toLocaleString()}</span></div>`).join('')
 ||'<div class="box">No orders yet</div>';}
-function uploadAvatar(e){
-let f=e.target.files[0];if(!f)return;
+function uploadAvatar(e){let f=e.target.files[0];if(!f)return;
 compressPhoto(f,async url=>{
+profile.avatar_url=url;updateHeader();
 let {error}=await sb.from('profiles').update({avatar_url:url}).eq('id',user.id);
-if(error)return alert(error.message+' - Did you run the avatar SQL in Supabase?');
-profile.avatar_url=url;updateHeader();loadProfile();load();});}
+if(error){alert(error.message+' - Run avatar SQL in Supabase.');return}
+await getProfile();loadProfile();load();});}
 async function addProduct(){
 if(!$('pName').value||!$('pPrice').value)return alert('Name and price required');
 let {error}=await sb.from('products').insert({seller_id:user.id,
