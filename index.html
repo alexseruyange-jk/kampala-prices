@@ -14,7 +14,8 @@ header{background:#fff;color:var(--ink);padding:10px 14px;position:sticky;top:0;
 .head-right{display:flex;align-items:center;gap:8px}
 .cart-btn{background:var(--gold);color:#222;border:none;padding:9px 12px;border-radius:20px;font-weight:900;cursor:pointer}
 .prof-btn{background:#eef7f1;border:1px solid #d8eadf;color:var(--deep);display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:900;font-size:13px;padding:3px 10px 3px 3px;border-radius:24px}
-.avatar{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
+.prof-btn.logged-in{background:none;border:none;padding:0}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
 .avatar img,.big-avatar img,.signup-avatar img,.seller-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar svg{width:22px;height:22px;fill:#fff}
 .live{background:#e9f9ef;color:var(--deep);text-align:center;padding:8px;font-size:13px;font-weight:800}
@@ -102,7 +103,7 @@ header{background:#fff;color:var(--ink);padding:10px 14px;position:sticky;top:0;
 <div class="logo" onclick="show('home')"><i>KP</i>KAMPALA <span>PRICES</span></div>
 <div class="head-right">
 <button class="cart-btn" onclick="openCart()">Cart (<span id="cc">0</span>)</button>
-<button class="prof-btn" onclick="profileTap()">
+<button class="prof-btn" id="profBtn" onclick="profileTap()">
 <span class="avatar" id="headAvatar"></span><span id="profLabel">Login</span>
 </button></div></div></header>
 <div class="live">Live prices from real Kampala sellers</div>
@@ -202,7 +203,6 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 
 <div class="modal" id="modal" onclick="if(event.target==this)closeModal()">
 <div class="sheet" id="sheet"></div></div>
-
 <div class="drawer" id="drawer">
 <button onclick="document.getElementById('drawer').classList.remove('open')">Close</button>
 <h3 style="margin:12px 0">Your Basket</h3><div id="cartItems"></div>
@@ -224,7 +224,7 @@ const MAIN_CATS=["All","Food & Groceries","Electronics","Clothes & Fashion","Hom
 const $=id=>document.getElementById(id);
 const personSVG=`<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>`;
 function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');
-setTimeout(()=>t.classList.remove('show'),2600);}
+setTimeout(()=>t.classList.remove('show'),2800);}
 function initials(n){return (n||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()}
 function avatarHTML(p){
 if(p&&p.avatar_url)return `<img src="${p.avatar_url}" alt="">`;
@@ -232,7 +232,13 @@ if(p&&p.full_name)return initials(p.full_name);
 return personSVG;}
 function updateHeader(){
 $('headAvatar').innerHTML=avatarHTML(profile);
-$('profLabel').textContent=profile&&profile.full_name?profile.full_name.split(' ')[0]:(user?'Profile':'Login');}
+if(user&&profile){
+$('profLabel').style.display='none';
+$('profBtn').classList.add('logged-in');
+}else{
+$('profLabel').style.display='inline';
+$('profLabel').textContent='Login';
+$('profBtn').classList.remove('logged-in');}}
 function show(p){
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
 let el=$('page-'+p);void el.offsetWidth;el.classList.add('active');
@@ -282,7 +288,6 @@ $('sheet').innerHTML=`<img src="${p.image_url||FB}" onerror="this.src='${FB}'">
 ${p.old_price?`<span class="old">${Number(p.old_price).toLocaleString()}</span>`:''}
 ${off?`<span style="color:#e53935;font-size:14px"> Save ${off}%</span>`:''}</p>
 <p style="line-height:1.6">${p.description||'Confirm details with seller on WhatsApp.'}</p>
-<p class="small" style="margin:10px 0">Always confirm price and availability before paying.</p>
 <button class="wa" style="padding:14px" onclick="chat(${p.id})">Chat Seller on WhatsApp</button>
 <button class="add" style="padding:14px" onclick="addCart(${p.id});closeModal()">Add to Cart</button>
 <button class="main" style="background:#eef2ef;color:var(--deep)" onclick="shareProduct(${p.id})">Share Product</button>
@@ -358,35 +363,44 @@ function pickSignupAvatar(e){let f=e.target.files[0];if(!f)return;
 compressPhoto(f,url=>{pendingAvatar=url;$('signupAvatar').innerHTML=`<img src="${url}">`;toast('Photo added');});}
 function emailFromPhone(){return $('phone').value.replace(/\D/g,'')+'@kampalaprices.local'}
 async function saveProfile(){
-let row={id:user.id,role:role||'buyer',
-full_name:$('fullName').value.trim()||'Kampala Prices User',
-whatsapp:$('phone').value.trim(),area:$('area').value,
-shop_name:$('shopName').value,market:$('market').value,
-category:$('sellerCat').value,avatar_url:pendingAvatar};
+let row={id:user.id,role:role||profile?.role||'buyer',
+full_name:$('fullName').value.trim()||profile?.full_name||'Kampala Prices User',
+whatsapp:$('phone').value.trim()||profile?.whatsapp||'',
+area:$('area').value||profile?.area||'',
+shop_name:$('shopName').value||profile?.shop_name||'',
+market:$('market').value,category:$('sellerCat').value,
+avatar_url:pendingAvatar||profile?.avatar_url||null};
 let {error}=await sb.from('profiles').upsert(row);
 if(error&&String(error.message).includes('avatar_url')){
 delete row.avatar_url;
-let r=await sb.from('profiles').upsert(row);error=r.error;
-if(!error)toast('Run avatar SQL in Supabase to save photos');}
+let r=await sb.from('profiles').upsert(row);error=r.error;}
 return error;}
-async function submitAuth(){$('authMsg').textContent='Please wait...';
+async function submitAuth(){
+$('authMsg').textContent='Please wait...';
 if(mode=='signup'&&!$('agree').checked)return $('authMsg').textContent='Please accept Terms first.';
-let res=mode=='signup'
-?await sb.auth.signUp({email:emailFromPhone(),password:$('pass').value})
-:await sb.auth.signInWithPassword({email:emailFromPhone(),password:$('pass').value});
-if(res.error)return $('authMsg').textContent=res.error.message;
+let email=emailFromPhone(),pass=$('pass').value,res;
+if(mode=='signup'){
+res=await sb.auth.signUp({email,password:pass});
+if(res.error&&/already|registered|exists/i.test(res.error.message)){
+$('authMsg').textContent='Already registered. Logging you in...';
+res=await sb.auth.signInWithPassword({email,password:pass});}
+}else{
+res=await sb.auth.signInWithPassword({email,password:pass});}
+if(res.error)return $('authMsg').textContent=
+/invalid login/i.test(res.error.message)?'Wrong number or password. Use the password you signed up with.':res.error.message;
 user=res.data.user||res.data.session?.user;
 if(!user){let s=await sb.auth.getSession();user=s.data.session?.user;}
 if(!user)return $('authMsg').textContent='Turn OFF Confirm email in Supabase first.';
 await getProfile();
-if(mode=='signup'||!profile){
+if(mode=='signup'||!profile||pendingAvatar){
 let error=await saveProfile();
 if(error)return $('authMsg').textContent=error.message;
 await getProfile();}
 if(profile&&role&&profile.role!=role){
 let r=profile.role;await sb.auth.signOut();user=null;profile=null;updateHeader();
 return $('authMsg').textContent='This number is registered as '+r+'. Log in as '+r+'.';}
-updateHeader();await load();show('profile');toast('Welcome to Kampala Prices');}
+updateHeader();await load();show('home');
+toast('Welcome '+(profile?profile.full_name.split(' ')[0]:'')+' - tap your photo for your profile');}
 async function getProfile(){if(!user){profile=null;updateHeader();return}
 let {data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
 profile=data||null;updateHeader();}
@@ -424,7 +438,7 @@ $('myOrders').innerHTML=orders.map(o=>
 ||'<div class="box">No orders yet</div>';}
 function uploadAvatar(e){let f=e.target.files[0];if(!f)return;
 compressPhoto(f,async url=>{
-profile.avatar_url=url;updateHeader();toast('Updating photo...');
+profile.avatar_url=url;pendingAvatar=url;updateHeader();toast('Updating photo...');
 let {error}=await sb.from('profiles').update({avatar_url:url}).eq('id',user.id);
 if(error){toast(error.message);return}
 await getProfile();loadProfile();load();toast('Profile photo updated');});}
