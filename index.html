@@ -28,10 +28,9 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 .trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .trust span{background:rgba(255,255,255,.18);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
-.section-title h3{font-size:17px}.section-title span{font-size:12px;color:var(--deep);font-weight:900;cursor:pointer}
-.deals{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.deals .card{min-width:170px;max-width:170px;scroll-snap-align:start}
-.cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e2ebe4;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.deals{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.deals .card{min-width:170px;max-width:170px}
+.cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e2ebe4}
 .cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:11px;font-weight:900;border-right:1px solid #edf2ee}
 .cat-bar div.active{background:var(--green);color:#fff}
 .more-cats{display:none;background:#fff;border:1px solid #e2ebe4;border-radius:14px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -43,39 +42,41 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 .sortrow{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;font-size:13px;color:var(--muted)}
 .sortrow select{padding:8px;border-radius:9px;border:1px solid #dbe6de;background:#fff;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ece6;box-shadow:0 6px 18px rgba(20,32,26,.07);animation:cardIn .45s ease both;position:relative;cursor:pointer}
-@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ece6;box-shadow:0 6px 18px rgba(20,32,26,.07);position:relative;cursor:pointer}
 .card>img{width:100%;height:150px;object-fit:cover;background:#e8efe9}.cb{padding:12px}
 .card h3{font-size:15px;min-height:36px}.small{font-size:12px;color:var(--muted);line-height:1.5}
 .price{font-size:17px;font-weight:900;color:var(--deep)}.old{color:#9aa69e;text-decoration:line-through;font-size:12px}
 .off{position:absolute;top:10px;left:10px;background:#e53935;color:#fff;font-size:11px;font-weight:900;padding:5px 8px;border-radius:20px;z-index:2}
-.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:#fff;font-size:17px;cursor:pointer;z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.18);color:#bbb}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:#fff;font-size:17px;cursor:pointer;z-index:2;color:#bbb}
 .fav.on{color:#e53935}
 .seller-chip{display:flex;align-items:center;gap:7px;margin:7px 0;font-size:12px;font-weight:800;color:var(--deep)}
 .seller-ava{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;overflow:hidden;flex-shrink:0}
-.add,.wa,.main{width:100%;border:none;padding:11px;border-radius:10px;font-weight:900;margin-top:6px;cursor:pointer}
-.add{background:#14201a;color:#fff}.wa{background:#22b85c;color:#fff}.main{background:var(--green);color:#fff;padding:14px;font-size:15px}
-.box{background:#fff;border-radius:16px;padding:16px;border:1px solid #e4ece6;margin:12px 0 28px;line-height:1.6;box-shadow:0 4px 14px rgba(20,32,26,.05)}
+.add,.wa,.main,.google{width:100%;border:none;padding:11px;border-radius:10px;font-weight:900;margin-top:6px;cursor:pointer}
+.add{background:#14201a;color:#fff}.wa{background:#22b85c;color:#fff}
+.main{background:var(--green);color:#fff;padding:14px;font-size:15px}
+.google{background:#fff;color:#222;border:2px solid #ddd;padding:15px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.google b{color:#4285f4;font-size:18px}
+.or{text-align:center;color:var(--muted);font-weight:900;margin:16px 0 4px;font-size:12px}
+.box{background:#fff;border-radius:16px;padding:16px;border:1px solid #e4ece6;margin:12px 0 28px;line-height:1.6}
 .box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid #dbe6de;border-radius:10px;margin:6px 0;font-size:15px;background:#fbfdfb}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .choice button{padding:22px;border:2px solid var(--green);background:#fff;border-radius:16px;font-weight:900;font-size:16px;cursor:pointer;color:var(--deep)}
-.bottom{position:fixed!important;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:999;background:#fff;display:flex;justify-content:space-around;align-items:center;height:62px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.22);border:1px solid #e4ece6}
+.bottom{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:999;background:#fff;display:flex;justify-content:space-around;align-items:center;height:62px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.22);border:1px solid #e4ece6}
 .bottom button{border:none;background:none;font-weight:900;color:#7a8a7f;cursor:pointer;padding:9px 11px;border-radius:18px;font-size:11px}
 .bottom button.active{color:#fff;background:var(--green)}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:1000;transform:translateX(100%);transition:.35s;padding:16px 16px 110px;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.22)}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:1000;transform:translateX(100%);transition:.35s;padding:16px 16px 110px;overflow:auto}
 .drawer.open{transform:none}a{color:var(--deep);font-weight:700}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1100;display:none;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;animation:sheetIn .35s ease both;padding-bottom:30px}
-@keyframes sheetIn{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding-bottom:30px}
 .sheet>img{width:100%;height:250px;object-fit:cover}.sheet-body{padding:18px}
-.profile-head{background:linear-gradient(130deg,#00a651,#007a3d 60%,#ffc400 145%);color:#fff;border-radius:20px;padding:28px 16px;text-align:center;box-shadow:0 12px 26px rgba(0,166,81,.3)}
+.profile-head{background:linear-gradient(130deg,#00a651,#007a3d 60%,#ffc400 145%);color:#fff;border-radius:20px;padding:28px 16px;text-align:center}
 .big-avatar{width:108px;height:108px;border-radius:50%;background:#fff;color:var(--deep);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;overflow:hidden;border:4px solid #fff;cursor:pointer}
 .change-photo{margin-top:12px;background:#fff;color:var(--deep);border:none;padding:11px 18px;border-radius:22px;font-weight:900;cursor:pointer}
 .signup-avatar-wrap{text-align:center;padding:8px 0 14px}
 .signup-avatar{width:108px;height:108px;border-radius:50%;background:#e9f9ef;color:var(--deep);margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px dashed var(--green);cursor:pointer}
 .signup-avatar svg{width:50px;height:50px;fill:var(--green)}
-.badge{display:inline-block;background:#fff;color:var(--deep);padding:5px 13px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin:7px 0}
+.badge{display:inline-block;background:#fff;color:var(--deep);padding:5px 13px;border-radius:20px;font-size:11px;font-weight:900;margin:7px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .stats div{background:#fff;border:1px solid #e4ece6;border-radius:16px;padding:16px;text-align:center}
 .stats b{font-size:24px;color:var(--deep);display:block}
@@ -83,30 +84,19 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 .shop-row .seller-ava{width:52px;height:52px;font-size:16px}
 #pPreview{width:100%;height:180px;object-fit:cover;border-radius:12px;display:none;margin:8px 0}
 .grow{background:linear-gradient(130deg,#14201a,#007a3d);color:#fff;border-radius:18px;padding:18px;margin:12px 0}
-.grow h3{font-size:19px}.grow p{font-size:13px;line-height:1.6;margin:8px 0}
+.grow p{font-size:13px;line-height:1.6;margin:8px 0}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#14201a;color:#fff;padding:12px 18px;border-radius:24px;font-weight:800;font-size:13px;z-index:2000;opacity:0;pointer-events:none;transition:.3s;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #splash{position:fixed;inset:0;background:linear-gradient(150deg,#00a651,#007a3d 60%,#ffc400 150%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
-.spinner{width:56px;height:56px;border-radius:50%;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite;position:absolute}
-@keyframes spin{to{transform:rotate(360deg)}}
-.splash-logo{background:#fff;color:var(--deep);font-weight:900;font-size:34px;padding:14px 20px;border-radius:18px;opacity:0;transform:scale(.6);animation:pop .6s ease .7s forwards}
-@keyframes pop{to{opacity:1;transform:scale(1)}}
-.splash-name{margin-top:18px;font-size:28px;font-weight:900;opacity:0;transform:translateY(14px);animation:rise .6s ease 1.15s forwards}
-.splash-name span{color:var(--gold)}
-.splash-tag{margin-top:6px;font-size:13px;opacity:0;animation:rise .6s ease 1.45s forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.splash-bar{width:150px;height:4px;background:rgba(255,255,255,.3);border-radius:20px;margin-top:26px;overflow:hidden}
-.splash-bar div{height:100%;width:0;background:#fff;animation:load 1.9s ease forwards}
-@keyframes load{to{width:100%}}
+.splash-logo{background:#fff;color:var(--deep);font-weight:900;font-size:34px;padding:14px 20px;border-radius:18px}
+.splash-name{margin-top:18px;font-size:28px;font-weight:900}.splash-name span{color:var(--gold)}
+.splash-tag{margin-top:6px;font-size:13px}
 </style></head><body>
-
-<div id="splash"><div class="spinner"></div><div class="splash-logo">KP</div>
+<div id="splash"><div class="splash-logo">KP</div>
 <div class="splash-name">KAMPALA <span>PRICES</span></div>
-<div class="splash-tag">Real prices. Real sellers. Zero overpay.</div>
-<div class="splash-bar"><div></div></div></div>
+<div class="splash-tag">Real prices. Real sellers. Zero overpay.</div></div>
 <div id="toast"></div>
-
 <header><div class="top">
 <div class="logo" onclick="show('home')"><i>KP</i>KAMPALA <span>PRICES</span></div>
 <div class="head-right">
@@ -115,7 +105,6 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 <span class="avatar" id="headAvatar"></span><span id="profLabel">Login</span>
 </button></div></div></header>
 <div class="live">Live prices from real Kampala sellers</div>
-
 <div class="wrap">
 <section id="page-home" class="page active">
 <div class="hero"><h1>Real prices.<br><span>Real sellers.</span><br>Zero overpay.</h1>
@@ -128,16 +117,12 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 <select id="sortSel" onchange="render()"><option value="new">Newest</option>
 <option value="cheap">Cheapest first</option><option value="expensive">Most expensive</option>
 <option value="drop">Biggest discount</option></select></div>
-<div class="grid" id="grid"></div>
-<div id="recentWrap"></div>
+<div class="grid" id="grid"></div><div id="recentWrap"></div>
 <p class="small" style="text-align:center;margin:16px">Always confirm before paying.<br>Questions? WhatsApp 0794619736</p>
 </section>
-
 <section id="page-markets" class="page"><h2>Markets & Shops</h2>
-<p class="small">Tap a shop to see everything they sell.</p>
 <div class="section-title"><h3>Shops</h3></div><div id="shops"></div>
 <div class="section-title"><h3>Markets</h3></div><div id="markets"></div></section>
-
 <section id="page-currency" class="page"><h2>Currency Converter</h2>
 <div class="box"><label>Amount</label><input id="amt" type="number" value="100" oninput="convert()">
 <label>From</label><select id="from" onchange="convert()"></select>
@@ -147,7 +132,10 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 <div id="rates" class="box"></div></section>
 
 <section id="page-auth" class="page"><h2 id="authTitle">Account</h2>
-<div id="authChoice"><div class="choice">
+<div id="authChoice">
+<button class="google" onclick="googleLogin()"><b>G</b>&nbsp; Continue with Google</button>
+<div class="or">OR USE EMAIL</div>
+<div class="choice">
 <button onclick="authMode('login')">Log In</button>
 <button onclick="authMode('signup')">Sign Up</button></div></div>
 <div id="roleChoice" style="display:none"><p>Continue as:</p><div class="choice">
@@ -169,9 +157,13 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 <option>Namanve</option><option>Other</option></select>
 <label>Main category</label><select id="sellerCat"></select></div>
 <div id="buyerFields"><label>Your area</label><input id="area" placeholder="e.g. Kawempe"></div>
+<label>WhatsApp number (customers chat you here)</label>
+<input id="phone" placeholder="07xxxxxxxx" inputmode="tel">
 </div>
-<label>WhatsApp number</label><input id="phone" placeholder="07xxxxxxxx" inputmode="tel">
+<div id="emailFields">
+<label>Email</label><input id="email" type="email" placeholder="you@gmail.com">
 <label>Password</label><input id="pass" type="password">
+</div>
 <label id="termsRow" style="display:block;margin:10px 0">
 <input type="checkbox" id="agree" style="width:auto">
 I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy Policy and Disclaimer</a></label>
@@ -183,7 +175,7 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="uploadAvatar(event)">
 <div id="sellerDash" style="display:none">
 <div class="grow"><h3>Grow My Shop</h3>
-<p>Share your shop link on WhatsApp Status. Download your poster, put it in your shop. Customers scan the QR and land straight in your shop.</p>
+<p>Share your shop link on WhatsApp Status. Download your poster with QR code.</p>
 <button class="wa" onclick="shareShop(user.id)">Share My Shop on WhatsApp</button>
 <button class="main" style="background:var(--gold);color:#222" onclick="downloadPoster()">Download My Shop Poster</button>
 <button class="main" style="background:#fff;color:var(--deep)" onclick="copyShopLink()">Copy My Shop Link</button></div>
@@ -194,36 +186,31 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <input id="pName" placeholder="Product name *"><select id="pCat"></select>
 <input id="pBrand" placeholder="Brand">
 <input id="pPrice" type="number" placeholder="Price UGX *">
-<input id="pOld" type="number" placeholder="Old price UGX (for discount)">
-<textarea id="pDesc" placeholder="Description: size, condition, delivery..."></textarea>
+<input id="pOld" type="number" placeholder="Old price UGX">
+<textarea id="pDesc" placeholder="Description"></textarea>
 <button class="main" id="saveProductBtn" onclick="addProduct()">Add Product</button>
 <button class="main" id="cancelEditBtn" style="display:none;background:#eef2ef;color:#333" onclick="cancelEdit()">Cancel Edit</button></div>
 <h3>My Products</h3><div id="myProducts" class="grid"></div></div>
 <h3 style="margin-top:16px" id="ordersTitle">My Orders</h3><div id="myOrders"></div>
 <button class="main" style="background:#14201a;margin-bottom:30px" onclick="logout()">Log Out</button></section>
-
 <section id="page-about" class="page"><h2>About Kampala Prices</h2>
-<div class="box">Know the real price before you go to market.
-<br><br>Creator WhatsApp: <b>0794619736</b><br>Email: alextakeshi88@gmail.com</div>
+<div class="box">Know the real price before you go to market.<br><br>
+Creator WhatsApp: <b>0794619736</b><br>Email: alextakeshi88@gmail.com</div>
 <div class="box"><h3>How it works</h3>
-<b>Buyers:</b> Search, compare, tap Chat Seller, confirm on WhatsApp, pay seller directly.<br><br>
-<b>Sellers:</b> Sign up as Seller, add products with gallery photos, share your shop poster and link, buyers chat you directly. You keep 100%.<br><br>
-<b>Fake seller?</b> Report on WhatsApp 0794619736.</div></section>
-
+<b>Buyers:</b> Search, compare, Chat Seller on WhatsApp, confirm, pay seller directly.<br><br>
+<b>Sellers:</b> Sign up with Google or email, add products, share your poster. You keep 100%.</div></section>
 <section id="page-terms" class="page"><h2>Terms, Privacy & Disclaimer</h2>
-<div class="box"><b>Terms:</b> Sellers are responsible for prices and products. Buyers must confirm before paying. Kampala Prices only connects buyer and seller.<br><br>
-<b>Privacy:</b> We store name, WhatsApp, area/shop and market to run your account. We do not sell your data.<br><br>
-<b>Disclaimer:</b> Prices can change. Confirm on WhatsApp. Report fake sellers to 0794619736.</div>
+<div class="box"><b>Terms:</b> Sellers are responsible for prices and products. Confirm before paying.<br><br>
+<b>Privacy:</b> We store name, email, WhatsApp contact, shop and market. We do not sell data.<br><br>
+<b>Disclaimer:</b> Prices can change. Report fake sellers to 0794619736.</div>
 <button class="main" onclick="history.back()">Back</button></section>
 </div>
-
 <nav class="bottom">
 <button id="nav-home" class="active" onclick="show('home')">HOME</button>
 <button id="nav-markets" onclick="show('markets')">SHOPS</button>
 <button id="nav-currency" onclick="show('currency')">CURRENCY</button>
 <button id="nav-about" onclick="show('about')">ABOUT</button>
 </nav>
-
 <div class="modal" id="modal" onclick="if(event.target==this)history.back()">
 <div class="sheet" id="sheet"></div></div>
 <div class="drawer" id="drawer">
@@ -251,10 +238,10 @@ const MAIN_CATS=["All","Food & Groceries","Electronics","Clothes & Fashion","Hom
 const $=id=>document.getElementById(id);
 const personSVG=`<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>`;
 function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');
-setTimeout(()=>t.classList.remove('show'),2800);}
+setTimeout(()=>t.classList.remove('show'),3000);}
 function initials(n){return (n||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()}
 function avatarHTML(p){
-if(p&&p.avatar_url)return `<img src="${p.avatar_url}" alt="">`;
+if(p&&p.avatar_url)return `<img src="${p.avatar_url}">`;
 if(p&&p.full_name)return initials(p.full_name);
 return personSVG;}
 function updateHeader(){
@@ -262,9 +249,8 @@ $('headAvatar').innerHTML=avatarHTML(profile);
 if(user&&profile){$('profLabel').style.display='none';$('profBtn').classList.add('logged-in');}
 else{$('profLabel').style.display='inline';$('profLabel').textContent='Login';
 $('profBtn').classList.remove('logged-in');}}
-/* BACK BUTTON SYSTEM */
 function show(p,push=true){
-if(push&&p!==currentPage)history.pushState({page:p},'', '#'+p);
+if(push&&p!==currentPage)history.pushState({page:p},'','#'+p);
 currentPage=p;
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
 let el=$('page-'+p);void el.offsetWidth;el.classList.add('active');
@@ -272,12 +258,11 @@ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('activ
 let n=$('nav-'+p);if(n)n.classList.add('active');
 window.scrollTo(0,0);
 if(p=='markets')renderMarkets();if(p=='profile')loadProfile();}
-function pushOverlay(type){history.pushState({page:currentPage,overlay:type},'', '#'+currentPage);}
+function pushOverlay(){history.pushState({page:currentPage,overlay:1},'','#'+currentPage);}
 window.addEventListener('popstate',e=>{
 if($('modal').classList.contains('open')){$('modal').classList.remove('open');return;}
 if($('drawer').classList.contains('open')){$('drawer').classList.remove('open');return;}
-let p=(e.state&&e.state.page)||'home';
-show(p,false);});
+show((e.state&&e.state.page)||'home',false);});
 function setCat(c){cat=c;renderCats();render();}
 function renderCats(){
 $('cats').innerHTML=MAIN_CATS.map(c=>
@@ -292,11 +277,10 @@ let {data:profs}=await sb.from('profiles').select('*').eq('role','seller');
 sellers={};(profs||[]).forEach(p=>sellers[p.id]=p);
 render();renderDeals();renderRecent();}
 function renderDeals(){
-let deals=products.filter(p=>p.old_price&&p.old_price>p.price)
-.sort((a,b)=>(1-b.price/b.old_price)-(1-a.price/a.old_price)).slice(0,10);
-$('dealsWrap').innerHTML=deals.length?
-`<div class="section-title"><h3>Today's Deals</h3><span onclick="document.getElementById('sortSel').value='drop';render()">See all</span></div>
-<div class="deals">${deals.map((p,i)=>card(p,false,i)).join('')}</div>`:'';}
+let d=products.filter(p=>p.old_price>p.price).slice(0,10);
+$('dealsWrap').innerHTML=d.length?
+`<div class="section-title"><h3>Today's Deals</h3></div>
+<div class="deals">${d.map((p,i)=>card(p,false,i)).join('')}</div>`:'';}
 function renderRecent(){
 let list=recent.map(id=>products.find(p=>p.id==id)).filter(Boolean).slice(0,6);
 $('recentWrap').innerHTML=list.length?
@@ -304,11 +288,10 @@ $('recentWrap').innerHTML=list.length?
 <div class="deals">${list.map((p,i)=>card(p,false,i)).join('')}</div>`:'';}
 function toggleFav(e,id){e.stopPropagation();
 favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];
-localStorage.setItem('kp_favs',JSON.stringify(favs));render();renderDeals();
-toast(favs.includes(id)?'Saved to favourites':'Removed');}
+localStorage.setItem('kp_favs',JSON.stringify(favs));render();renderDeals();}
 function card(p,own=false,i=0){let s=sellers[p.seller_id]||{};
-let off=p.old_price&&p.old_price>p.price?Math.round((1-p.price/p.old_price)*100):0;
-return `<div class="card" style="animation-delay:${i*0.06}s" onclick="openProduct(${p.id})">
+let off=p.old_price>p.price?Math.round((1-p.price/p.old_price)*100):0;
+return `<div class="card" onclick="openProduct(${p.id})">
 ${off?`<span class="off">-${off}%</span>`:''}
 <button class="fav ${favs.includes(p.id)?'on':''}" onclick="toggleFav(event,${p.id})">♥</button>
 <img src="${p.image_url||FB}" onerror="this.src='${FB}'">
@@ -332,84 +315,64 @@ $('sheet').innerHTML=`<div class="sheet-body">
 <div class="big-avatar" style="width:84px;height:84px">${avatarHTML(s)}</div>
 <h2 style="margin-top:10px">${s.shop_name||s.full_name}</h2>
 <p class="small">${s.full_name} • ${s.market||''} • ${s.category||''}<br>${mine.length} products</p>
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(shopLink(sid))}" style="width:130px;margin:12px auto;display:block;border-radius:12px">
-<p class="small">Scan to open this shop</p>
-<button class="wa" style="padding:13px;margin-top:12px" onclick="chatShop('${sid}')">Chat Shop on WhatsApp</button>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(shopLink(sid))}" style="width:130px;margin:12px auto;display:block">
+<button class="wa" style="padding:13px" onclick="chatShop('${sid}')">Chat Shop on WhatsApp</button>
 <button class="main" style="background:#eef2ef;color:var(--deep)" onclick="shareShop('${sid}')">Share Shop</button></div>
 <div class="section-title"><h3>Products</h3></div>
-<div class="grid">${mine.map((p,i)=>card(p,false,i)).join('')||'No products yet'}</div>
-</div>`;
-if(!$('modal').classList.contains('open'))pushOverlay('shop');
+<div class="grid">${mine.map((p,i)=>card(p,false,i)).join('')||'No products yet'}</div></div>`;
+if(!$('modal').classList.contains('open'))pushOverlay();
 $('modal').classList.add('open');}
+function waNum(n){n=(n||'').replace(/\D/g,'');if(n.startsWith('0'))n='256'+n.slice(1);return n;}
 function chatShop(sid){let s=sellers[sid];
-let num=(s.whatsapp||'').replace(/\D/g,'');if(num.startsWith('0'))num='256'+num.slice(1);
-window.open(`https://wa.me/${num}?text=${encodeURIComponent('Hello '+s.shop_name+', I found your shop on Kampala Prices.')}`);}
+window.open(`https://wa.me/${waNum(s.whatsapp)}?text=${encodeURIComponent('Hello '+s.shop_name+', I found your shop on Kampala Prices.')}`);}
 function shareShop(sid){let s=sellers[sid]||profile;
-let text='Shop at '+(s.shop_name||s.full_name)+' on Kampala Prices. Real prices, chat us on WhatsApp: '+shopLink(sid);
+let text='Shop at '+(s.shop_name||s.full_name)+' on Kampala Prices: '+shopLink(sid);
 if(navigator.share)navigator.share({title:s.shop_name,text,url:shopLink(sid)});
 else window.open('https://wa.me/?text='+encodeURIComponent(text));}
-function copyShopLink(){
-navigator.clipboard.writeText(shopLink(user.id))
-.then(()=>toast('Shop link copied. Paste it on WhatsApp Status'))
-.catch(()=>toast(shopLink(user.id)));}
+function copyShopLink(){navigator.clipboard.writeText(shopLink(user.id))
+.then(()=>toast('Shop link copied')).catch(()=>toast(shopLink(user.id)));}
 function downloadPoster(){
-let s=profile,link=shopLink(user.id);
-let qr=new Image();qr.crossOrigin='anonymous';
-qr.onload=()=>{
-let c=document.createElement('canvas');c.width=1080;c.height=1350;
-let x=c.getContext('2d');
-let g=x.createLinearGradient(0,0,1080,1350);
+let s=profile,qr=new Image();qr.crossOrigin='anonymous';
+qr.onload=()=>{let c=document.createElement('canvas');c.width=1080;c.height=1350;
+let x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1350);
 g.addColorStop(0,'#00a651');g.addColorStop(.6,'#007a3d');g.addColorStop(1,'#ffc400');
-x.fillStyle=g;x.fillRect(0,0,1080,1350);
-x.fillStyle='#fff';x.textAlign='center';
+x.fillStyle=g;x.fillRect(0,0,1080,1350);x.fillStyle='#fff';x.textAlign='center';
 x.font='900 54px Arial';x.fillText('KAMPALA PRICES',540,130);
-x.font='700 34px Arial';x.fillText('Real prices. Real sellers.',540,185);
-x.font='900 76px Arial';
-let name=(s.shop_name||s.full_name||'My Shop');
-x.fillText(name.length>22?name.slice(0,22):name,540,330);
-x.font='700 40px Arial';x.fillText((s.market||'')+'  •  '+(s.category||''),540,395);
-x.fillStyle='#fff';
-x.beginPath();x.roundRect(290,470,500,500,36);x.fill();
-x.drawImage(qr,330,510,420,420);
-x.fillStyle='#fff';x.font='900 52px Arial';
-x.fillText('SCAN TO SHOP',540,1080);
-x.font='700 38px Arial';
-x.fillText('See prices. Chat us on WhatsApp.',540,1150);
+x.font='900 76px Arial';x.fillText((s.shop_name||'My Shop').slice(0,22),540,330);
+x.font='700 40px Arial';x.fillText((s.market||'')+' • '+(s.category||''),540,395);
+x.fillStyle='#fff';x.beginPath();x.roundRect(290,470,500,500,36);x.fill();
+x.drawImage(qr,330,510,420,420);x.fillStyle='#fff';
+x.font='900 52px Arial';x.fillText('SCAN TO SHOP',540,1080);
 x.font='900 44px Arial';x.fillText(s.whatsapp||'',540,1240);
-let a=document.createElement('a');
-a.download=(s.shop_name||'kampala-prices-shop')+'-poster.png';
-a.href=c.toDataURL('image/png');a.click();
-toast('Poster downloaded. Post it on Status');};
-qr.onerror=()=>toast('Poster failed. Check internet and retry');
-qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&data='+encodeURIComponent(link);}
+let a=document.createElement('a');a.download='shop-poster.png';
+a.href=c.toDataURL('image/png');a.click();toast('Poster downloaded');};
+qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&data='+encodeURIComponent(shopLink(user.id));}
 function openProduct(id){let p=products.find(x=>x.id==id);if(!p)return;
 let s=sellers[p.seller_id]||{};
 recent=[id,...recent.filter(x=>x!=id)].slice(0,10);
 localStorage.setItem('kp_recent',JSON.stringify(recent));renderRecent();
-let off=p.old_price&&p.old_price>p.price?Math.round((1-p.price/p.old_price)*100):0;
+let off=p.old_price>p.price?Math.round((1-p.price/p.old_price)*100):0;
 let related=products.filter(x=>x.id!=id&&x.category==p.category).slice(0,4);
 $('sheet').innerHTML=`<img src="${p.image_url||FB}" onerror="this.src='${FB}'">
 <div class="sheet-body">
 <button onclick="history.back()" style="float:right;border:none;background:#eef2ef;padding:8px 14px;border-radius:20px;font-weight:900">Close</button>
 <h2>${p.name}</h2>
 <div class="seller-chip" onclick="openShop('${p.seller_id}')">
-<span class="seller-ava">${avatarHTML(s)}</span>${s.shop_name||'Seller'} • ${s.market||''} - View shop</div>
+<span class="seller-ava">${avatarHTML(s)}</span>${s.shop_name||'Seller'} • ${s.market||''}</div>
 <p class="small">${p.brand||''} • ${p.category}</p>
 <p style="font-size:24px;font-weight:900;color:var(--deep);margin:10px 0">UGX ${Number(p.price).toLocaleString()}
-${p.old_price?`<span class="old">${Number(p.old_price).toLocaleString()}</span>`:''}
 ${off?`<span style="color:#e53935;font-size:14px"> Save ${off}%</span>`:''}</p>
-<p style="line-height:1.6">${p.description||'Confirm details with seller on WhatsApp.'}</p>
+<p>${p.description||'Confirm details with seller on WhatsApp.'}</p>
 <button class="wa" style="padding:14px" onclick="chat(${p.id})">Chat Seller on WhatsApp</button>
 <button class="add" style="padding:14px" onclick="addCart(${p.id})">Add to Cart</button>
 <button class="main" style="background:#eef2ef;color:var(--deep)" onclick="shareProduct(${p.id})">Share Product</button>
-${related.length?`<div class="section-title"><h3>Similar Products</h3></div>
-<div class="grid">${related.map((x,i)=>card(x,false,i)).join('')}</div>`:''}
-</div>`;
-if(!$('modal').classList.contains('open'))pushOverlay('product');
+${related.length?`<div class="section-title"><h3>Similar</h3></div>
+<div class="grid">${related.map((x,i)=>card(x,false,i)).join('')}</div>`:''}</div>`;
+if(!$('modal').classList.contains('open'))pushOverlay();
 $('modal').classList.add('open');}
 function shareProduct(id){let p=products.find(x=>x.id==id);
 let text=p.name+' - UGX '+Number(p.price).toLocaleString()+' on Kampala Prices: '+productLink(id);
-if(navigator.share)navigator.share({title:'Kampala Prices',text,url:productLink(id)});
+if(navigator.share)navigator.share({text,url:productLink(id)});
 else window.open('https://wa.me/?text='+encodeURIComponent(text));}
 function render(){let q=$('q').value.toLowerCase();
 let list=products.filter(p=>{if(cat!='All'&&p.category!=cat)return false;
@@ -432,28 +395,15 @@ return `<div class="shop-row" onclick="openShop('${s.id}')">
 <span class="small">${s.market||''} • ${s.category||''} • ${c} products</span></div><b>›</b></div>`}).join(''):
 `<div class="box">No shops yet.</div>`;
 let ms=[...new Set(shops.map(s=>s.market).filter(Boolean))];
-$('markets').innerHTML=ms.length?ms.map(m=>{
-let c=products.filter(p=>sellers[p.seller_id]?.market==m).length;
-return `<div class="box" onclick="show('home');$('q').value='${m}';render()">
-<b>${m}</b><br><span class="small">${c} products</span></div>`}).join(''):
-`<div class="box">No markets yet.</div>`;}
+$('markets').innerHTML=ms.map(m=>`<div class="box" onclick="show('home');$('q').value='${m}';render()"><b>${m}</b></div>`).join('')||'<div class="box">No markets yet.</div>';}
 function chat(id){let p=products.find(x=>x.id==id),s=sellers[p.seller_id];
-let num=(s.whatsapp||'').replace(/\D/g,'');if(num.startsWith('0'))num='256'+num.slice(1);
-window.open(`https://wa.me/${num}?text=${encodeURIComponent(
-'Hello '+s.shop_name+', I saw '+p.name+' on Kampala Prices for UGX '+Number(p.price).toLocaleString()+'. Is it available today?')}`);}
-function addCart(id){if(!user){toast('Log in as a buyer first');profileTap();return}
+window.open(`https://wa.me/${waNum(s.whatsapp)}?text=${encodeURIComponent('Hello '+s.shop_name+', I saw '+p.name+' on Kampala Prices for UGX '+Number(p.price).toLocaleString()+'. Is it available today?')}`);}
+function addCart(id){if(!user){toast('Log in first');profileTap();return}
 cart[id]=(cart[id]||0)+1;updateCart();
-if($('modal').classList.contains('open'))$('modal').classList.remove('open');
-openCart();}
-function openCart(){
-if(!$('drawer').classList.contains('open'))pushOverlay('cart');
+$('modal').classList.remove('open');openCart();}
+function openCart(){if(!$('drawer').classList.contains('open'))pushOverlay();
 $('drawer').classList.add('open');updateCart()}
-function cartText(){let lines=[],total=0;
-for(let id in cart){let p=products.find(x=>x.id==id);
-lines.push(p.name+' x'+cart[id]+' = UGX '+(p.price*cart[id]).toLocaleString());
-total+=p.price*cart[id];}
-return {lines,total};}
-function updateCart(){let n=Object.values(cart).reduce((a,b)=>a+b,0);$('cc').textContent=n;
+function updateCart(){$('cc').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
 let t=0,h='';for(let id in cart){let p=products.find(x=>x.id==id);t+=p.price*cart[id];
 h+=`<div class="box"><b>${p.name}</b><br>UGX ${Number(p.price).toLocaleString()} x ${cart[id]}<br>
 <button onclick="qty(${id},-1)">-</button> ${cart[id]} <button onclick="qty(${id},1)">+</button></div>`}
@@ -462,15 +412,13 @@ $('cartTotal').textContent='Total: UGX '+t.toLocaleString();}
 function qty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart()}
 function checkoutWhatsApp(){
 if(!Object.keys(cart).length)return toast('Basket empty');
-let first=products.find(x=>x.id==Object.keys(cart)[0]);
-let s=sellers[first.seller_id];
-let num=(s.whatsapp||'').replace(/\D/g,'');if(num.startsWith('0'))num='256'+num.slice(1);
-let c=cartText();
-window.open(`https://wa.me/${num}?text=${encodeURIComponent(
-'Hello '+s.shop_name+', I want to order from Kampala Prices:\n'+c.lines.join('\n')+
-'\nTotal: UGX '+c.total.toLocaleString()+'\nIs it available today?')}`);}
+let first=products.find(x=>x.id==Object.keys(cart)[0]),s=sellers[first.seller_id];
+let lines=[],total=0;
+for(let id in cart){let p=products.find(x=>x.id==id);
+lines.push(p.name+' x'+cart[id]);total+=p.price*cart[id];}
+window.open(`https://wa.me/${waNum(s.whatsapp)}?text=${encodeURIComponent('Hello '+s.shop_name+', I want to order:\n'+lines.join('\n')+'\nTotal: UGX '+total.toLocaleString())}`);}
 async function checkout(){
-if(!user||profile?.role!='buyer'){toast('Log in as buyer to order');return}
+if(!user||profile?.role!='buyer')return toast('Log in as buyer to order');
 if(!Object.keys(cart).length)return toast('Basket empty');
 let by={};for(let id in cart){let p=products.find(x=>x.id==id);
 by[p.seller_id]=by[p.seller_id]||{items:[],total:0};
@@ -479,14 +427,35 @@ for(let sid in by){let {error}=await sb.from('orders').insert({
 buyer_id:user.id,seller_id:sid,items:by[sid].items.join(', '),total:by[sid].total});
 if(error)return toast(error.message);}
 toast('Order placed!');cart={};updateCart();history.back();}
-function profileTap(){if(user)show('profile');
+/* AUTH: GOOGLE + EMAIL */
+function profileTap(){
+if(user&&profile)show('profile');
+else if(user&&!profile)startCompleteProfile();
 else{show('auth');$('authChoice').style.display='block';
-$('roleChoice').style.display='none';$('authForm').style.display='none';}}
+$('roleChoice').style.display='none';$('authForm').style.display='none';
+$('authTitle').textContent='Account';}}
+async function googleLogin(){
+let {error}=await sb.auth.signInWithOAuth({provider:'google',
+options:{redirectTo:location.origin+location.pathname}});
+if(error)toast(error.message);}
+function startCompleteProfile(){
+mode='complete';show('auth');
+$('authTitle').textContent='Finish Your Profile';
+$('authChoice').style.display='none';
+$('authForm').style.display='none';
+$('roleChoice').style.display='block';
+let m=user.user_metadata||{};
+$('fullName').value=m.full_name||m.name||'';
+pendingAvatar=m.avatar_url||m.picture||null;}
 function authMode(m){mode=m;$('authChoice').style.display='none';
-$('roleChoice').style.display='block';$('authTitle').textContent=m=='login'?'Log In':'Sign Up';}
-function roleMode(r){role=r;$('roleChoice').style.display='none';$('authForm').style.display='block';
-$('signupFields').style.display=mode=='signup'?'block':'none';
-$('termsRow').style.display=mode=='signup'?'block':'none';
+$('roleChoice').style.display='block';
+$('authTitle').textContent=m=='login'?'Log In':'Sign Up';}
+function roleMode(r){role=r;$('roleChoice').style.display='none';
+$('authForm').style.display='block';
+let signup=(mode=='signup'||mode=='complete');
+$('signupFields').style.display=signup?'block':'none';
+$('termsRow').style.display=signup?'block':'none';
+$('emailFields').style.display=mode=='complete'?'none':'block';
 $('sellerFields').style.display=r=='seller'?'block':'none';
 $('buyerFields').style.display=r=='buyer'?'block':'none';
 $('signupAvatar').innerHTML=pendingAvatar?`<img src="${pendingAvatar}">`:personSVG;
@@ -502,45 +471,53 @@ c.getContext('2d').drawImage(img,0,0,c.width,c.height);}
 cb(c.toDataURL('image/jpeg',0.78));};
 img.src=URL.createObjectURL(file);}
 function pickSignupAvatar(e){let f=e.target.files[0];if(!f)return;
-compressPhoto(f,256,url=>{pendingAvatar=url;$('signupAvatar').innerHTML=`<img src="${url}">`;toast('Photo added');});}
+compressPhoto(f,256,url=>{pendingAvatar=url;
+$('signupAvatar').innerHTML=`<img src="${url}">`;toast('Photo added');});}
 function pickProductPhoto(e){let f=e.target.files[0];if(!f)return;
 compressPhoto(f,800,url=>{pendingProductImg=url;
-$('pPreview').src=url;$('pPreview').style.display='block';toast('Product photo added');});}
-function emailFromPhone(){return $('phone').value.replace(/\D/g,'')+'@kampalaprices.local'}
+$('pPreview').src=url;$('pPreview').style.display='block';toast('Photo added');});}
 async function saveProfile(){
 let row={id:user.id,role:role||profile?.role||'buyer',
-full_name:$('fullName').value.trim()||profile?.full_name||'Kampala Prices User',
+full_name:$('fullName').value.trim()||profile?.full_name||
+user.user_metadata?.full_name||'Kampala Prices User',
 whatsapp:$('phone').value.trim()||profile?.whatsapp||'',
 area:$('area').value||profile?.area||'',
 shop_name:$('shopName').value||profile?.shop_name||'',
 market:$('market').value,category:$('sellerCat').value,
-avatar_url:pendingAvatar||profile?.avatar_url||null};
+avatar_url:pendingAvatar||profile?.avatar_url||
+user.user_metadata?.avatar_url||null};
 let {error}=await sb.from('profiles').upsert(row);
-if(error&&String(error.message).includes('avatar_url')){
-delete row.avatar_url;let r=await sb.from('profiles').upsert(row);error=r.error;}
 return error;}
 async function submitAuth(){
 $('authMsg').textContent='Please wait...';
-if(mode=='signup'&&!$('agree').checked)return $('authMsg').textContent='Please accept Terms first.';
-let email=emailFromPhone(),pass=$('pass').value,res;
+if((mode=='signup'||mode=='complete')&&!$('agree').checked)
+return $('authMsg').textContent='Please accept Terms first.';
+if(mode=='complete'){
+let error=await saveProfile();
+if(error)return $('authMsg').textContent=error.message;
+await getProfile();await load();show('home');
+toast('Welcome '+(profile?profile.full_name.split(' ')[0]:''));return;}
+let email=$('email').value.trim(),pass=$('pass').value,res;
+if(!email||!pass)return $('authMsg').textContent='Enter email and password.';
 if(mode=='signup'){
 res=await sb.auth.signUp({email,password:pass});
-if(res.error&&/already|registered|exists/i.test(res.error.message)){
-res=await sb.auth.signInWithPassword({email,password:pass});}
+if(res.error&&/already|registered|exists/i.test(res.error.message))
+res=await sb.auth.signInWithPassword({email,password:pass});
 }else res=await sb.auth.signInWithPassword({email,password:pass});
 if(res.error)return $('authMsg').textContent=
-/invalid login/i.test(res.error.message)?'Wrong number or password.':res.error.message;
+/invalid login/i.test(res.error.message)?'Wrong email or password.':res.error.message;
 user=res.data.user||res.data.session?.user;
 if(!user){let s=await sb.auth.getSession();user=s.data.session?.user;}
-if(!user)return $('authMsg').textContent='Turn OFF Confirm email in Supabase first.';
+if(!user)return $('authMsg').textContent=
+'Check your email to confirm, or turn OFF Confirm email in Supabase.';
 await getProfile();
-if(mode=='signup'||!profile||pendingAvatar){
+if(mode=='signup'||!profile){
 let error=await saveProfile();
 if(error)return $('authMsg').textContent=error.message;
 await getProfile();}
 if(profile&&role&&profile.role!=role){
 let r=profile.role;await sb.auth.signOut();user=null;profile=null;updateHeader();
-return $('authMsg').textContent='This number is registered as '+r+'. Log in as '+r+'.';}
+return $('authMsg').textContent='This account is a '+r+'. Log in as '+r+'.';}
 updateHeader();await load();show('home');
 toast('Welcome '+(profile?profile.full_name.split(' ')[0]:''));}
 async function getProfile(){if(!user){profile=null;updateHeader();return}
@@ -548,7 +525,8 @@ let {data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
 profile=data||null;updateHeader();}
 async function loadProfile(){
 if(!user){profileTap();return}
-await getProfile();if(!profile)return;
+await getProfile();
+if(!profile){startCompleteProfile();return}
 let mine=products.filter(p=>p.seller_id==user.id);
 let col=profile.role=='seller'?'seller_id':'buyer_id';
 let {data:orders}=await sb.from('orders').select('*').eq(col,user.id)
@@ -561,25 +539,22 @@ $('profileBox').innerHTML=`
 <div class="badge">${profile.role.toUpperCase()}</div>
 <div style="font-size:14px;line-height:1.6">
 ${profile.role=='seller'?`<b>${profile.shop_name||''}</b><br>${profile.market||''} • ${profile.category||''}<br>`:''}
-${profile.role=='buyer'&&profile.area?profile.area+'<br>':''}
-WhatsApp: ${profile.whatsapp||''}</div></div>
+${user.email||''}<br>WhatsApp: ${profile.whatsapp||''}</div></div>
 <div class="stats">
 <div><b>${profile.role=='seller'?mine.length:orders.length}</b>${profile.role=='seller'?'My Products':'My Purchases'}</div>
-<div><b>${orders.length}</b>${profile.role=='seller'?'Orders Received':'Orders Placed'}</div></div>`;
+<div><b>${orders.length}</b>Orders</div></div>`;
 updateHeader();
 $('sellerDash').style.display=profile.role=='seller'?'block':'none';
 $('ordersTitle').textContent=profile.role=='seller'?'Orders Received':'My Purchases';
 $('myProducts').innerHTML=mine.map((p,i)=>card(p,true,i)).join('')||'No products yet';
 $('myOrders').innerHTML=orders.map(o=>
-`<div class="box"><b>${o.items}</b><br>UGX ${Number(o.total).toLocaleString()} • ${o.status}
-<br><span class="small">${new Date(o.created_at).toLocaleString()}</span></div>`).join('')
+`<div class="box"><b>${o.items}</b><br>UGX ${Number(o.total).toLocaleString()} • ${o.status}</div>`).join('')
 ||'<div class="box">No orders yet</div>';}
 function uploadAvatar(e){let f=e.target.files[0];if(!f)return;
 compressPhoto(f,256,async url=>{
-profile.avatar_url=url;pendingAvatar=url;updateHeader();
 let {error}=await sb.from('profiles').update({avatar_url:url}).eq('id',user.id);
 if(error)return toast(error.message);
-await getProfile();loadProfile();load();toast('Profile photo updated');});}
+await getProfile();loadProfile();load();toast('Photo updated');});}
 function editProduct(id){let p=products.find(x=>x.id==id);editingId=id;
 $('productFormTitle').textContent='Edit Product';
 $('saveProductBtn').textContent='Save Changes';
@@ -603,21 +578,19 @@ description:$('pDesc').value};
 let res=editingId?await sb.from('products').update(row).eq('id',editingId)
 :await sb.from('products').insert(row);
 if(res.error)return toast(res.error.message);
-toast(editingId?'Product updated':'Product added');
-cancelEdit();await load();loadProfile();}
-async function delProduct(id){if(!confirm('Delete this product?'))return;
-await sb.from('products').delete().eq('id',id);await load();loadProfile();toast('Deleted');}
+toast(editingId?'Updated':'Product added');cancelEdit();await load();loadProfile();}
+async function delProduct(id){if(!confirm('Delete?'))return;
+await sb.from('products').delete().eq('id',id);await load();loadProfile();}
 async function logout(){await sb.auth.signOut();user=null;profile=null;pendingAvatar=null;
 updateHeader();show('home');toast('Logged out');}
-let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,
-TZS:1.45,RWF:2.6,CDF:1.3,ZAR:210,NGN:2.4,INR:44,AED:1013,SAR:992,CAD:2650,AUD:2430};
+let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,TZS:1.45,RWF:2.6,ZAR:210,NGN:2.4,INR:44,AED:1013};
 async function initCurr(){
 try{let d=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();
 Object.keys(rates).forEach(c=>{if(c!='UGX'&&d.rates[c])rates[c]=d.rates.UGX/d.rates[c]});}catch(e){}
 let o=Object.keys(rates).map(c=>`<option>${c}</option>`).join('');
 $('from').innerHTML=o;$('to').innerHTML=o;$('from').value='USD';$('to').value='UGX';
-$('rates').innerHTML=Object.keys(rates)
-.map(c=>`1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}<br>`).join('');convert();}
+$('rates').innerHTML=Object.keys(rates).map(c=>`1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}<br>`).join('');
+convert();}
 function convert(){let r=($('amt').value*rates[$('from').value])/rates[$('to').value];
 $('cres').textContent=`${$('amt').value} ${$('from').value} = ${Math.round(r).toLocaleString()} ${$('to').value}`;}
 (async()=>{
@@ -625,16 +598,15 @@ let opts=ALL_CATS.map(c=>`<option>${c}</option>`).join('');
 $('sellerCat').innerHTML=opts;$('pCat').innerHTML=opts;
 renderCats();updateHeader();
 history.replaceState({page:'home'},'','#home');
-let start=Date.now();
 let {data}=await sb.auth.getSession();user=data.session?.user||null;
 await getProfile();await load();initCurr();
-let params=new URLSearchParams(location.search);
-let wait=Math.max(0,2100-(Date.now()-start));
 setTimeout(()=>{$('splash').classList.add('hide');
 setTimeout(()=>{$('splash').remove();
+let params=new URLSearchParams(location.search);
 if(params.get('shop'))openShop(params.get('shop'));
-if(params.get('product'))openProduct(Number(params.get('product')));
-},600);},wait);
+else if(params.get('product'))openProduct(Number(params.get('product')));
+else if(user&&!profile)startCompleteProfile();
+},500);},1800);
 })();
 </script>
 </body></html>
