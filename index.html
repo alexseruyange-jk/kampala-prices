@@ -5,8 +5,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{background:#f2f3f5;color:#111;padding-bottom:70px}
-header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-index:20}
+body{background:#f2f3f5;color:#111;padding-bottom:70px;overflow-x:hidden}
+header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .logo{font-size:17px;font-weight:900;cursor:pointer;white-space:nowrap}.logo span{color:#ffd600}
 .logo i{background:#ffd600;color:#0a6b33;font-style:normal;padding:3px 7px;border-radius:6px;margin-right:5px}
@@ -14,45 +14,52 @@ header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-i
 .cart-btn{background:#ffd600;border:none;padding:9px 12px;border-radius:20px;font-weight:800;cursor:pointer}
 .prof-btn{background:none;border:none;color:#fff;display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:800;font-size:13px}
 .avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:#0a6b33;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;border:2px solid #ffd600;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img,.big-avatar img,.signup-avatar img{width:100%;height:100%;object-fit:cover}
 .avatar svg{width:22px;height:22px;fill:#0a6b33}
 .live{background:#fff3cd;text-align:center;padding:8px;font-size:13px;font-weight:700}
 .wrap{max-width:1100px;margin:auto;padding:14px}
-.page{display:none}.page.active{display:block;animation:fadeIn .25s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{background:#0a6b33;color:#fff;border-radius:8px;padding:20px}
+.page{display:none}
+.page.active{display:block;animation:pageIn .38s cubic-bezier(.22,.9,.3,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateX(34px) scale(.99)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,#0a6b33,#064d24);color:#fff;border-radius:12px;padding:22px;box-shadow:0 8px 20px rgba(10,107,51,.25)}
 .hero h1{font-size:28px;line-height:1.15}.hero h1 span{color:#ffd600}
-.hero p{font-size:14px;margin:10px 0;line-height:1.5}
-.cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee}
-.cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:11px;font-weight:800;border-right:1px solid #eee}
+.hero p{font-size:14px;margin:10px 0;line-height:1.5;opacity:.95}
+.cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #eee;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:11px;font-weight:800;border-right:1px solid #eee;transition:.2s}
 .cat-bar div.active{background:#0a6b33;color:#fff}
-.more-cats{display:none;background:#fff;border:1px solid #eee;border-radius:8px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px}
+.more-cats{display:none;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px;animation:pageIn .3s ease both}
 .more-cats.open{display:grid}
-.more-cats button{padding:11px 4px;border:1px solid #ddd;background:#f6f7f9;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer}
+.more-cats button{padding:11px 4px;border:1px solid #ddd;background:#f6f7f9;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
 .more-cats button.active{background:#0a6b33;color:#fff}
-.search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:15px}
-.search button{background:#0a6b33;color:#fff;border:none;padding:12px 16px;border-radius:6px;font-weight:800;cursor:pointer}
+.search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.search button{background:#0a6b33;color:#fff;border:none;padding:12px 16px;border-radius:8px;font-weight:800;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee}
+.card{background:#fff;border-radius:10px;overflow:hidden;border:1px solid #eee;box-shadow:0 2px 8px rgba(0,0,0,.05);animation:cardIn .45s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .card img{width:100%;height:150px;object-fit:cover;background:#eee}.cb{padding:12px}
 .card h3{font-size:15px;min-height:36px}.small{font-size:12px;color:#666;line-height:1.5}
 .price{font-size:17px;font-weight:900;color:#0a6b33}.old{color:#999;text-decoration:line-through;font-size:12px}
-.add,.wa,.main{width:100%;border:none;padding:11px;border-radius:6px;font-weight:800;margin-top:6px;cursor:pointer}
+.add,.wa,.main{width:100%;border:none;padding:11px;border-radius:8px;font-weight:800;margin-top:6px;cursor:pointer;transition:.15s}
+.add:active,.wa:active,.main:active{transform:scale(.98)}
 .add{background:#111;color:#fff}.wa{background:#25D366;color:#fff}.main{background:#0a6b33;color:#fff;padding:13px}
-.box{background:#fff;border-radius:8px;padding:16px;border:1px solid #eee;margin:12px 0;line-height:1.6}
-.box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;margin:6px 0;font-size:15px}
+.box{background:#fff;border-radius:10px;padding:16px;border:1px solid #eee;margin:12px 0;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.box input,.box select,.box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:15px}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.choice button{padding:20px;border:2px solid #0a6b33;background:#fff;border-radius:8px;font-weight:900;font-size:16px;cursor:pointer}
+.choice button{padding:22px;border:2px solid #0a6b33;background:#fff;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 0;z-index:30}
-.bottom button{border:none;background:none;font-weight:800;color:#666;cursor:pointer}.bottom button.active{color:#0a6b33}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:60;transform:translateX(100%);transition:.3s;padding:16px;overflow:auto}
+.bottom button{border:none;background:none;font-weight:800;color:#666;cursor:pointer;padding:4px 8px;border-radius:8px;transition:.2s}
+.bottom button.active{color:#0a6b33;background:#e8f5ee}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:60;transform:translateX(100%);transition:.35s cubic-bezier(.22,.9,.3,1);padding:16px;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.2)}
 .drawer.open{transform:none}a{color:#0a6b33;font-weight:700}
-.profile-head{background:#0a6b33;color:#fff;border-radius:12px;padding:24px 16px;text-align:center}
-.big-avatar{width:96px;height:96px;border-radius:50%;background:#fff;color:#0a6b33;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;overflow:hidden;border:4px solid #ffd600;cursor:pointer;position:relative}
-.big-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-head{background:linear-gradient(135deg,#0a6b33,#064d24);color:#fff;border-radius:14px;padding:26px 16px;text-align:center;box-shadow:0 8px 20px rgba(10,107,51,.25)}
+.big-avatar{width:104px;height:104px;border-radius:50%;background:#fff;color:#0a6b33;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;overflow:hidden;border:4px solid #ffd600;cursor:pointer}
+.change-photo{margin-top:12px;background:#ffd600;color:#0a6b33;border:none;padding:10px 18px;border-radius:20px;font-weight:900;cursor:pointer}
+.signup-avatar-wrap{text-align:center;padding:8px 0 14px}
+.signup-avatar{width:104px;height:104px;border-radius:50%;background:#e8f5ee;color:#0a6b33;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px dashed #0a6b33;cursor:pointer}
+.signup-avatar svg{width:48px;height:48px;fill:#0a6b33}
 .badge{display:inline-block;background:#ffd600;color:#0a6b33;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin:6px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.stats div{background:#fff;border:1px solid #eee;border-radius:8px;padding:16px;text-align:center}
+.stats div{background:#fff;border:1px solid #eee;border-radius:10px;padding:16px;text-align:center}
 .stats b{font-size:22px;color:#0a6b33;display:block}
 #splash{position:fixed;inset:0;background:#0a6b33;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
@@ -112,8 +119,15 @@ header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-i
 <div id="roleChoice" style="display:none"><p>Continue as:</p><div class="choice">
 <button onclick="roleMode('buyer')">Buyer</button>
 <button onclick="roleMode('seller')">Seller</button></div></div>
+
 <div id="authForm" class="box" style="display:none">
 <div id="signupFields">
+<div class="signup-avatar-wrap">
+<div class="signup-avatar" id="signupAvatar" onclick="document.getElementById('signupAvatarFile').click()"></div>
+<button type="button" class="change-photo" onclick="document.getElementById('signupAvatarFile').click()">Add Profile Photo</button>
+<div class="small">Tap to choose from your gallery</div>
+<input type="file" id="signupAvatarFile" accept="image/*" style="display:none" onchange="pickSignupAvatar(event)">
+</div>
 <label>Full name</label><input id="fullName">
 <div id="sellerFields" style="display:none">
 <label>Shop name</label><input id="shopName">
@@ -176,7 +190,7 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <script>
 const sb=supabase.createClient("https://ofdppxemiapkwlxudxwj.supabase.co",
 "sb_publishable_84_5uun-Ad5kdjSGzrY28A_X5F-KU3g");
-let user=null,profile=null,products=[],sellers={},cart={},cat="All",mode="",role="";
+let user=null,profile=null,products=[],sellers={},cart={},cat="All",mode="",role="",pendingAvatar=null;
 const FB="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600";
 const ALL_CATS=["Food & Groceries","Electronics","Phones & Accessories","Clothes & Fashion",
 "Home & Kitchen","Beauty & Cosmetics","Health & Pharmacy","Computers & Laptops",
@@ -189,7 +203,7 @@ const MAIN_CATS=["All","Food & Groceries","Electronics","Clothes & Fashion","Hom
 const $=id=>document.getElementById(id);
 const personSVG=`<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>`;
 function initials(n){return (n||'?').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}
-function avatarHTML(p,big=false){
+function avatarHTML(p){
 if(p&&p.avatar_url)return `<img src="${p.avatar_url}">`;
 if(p&&p.full_name)return initials(p.full_name);
 return personSVG;}
@@ -198,7 +212,7 @@ $('headAvatar').innerHTML=avatarHTML(profile);
 $('profLabel').textContent=profile?profile.full_name.split(' ')[0]:'Login';}
 function show(p){
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
-$('page-'+p).classList.add('active');
+let el=$('page-'+p);void el.offsetWidth;el.classList.add('active');
 document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
 let n=$('nav-'+p);if(n)n.classList.add('active');
 window.scrollTo(0,0);
@@ -215,8 +229,8 @@ let {data}=await sb.from('products').select('*').order('created_at',{ascending:f
 products=data||[];
 let {data:profs}=await sb.from('profiles').select('*').eq('role','seller');
 sellers={};(profs||[]).forEach(p=>sellers[p.id]=p);render();}
-function card(p,own=false){let s=sellers[p.seller_id]||{};
-return `<div class="card"><img src="${p.image_url||FB}" onerror="this.src='${FB}'">
+function card(p,own=false,i=0){let s=sellers[p.seller_id]||{};
+return `<div class="card" style="animation-delay:${i*0.06}s"><img src="${p.image_url||FB}" onerror="this.src='${FB}'">
 <div class="cb"><h3>${p.name}</h3>
 <div class="small">${p.brand||''} • ${p.category}<br>${s.shop_name||'Seller'} • ${s.market||''}<br>${p.description||''}</div>
 <div class="price">UGX ${Number(p.price).toLocaleString()}
@@ -228,7 +242,7 @@ function render(){let q=$('q').value.toLowerCase();
 let list=products.filter(p=>{if(cat!='All'&&p.category!=cat)return false;
 let s=sellers[p.seller_id]||{};
 return (p.name+' '+(p.brand||'')+' '+(s.shop_name||'')+' '+(s.market||'')+' '+p.category).toLowerCase().includes(q);});
-$('grid').innerHTML=list.length?list.map(p=>card(p)).join(''):
+$('grid').innerHTML=list.length?list.map((p,i)=>card(p,false,i)).join(''):
 `<div class="box" style="grid-column:1/-1;text-align:center">No products in ${cat} yet.<br>Sellers, sign up and add the first one.</div>`;}
 function renderMarkets(){
 let ms=[...new Set(Object.values(sellers).map(s=>s.market).filter(Boolean))];
@@ -271,7 +285,19 @@ function roleMode(r){role=r;$('roleChoice').style.display='none';$('authForm').s
 $('signupFields').style.display=mode=='signup'?'block':'none';
 $('termsRow').style.display=mode=='signup'?'block':'none';
 $('sellerFields').style.display=r=='seller'?'block':'none';
-$('buyerFields').style.display=r=='buyer'?'block':'none';}
+$('buyerFields').style.display=r=='buyer'?'block':'none';
+$('signupAvatar').innerHTML=pendingAvatar?`<img src="${pendingAvatar}">`:personSVG;}
+function compressPhoto(file,cb){
+let img=new Image();img.onload=()=>{
+let c=document.createElement('canvas');c.width=c.height=256;
+let x=c.getContext('2d');let s=Math.min(img.width,img.height);
+x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+cb(c.toDataURL('image/jpeg',0.8));};
+img.src=URL.createObjectURL(file);}
+function pickSignupAvatar(e){
+let f=e.target.files[0];if(!f)return;
+compressPhoto(f,url=>{pendingAvatar=url;
+$('signupAvatar').innerHTML=`<img src="${url}">`;});}
 function emailFromPhone(){return $('phone').value.replace(/\D/g,'')+'@kampalaprices.local'}
 async function submitAuth(){$('authMsg').textContent='Please wait...';
 if(mode=='signup'&&!$('agree').checked)return $('authMsg').textContent='Please accept Terms first.';
@@ -283,7 +309,8 @@ user=res.data.user;
 if(!user)return $('authMsg').textContent='Turn OFF Confirm email in Supabase first.';
 if(mode=='signup'){let {error}=await sb.from('profiles').insert({id:user.id,role:role,
 full_name:$('fullName').value,whatsapp:$('phone').value,area:$('area').value,
-shop_name:$('shopName').value,market:$('market').value,category:$('sellerCat').value});
+shop_name:$('shopName').value,market:$('market').value,category:$('sellerCat').value,
+avatar_url:pendingAvatar});
 if(error)return $('authMsg').textContent=error.message;}
 await getProfile();
 if(profile&&profile.role!=role){let r=profile.role;await sb.auth.signOut();
@@ -300,9 +327,9 @@ let {data:orders}=await sb.from('orders').select('*').eq(col,user.id)
 .order('created_at',{ascending:false});orders=orders||[];
 $('profileBox').innerHTML=`
 <div class="profile-head">
-<div class="big-avatar" onclick="document.getElementById('avatarFile').click()">${avatarHTML(profile,true)}</div>
-<div class="small" style="color:#fff;opacity:.85">Tap photo to change profile picture</div>
-<h2 style="margin-top:8px">${profile.full_name}</h2>
+<div class="big-avatar" onclick="document.getElementById('avatarFile').click()">${avatarHTML(profile)}</div>
+<button class="change-photo" onclick="document.getElementById('avatarFile').click()">Change Profile Photo</button>
+<h2 style="margin-top:12px">${profile.full_name}</h2>
 <div class="badge">${profile.role.toUpperCase()}</div>
 <div style="font-size:14px;line-height:1.6">
 ${profile.role=='seller'?`<b>${profile.shop_name||''}</b><br>${profile.market||''} • ${profile.category||''}<br>`:''}
@@ -313,22 +340,17 @@ WhatsApp: ${profile.whatsapp}</div></div>
 <div><b>${orders.length}</b>${profile.role=='seller'?'Orders Received':'Orders Placed'}</div></div>`;
 $('sellerDash').style.display=profile.role=='seller'?'block':'none';
 $('ordersTitle').textContent=profile.role=='seller'?'Orders Received / Recent Sales':'My Purchases';
-$('myProducts').innerHTML=mine.map(p=>card(p,true)).join('')||'No products yet';
+$('myProducts').innerHTML=mine.map((p,i)=>card(p,true,i)).join('')||'No products yet';
 $('myOrders').innerHTML=orders.map(o=>
 `<div class="box"><b>${o.items}</b><br>UGX ${Number(o.total).toLocaleString()} • ${o.status}
 <br><span class="small">${new Date(o.created_at).toLocaleString()}</span></div>`).join('')
 ||'<div class="box">No orders yet</div>';}
 function uploadAvatar(e){
-let file=e.target.files[0];if(!file)return;
-let img=new Image();img.onload=async()=>{
-let c=document.createElement('canvas');c.width=c.height=256;
-let x=c.getContext('2d');let s=Math.min(img.width,img.height);
-x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
-let url=c.toDataURL('image/jpeg',0.8);
+let f=e.target.files[0];if(!f)return;
+compressPhoto(f,async url=>{
 let {error}=await sb.from('profiles').update({avatar_url:url}).eq('id',user.id);
-if(error)return alert(error.message+' - Did you run the avatar SQL?');
-profile.avatar_url=url;updateHeader();loadProfile();load();};
-img.src=URL.createObjectURL(file);}
+if(error)return alert(error.message+' - Did you run the avatar SQL in Supabase?');
+profile.avatar_url=url;updateHeader();loadProfile();load();});}
 async function addProduct(){
 if(!$('pName').value||!$('pPrice').value)return alert('Name and price required');
 let {error}=await sb.from('products').insert({seller_id:user.id,
@@ -339,7 +361,7 @@ if(error)return alert(error.message);
 alert('Product added!');await load();loadProfile();}
 async function delProduct(id){if(!confirm('Delete this product?'))return;
 await sb.from('products').delete().eq('id',id);await load();loadProfile();}
-async function logout(){await sb.auth.signOut();user=null;profile=null;
+async function logout(){await sb.auth.signOut();user=null;profile=null;pendingAvatar=null;
 updateHeader();show('home');}
 let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,
 TZS:1.45,RWF:2.6,CDF:1.3,ZAR:210,NGN:2.4,INR:44,AED:1013,SAR:992,CAD:2650,AUD:2430};
