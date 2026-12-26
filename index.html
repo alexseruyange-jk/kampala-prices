@@ -13,7 +13,9 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 .cart-btn{background:#ffd600;border:none;padding:9px 12px;border-radius:20px;font-weight:800;cursor:pointer}
 .prof{background:#fff;border:none;padding:9px 12px;border-radius:20px;font-weight:800;cursor:pointer}
 .live{background:#fff3cd;text-align:center;padding:8px;font-size:13px;font-weight:700}
-.wrap{max-width:1100px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+.page{display:none}.page.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero{background:#0a6b33;color:#fff;border-radius:8px;padding:20px}
 .hero h1{font-size:28px;line-height:1.15}.hero h1 span{color:#ffd600}
 .hero p{font-size:14px;margin:10px 0;line-height:1.5}
@@ -37,7 +39,29 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 .bottom button{border:none;background:none;font-weight:800;color:#666;cursor:pointer}.bottom button.active{color:#0a6b33}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:60;transform:translateX(100%);transition:.3s;padding:16px;overflow:auto}
 .drawer.open{transform:none}a{color:#0a6b33;font-weight:700}
+/* SPLASH */
+#splash{position:fixed;inset:0;background:#0a6b33;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s ease}
+#splash.hide{opacity:0;pointer-events:none}
+.spinner{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#ffd600;animation:spin .8s linear infinite;position:absolute}
+@keyframes spin{to{transform:rotate(360deg)}}
+.splash-logo{background:#ffd600;color:#0a6b33;font-weight:900;font-size:34px;padding:14px 20px;border-radius:16px;opacity:0;transform:scale(.6);animation:pop .6s ease .7s forwards;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.splash-name{margin-top:18px;font-size:28px;font-weight:900;letter-spacing:1px;opacity:0;transform:translateY(14px);animation:rise .6s ease 1.15s forwards}
+.splash-name span{color:#ffd600}
+.splash-tag{margin-top:6px;font-size:13px;opacity:0;animation:rise .6s ease 1.45s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.splash-bar{width:150px;height:4px;background:rgba(255,255,255,.25);border-radius:20px;margin-top:26px;overflow:hidden}
+.splash-bar div{height:100%;width:0;background:#ffd600;animation:load 1.9s ease forwards}
+@keyframes load{to{width:100%}}
 </style></head><body>
+
+<div id="splash">
+<div class="spinner"></div>
+<div class="splash-logo">KP</div>
+<div class="splash-name">KAMPALA <span>PRICES</span></div>
+<div class="splash-tag">Real prices. Real sellers. Zero overpay.</div>
+<div class="splash-bar"><div></div></div>
+</div>
 
 <header><div class="top">
 <div class="logo" onclick="show('home')"><i>KP</i>KAMPALA <span>PRICES</span></div>
@@ -71,11 +95,9 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <div id="authChoice"><div class="choice">
 <button onclick="authMode('login')">Log In</button>
 <button onclick="authMode('signup')">Sign Up</button></div></div>
-
 <div id="roleChoice" style="display:none"><p>Continue as:</p><div class="choice">
 <button onclick="roleMode('buyer')">🛒 Buyer</button>
 <button onclick="roleMode('seller')">🏪 Seller</button></div></div>
-
 <div id="authForm" class="box" style="display:none">
 <div id="signupFields">
 <label>Full name</label><input id="fullName">
@@ -144,28 +166,22 @@ let user=null,profile=null,products=[],sellers={},cart={},cat="All",mode="",role
 const FB="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600";
 const cats=["All","Food","Electronics","Clothes","Home"];
 const $=id=>document.getElementById(id);
-
 function show(p){
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
 $('page-'+p).classList.add('active');
 document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
 let n=$('nav-'+p);if(n)n.classList.add('active');
-if(p=='markets')renderMarkets();
-if(p=='profile')loadProfile();
+if(p=='markets')renderMarkets();if(p=='profile')loadProfile();
 }
-function renderCats(){
-$('cats').innerHTML=cats.map(c=>
-`<div class="${c==cat?'active':''}" onclick="cat='${c}';renderCats();render()">${c.toUpperCase()}</div>`).join('');
-}
+function renderCats(){$('cats').innerHTML=cats.map(c=>
+`<div class="${c==cat?'active':''}" onclick="cat='${c}';renderCats();render()">${c.toUpperCase()}</div>`).join('');}
 async function load(){
 let {data}=await sb.from('products').select('*').order('created_at',{ascending:false});
 products=data||[];
 let {data:profs}=await sb.from('profiles').select('*').eq('role','seller');
-sellers={};(profs||[]).forEach(p=>sellers[p.id]=p);
-render();
+sellers={};(profs||[]).forEach(p=>sellers[p.id]=p);render();
 }
-function card(p,own=false){
-let s=sellers[p.seller_id]||{};
+function card(p,own=false){let s=sellers[p.seller_id]||{};
 return `<div class="card"><img src="${p.image_url||FB}" onerror="this.src='${FB}'">
 <div class="cb"><h3>${p.name}</h3>
 <div class="small">${p.brand||''} • ${p.category}<br>${s.shop_name||'Seller'} • ${s.market||''}<br>${p.description||''}</div>
@@ -173,108 +189,76 @@ return `<div class="card"><img src="${p.image_url||FB}" onerror="this.src='${FB}
 ${p.old_price?`<span class="old">${Number(p.old_price).toLocaleString()}</span>`:''}</div>
 ${own?`<button class="add" onclick="delProduct(${p.id})">Delete</button>`:
 `<button class="add" onclick="addCart(${p.id})">Add to Cart</button>
-<button class="wa" onclick="chat(${p.id})">Chat Seller</button>`}
-</div></div>`;
-}
-function render(){
-let q=$('q').value.toLowerCase();
-let list=products.filter(p=>{
-if(cat!='All'&&p.category!=cat)return false;
+<button class="wa" onclick="chat(${p.id})">Chat Seller</button>`}</div></div>`;}
+function render(){let q=$('q').value.toLowerCase();
+let list=products.filter(p=>{if(cat!='All'&&p.category!=cat)return false;
 let s=sellers[p.seller_id]||{};
-return (p.name+' '+(p.brand||'')+' '+(s.shop_name||'')+' '+(s.market||'')).toLowerCase().includes(q);
-});
+return (p.name+' '+(p.brand||'')+' '+(s.shop_name||'')+' '+(s.market||'')).toLowerCase().includes(q);});
 $('grid').innerHTML=list.length?list.map(p=>card(p)).join(''):
-`<div class="box" style="grid-column:1/-1;text-align:center">No products yet.<br>Sellers, sign up and add the first product.</div>`;
-}
+`<div class="box" style="grid-column:1/-1;text-align:center">No products yet.<br>Sellers, sign up and add the first product.</div>`;}
 function renderMarkets(){
 let ms=[...new Set(Object.values(sellers).map(s=>s.market).filter(Boolean))];
 $('markets').innerHTML=ms.length?ms.map(m=>{
 let c=products.filter(p=>sellers[p.seller_id]?.market==m).length;
 return `<div class="box" onclick="show('home');$('q').value='${m}';render()">
 <b>${m}</b><br><span class="small">${c} products</span></div>`}).join(''):
-`<div class="box">No markets yet. A market appears when a seller registers there.</div>`;
-}
-function chat(id){
-let p=products.find(x=>x.id==id),s=sellers[p.seller_id];
-let num=(s.whatsapp||'').replace(/\D/g,'');
-if(num.startsWith('0'))num='256'+num.slice(1);
+`<div class="box">No markets yet. A market appears when a seller registers there.</div>`;}
+function chat(id){let p=products.find(x=>x.id==id),s=sellers[p.seller_id];
+let num=(s.whatsapp||'').replace(/\D/g,'');if(num.startsWith('0'))num='256'+num.slice(1);
 window.open(`https://wa.me/${num}?text=${encodeURIComponent(
-'Hello '+s.shop_name+', I saw '+p.name+' on Kampala Prices for UGX '+p.price+'. Is it available today?')}`);
-}
-function addCart(id){
-if(!user){alert('Please log in as a buyer first');profileTap();return}
-cart[id]=(cart[id]||0)+1;updateCart();openCart();
-}
+'Hello '+s.shop_name+', I saw '+p.name+' on Kampala Prices for UGX '+p.price+'. Is it available today?')}`);}
+function addCart(id){if(!user){alert('Please log in as a buyer first');profileTap();return}
+cart[id]=(cart[id]||0)+1;updateCart();openCart();}
 function openCart(){$('drawer').classList.add('open');updateCart()}
-function updateCart(){
-let n=Object.values(cart).reduce((a,b)=>a+b,0);$('cc').textContent=n;
-let t=0,h='';
-for(let id in cart){let p=products.find(x=>x.id==id);t+=p.price*cart[id];
+function updateCart(){let n=Object.values(cart).reduce((a,b)=>a+b,0);$('cc').textContent=n;
+let t=0,h='';for(let id in cart){let p=products.find(x=>x.id==id);t+=p.price*cart[id];
 h+=`<div class="box"><b>${p.name}</b><br>UGX ${Number(p.price).toLocaleString()} x ${cart[id]}<br>
 <button onclick="qty(${id},-1)">-</button> ${cart[id]} <button onclick="qty(${id},1)">+</button></div>`}
 $('cartItems').innerHTML=h||'Basket empty';
-$('cartTotal').textContent='Total: UGX '+t.toLocaleString();
-}
+$('cartTotal').textContent='Total: UGX '+t.toLocaleString();}
 function qty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart()}
 async function checkout(){
 if(!user||profile?.role!='buyer'){alert('Log in as buyer to order');return}
 if(!Object.keys(cart).length)return alert('Basket empty');
-let by={};
-for(let id in cart){let p=products.find(x=>x.id==id);
+let by={};for(let id in cart){let p=products.find(x=>x.id==id);
 by[p.seller_id]=by[p.seller_id]||{items:[],total:0};
-by[p.seller_id].items.push(p.name+' x'+cart[id]);
-by[p.seller_id].total+=p.price*cart[id];}
-for(let sid in by){
-let {error}=await sb.from('orders').insert({
+by[p.seller_id].items.push(p.name+' x'+cart[id]);by[p.seller_id].total+=p.price*cart[id];}
+for(let sid in by){let {error}=await sb.from('orders').insert({
 buyer_id:user.id,seller_id:sid,items:by[sid].items.join(', '),total:by[sid].total});
 if(error)return alert(error.message);}
 alert('Order placed! Seller will contact you.');
-cart={};updateCart();$('drawer').classList.remove('open');
-}
-function profileTap(){
-if(user)show('profile');
+cart={};updateCart();$('drawer').classList.remove('open');}
+function profileTap(){if(user)show('profile');
 else{show('auth');$('authChoice').style.display='block';
-$('roleChoice').style.display='none';$('authForm').style.display='none';}
-}
+$('roleChoice').style.display='none';$('authForm').style.display='none';}}
 function authMode(m){mode=m;$('authChoice').style.display='none';
-$('roleChoice').style.display='block';
-$('authTitle').textContent=m=='login'?'Log In':'Sign Up';}
-function roleMode(r){role=r;$('roleChoice').style.display='none';
-$('authForm').style.display='block';
+$('roleChoice').style.display='block';$('authTitle').textContent=m=='login'?'Log In':'Sign Up';}
+function roleMode(r){role=r;$('roleChoice').style.display='none';$('authForm').style.display='block';
 $('signupFields').style.display=mode=='signup'?'block':'none';
 $('termsRow').style.display=mode=='signup'?'block':'none';
 $('sellerFields').style.display=r=='seller'?'block':'none';
 $('buyerFields').style.display=r=='buyer'?'block':'none';}
 function emailFromPhone(){return $('phone').value.replace(/\D/g,'')+'@kampalaprices.local'}
-async function submitAuth(){
-$('authMsg').textContent='Please wait...';
-if(mode=='signup'&&!$('agree').checked)
-return $('authMsg').textContent='Please accept Terms first.';
+async function submitAuth(){$('authMsg').textContent='Please wait...';
+if(mode=='signup'&&!$('agree').checked)return $('authMsg').textContent='Please accept Terms first.';
 let res=mode=='signup'
 ?await sb.auth.signUp({email:emailFromPhone(),password:$('pass').value})
 :await sb.auth.signInWithPassword({email:emailFromPhone(),password:$('pass').value});
 if(res.error)return $('authMsg').textContent=res.error.message;
 user=res.data.user;
 if(!user)return $('authMsg').textContent='Turn OFF Confirm email in Supabase first.';
-if(mode=='signup'){
-let {error}=await sb.from('profiles').insert({id:user.id,role:role,
+if(mode=='signup'){let {error}=await sb.from('profiles').insert({id:user.id,role:role,
 full_name:$('fullName').value,whatsapp:$('phone').value,area:$('area').value,
 shop_name:$('shopName').value,market:$('market').value,category:$('sellerCat').value});
 if(error)return $('authMsg').textContent=error.message;}
 await getProfile();
-if(profile&&profile.role!=role){
-let r=profile.role;await sb.auth.signOut();user=null;profile=null;
+if(profile&&profile.role!=role){let r=profile.role;await sb.auth.signOut();user=null;profile=null;
 return $('authMsg').textContent='This number is registered as '+r;}
-show('profile');load();
-}
-async function getProfile(){
-if(!user)return;
-let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();
-profile=data;
-$('profLabel').textContent=profile?profile.full_name.split(' ')[0]:'Login';
-}
-async function loadProfile(){
-await getProfile();if(!profile)return;
+show('profile');load();}
+async function getProfile(){if(!user)return;
+let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();profile=data;
+$('profLabel').textContent=profile?profile.full_name.split(' ')[0]:'Login';}
+async function loadProfile(){await getProfile();if(!profile)return;
 $('profileBox').innerHTML=`<div class="box"><b>${profile.full_name}</b><br>
 <span class="small">${profile.role.toUpperCase()} • ${profile.whatsapp}<br>
 ${profile.role=='seller'?profile.shop_name+' • '+profile.market:(profile.area||'')}</span></div>`;
@@ -283,13 +267,11 @@ $('ordersTitle').textContent=profile.role=='seller'?'Orders Received / Recent Sa
 $('myProducts').innerHTML=products.filter(p=>p.seller_id==user.id)
 .map(p=>card(p,true)).join('')||'No products yet';
 let col=profile.role=='seller'?'seller_id':'buyer_id';
-let {data}=await sb.from('orders').select('*').eq(col,user.id)
-.order('created_at',{ascending:false});
+let {data}=await sb.from('orders').select('*').eq(col,user.id).order('created_at',{ascending:false});
 $('myOrders').innerHTML=(data||[]).map(o=>
 `<div class="box"><b>${o.items}</b><br>UGX ${Number(o.total).toLocaleString()} • ${o.status}
 <br><span class="small">${new Date(o.created_at).toLocaleString()}</span></div>`).join('')
-||'<div class="box">No orders yet</div>';
-}
+||'<div class="box">No orders yet</div>';}
 async function addProduct(){
 if(!$('pName').value||!$('pPrice').value)return alert('Name and price required');
 let {error}=await sb.from('products').insert({seller_id:user.id,
@@ -297,38 +279,30 @@ name:$('pName').value,category:$('pCat').value,brand:$('pBrand').value,
 price:$('pPrice').value,old_price:$('pOld').value||null,
 image_url:$('pImg').value,description:$('pDesc').value});
 if(error)return alert(error.message);
-alert('Product added!');await load();loadProfile();
-}
-async function delProduct(id){
-if(!confirm('Delete this product?'))return;
-await sb.from('products').delete().eq('id',id);
-await load();loadProfile();
-}
-async function logout(){
-await sb.auth.signOut();user=null;profile=null;
-$('profLabel').textContent='Login';show('home');
-}
+alert('Product added!');await load();loadProfile();}
+async function delProduct(id){if(!confirm('Delete this product?'))return;
+await sb.from('products').delete().eq('id',id);await load();loadProfile();}
+async function logout(){await sb.auth.signOut();user=null;profile=null;
+$('profLabel').textContent='Login';show('home');}
 let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,
 TZS:1.45,RWF:2.6,CDF:1.3,ZAR:210,NGN:2.4,INR:44,AED:1013,SAR:992,CAD:2650,AUD:2430};
 async function initCurr(){
 try{let d=await(await fetch('https://open.er-api.com/v6/latest/USD')).json();
 Object.keys(rates).forEach(c=>{if(c!='UGX'&&d.rates[c])rates[c]=d.rates.UGX/d.rates[c]});}catch(e){}
 let o=Object.keys(rates).map(c=>`<option>${c}</option>`).join('');
-$('from').innerHTML=o;$('to').innerHTML=o;
-$('from').value='USD';$('to').value='UGX';
+$('from').innerHTML=o;$('to').innerHTML=o;$('from').value='USD';$('to').value='UGX';
 $('rates').innerHTML=Object.keys(rates)
-.map(c=>`1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}<br>`).join('');
-convert();
-}
-function convert(){
-let r=($('amt').value*rates[$('from').value])/rates[$('to').value];
-$('cres').textContent=`${$('amt').value} ${$('from').value} = ${Math.round(r).toLocaleString()} ${$('to').value}`;
-}
+.map(c=>`1 ${c} = UGX ${Math.round(rates[c]).toLocaleString()}<br>`).join('');convert();}
+function convert(){let r=($('amt').value*rates[$('from').value])/rates[$('to').value];
+$('cres').textContent=`${$('amt').value} ${$('from').value} = ${Math.round(r).toLocaleString()} ${$('to').value}`;}
 (async()=>{
 renderCats();
-let {data}=await sb.auth.getSession();
-user=data.session?.user||null;
+let start=Date.now();
+let {data}=await sb.auth.getSession();user=data.session?.user||null;
 await getProfile();await load();initCurr();
+let wait=Math.max(0,2100-(Date.now()-start));
+setTimeout(()=>{$('splash').classList.add('hide');
+setTimeout(()=>$('splash').remove(),600);},wait);
 })();
 </script>
 </body></html>
