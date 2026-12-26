@@ -6,12 +6,16 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#f2f3f5;color:#111;padding-bottom:70px}
-header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:20}
+header{background:#0a6b33;color:#fff;padding:10px 14px;position:sticky;top:0;z-index:20}
 .top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.logo{font-size:19px;font-weight:900;cursor:pointer}.logo span{color:#ffd600}
+.logo{font-size:17px;font-weight:900;cursor:pointer;white-space:nowrap}.logo span{color:#ffd600}
 .logo i{background:#ffd600;color:#0a6b33;font-style:normal;padding:3px 7px;border-radius:6px;margin-right:5px}
+.head-right{display:flex;align-items:center;gap:8px}
 .cart-btn{background:#ffd600;border:none;padding:9px 12px;border-radius:20px;font-weight:800;cursor:pointer}
-.prof{background:#fff;border:none;padding:9px 12px;border-radius:20px;font-weight:800;cursor:pointer}
+.prof-btn{background:none;border:none;color:#fff;display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:800;font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:#0a6b33;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;border:2px solid #ffd600;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar svg{width:22px;height:22px;fill:#0a6b33}
 .live{background:#fff3cd;text-align:center;padding:8px;font-size:13px;font-weight:700}
 .wrap{max-width:1100px;margin:auto;padding:14px}
 .page{display:none}.page.active{display:block;animation:fadeIn .25s ease}
@@ -19,9 +23,13 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 .hero{background:#0a6b33;color:#fff;border-radius:8px;padding:20px}
 .hero h1{font-size:28px;line-height:1.15}.hero h1 span{color:#ffd600}
 .hero p{font-size:14px;margin:10px 0;line-height:1.5}
-.cat-bar{display:flex;margin:14px 0;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee}
-.cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:12px;font-weight:800;border-right:1px solid #eee}
+.cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee}
+.cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:11px;font-weight:800;border-right:1px solid #eee}
 .cat-bar div.active{background:#0a6b33;color:#fff}
+.more-cats{display:none;background:#fff;border:1px solid #eee;border-radius:8px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px}
+.more-cats.open{display:grid}
+.more-cats button{padding:11px 4px;border:1px solid #ddd;background:#f6f7f9;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer}
+.more-cats button.active{background:#0a6b33;color:#fff}
 .search{display:flex;gap:8px;margin:12px 0}.search input{flex:1;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:15px}
 .search button{background:#0a6b33;color:#fff;border:none;padding:12px 16px;border-radius:6px;font-weight:800;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -39,14 +47,20 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 .bottom button{border:none;background:none;font-weight:800;color:#666;cursor:pointer}.bottom button.active{color:#0a6b33}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:60;transform:translateX(100%);transition:.3s;padding:16px;overflow:auto}
 .drawer.open{transform:none}a{color:#0a6b33;font-weight:700}
-/* SPLASH */
-#splash{position:fixed;inset:0;background:#0a6b33;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s ease}
+.profile-head{background:#0a6b33;color:#fff;border-radius:12px;padding:24px 16px;text-align:center}
+.big-avatar{width:96px;height:96px;border-radius:50%;background:#fff;color:#0a6b33;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;overflow:hidden;border:4px solid #ffd600;cursor:pointer;position:relative}
+.big-avatar img{width:100%;height:100%;object-fit:cover}
+.badge{display:inline-block;background:#ffd600;color:#0a6b33;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:1px;margin:6px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stats div{background:#fff;border:1px solid #eee;border-radius:8px;padding:16px;text-align:center}
+.stats b{font-size:22px;color:#0a6b33;display:block}
+#splash{position:fixed;inset:0;background:#0a6b33;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
 .spinner{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#ffd600;animation:spin .8s linear infinite;position:absolute}
 @keyframes spin{to{transform:rotate(360deg)}}
-.splash-logo{background:#ffd600;color:#0a6b33;font-weight:900;font-size:34px;padding:14px 20px;border-radius:16px;opacity:0;transform:scale(.6);animation:pop .6s ease .7s forwards;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.splash-logo{background:#ffd600;color:#0a6b33;font-weight:900;font-size:34px;padding:14px 20px;border-radius:16px;opacity:0;transform:scale(.6);animation:pop .6s ease .7s forwards}
 @keyframes pop{to{opacity:1;transform:scale(1)}}
-.splash-name{margin-top:18px;font-size:28px;font-weight:900;letter-spacing:1px;opacity:0;transform:translateY(14px);animation:rise .6s ease 1.15s forwards}
+.splash-name{margin-top:18px;font-size:28px;font-weight:900;opacity:0;transform:translateY(14px);animation:rise .6s ease 1.15s forwards}
 .splash-name span{color:#ffd600}
 .splash-tag{margin-top:6px;font-size:13px;opacity:0;animation:rise .6s ease 1.45s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -55,19 +69,18 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 @keyframes load{to{width:100%}}
 </style></head><body>
 
-<div id="splash">
-<div class="spinner"></div>
-<div class="splash-logo">KP</div>
+<div id="splash"><div class="spinner"></div><div class="splash-logo">KP</div>
 <div class="splash-name">KAMPALA <span>PRICES</span></div>
 <div class="splash-tag">Real prices. Real sellers. Zero overpay.</div>
-<div class="splash-bar"><div></div></div>
-</div>
+<div class="splash-bar"><div></div></div></div>
 
 <header><div class="top">
 <div class="logo" onclick="show('home')"><i>KP</i>KAMPALA <span>PRICES</span></div>
-<div><button class="cart-btn" onclick="openCart()">Cart (<span id="cc">0</span>)</button>
-<button class="prof" onclick="profileTap()">👤 <span id="profLabel">Login</span></button></div>
-</div></header>
+<div class="head-right">
+<button class="cart-btn" onclick="openCart()">Cart (<span id="cc">0</span>)</button>
+<button class="prof-btn" onclick="profileTap()">
+<span class="avatar" id="headAvatar"></span><span id="profLabel">Login</span>
+</button></div></div></header>
 <div class="live">Live prices from the market</div>
 
 <div class="wrap">
@@ -75,6 +88,7 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <div class="hero"><h1>Real prices.<br><span>Real sellers.</span><br>Zero overpay.</h1>
 <p>Kampala Prices connects buyers directly to real market sellers. Every product here was added by a registered seller. Compare the price, chat the seller on WhatsApp, confirm, then buy.</p></div>
 <div class="cat-bar" id="cats"></div>
+<div class="more-cats" id="moreCats"></div>
 <div class="search"><input id="q" placeholder="Search product, shop or market" oninput="render()"><button onclick="render()">Search</button></div>
 <div class="grid" id="grid"></div>
 <p class="small" style="text-align:center;margin:16px">Always confirm price and availability with the seller before paying.<br>Questions? WhatsApp 0794619736</p>
@@ -96,8 +110,8 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <button onclick="authMode('login')">Log In</button>
 <button onclick="authMode('signup')">Sign Up</button></div></div>
 <div id="roleChoice" style="display:none"><p>Continue as:</p><div class="choice">
-<button onclick="roleMode('buyer')">🛒 Buyer</button>
-<button onclick="roleMode('seller')">🏪 Seller</button></div></div>
+<button onclick="roleMode('buyer')">Buyer</button>
+<button onclick="roleMode('seller')">Seller</button></div></div>
 <div id="authForm" class="box" style="display:none">
 <div id="signupFields">
 <label>Full name</label><input id="fullName">
@@ -107,8 +121,7 @@ header{background:#0a6b33;color:#fff;padding:12px 14px;position:sticky;top:0;z-i
 <select id="market"><option>Owino Market</option><option>Nakasero Market</option>
 <option>Kalerwe Market</option><option>Kikuubo</option><option>Downtown</option>
 <option>Namanve</option><option>Other</option></select>
-<label>Main category</label>
-<select id="sellerCat"><option>Food</option><option>Electronics</option><option>Clothes</option><option>Home</option></select>
+<label>Main category</label><select id="sellerCat"></select>
 </div>
 <div id="buyerFields"><label>Your area</label><input id="area" placeholder="e.g. Kawempe"></div>
 </div>
@@ -120,11 +133,13 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <button class="main" onclick="submitAuth()">Continue</button>
 <p id="authMsg" class="small"></p></div></section>
 
-<section id="page-profile" class="page"><h2>My Profile</h2><div id="profileBox"></div>
+<section id="page-profile" class="page">
+<div id="profileBox"></div>
+<input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="uploadAvatar(event)">
 <div id="sellerDash" style="display:none">
 <div class="box"><h3>Add Product</h3>
 <input id="pName" placeholder="Product name *">
-<select id="pCat"><option>Food</option><option>Electronics</option><option>Clothes</option><option>Home</option></select>
+<select id="pCat"></select>
 <input id="pBrand" placeholder="Brand">
 <input id="pPrice" type="number" placeholder="Price UGX *">
 <input id="pOld" type="number" placeholder="Old price UGX">
@@ -159,28 +174,47 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <h3 id="cartTotal"></h3><button class="wa" onclick="checkout()">Place Order</button></div>
 
 <script>
-const sb=supabase.createClient(
-"https://ofdppxemiapkwlxudxwj.supabase.co",
+const sb=supabase.createClient("https://ofdppxemiapkwlxudxwj.supabase.co",
 "sb_publishable_84_5uun-Ad5kdjSGzrY28A_X5F-KU3g");
 let user=null,profile=null,products=[],sellers={},cart={},cat="All",mode="",role="";
 const FB="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600";
-const cats=["All","Food","Electronics","Clothes","Home"];
+const ALL_CATS=["Food & Groceries","Electronics","Phones & Accessories","Clothes & Fashion",
+"Home & Kitchen","Beauty & Cosmetics","Health & Pharmacy","Computers & Laptops",
+"Shoes","Bags & Luggage","Furniture","Appliances","Building & Hardware",
+"Agriculture & Farming","Baby & Kids","Sports & Fitness","Vehicles & Parts",
+"Motorcycles & Boda","Stationery & Books","Jewellery & Watches","Toys & Games",
+"Pet Supplies","Cleaning & Laundry","Drinks & Beverages","Meat & Fish",
+"Fruits & Vegetables","Wholesale & Bulk","Services","Rentals & Property","Other"];
+const MAIN_CATS=["All","Food & Groceries","Electronics","Clothes & Fashion","Home & Kitchen"];
 const $=id=>document.getElementById(id);
+const personSVG=`<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>`;
+function initials(n){return (n||'?').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}
+function avatarHTML(p,big=false){
+if(p&&p.avatar_url)return `<img src="${p.avatar_url}">`;
+if(p&&p.full_name)return initials(p.full_name);
+return personSVG;}
+function updateHeader(){
+$('headAvatar').innerHTML=avatarHTML(profile);
+$('profLabel').textContent=profile?profile.full_name.split(' ')[0]:'Login';}
 function show(p){
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
 $('page-'+p).classList.add('active');
 document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
 let n=$('nav-'+p);if(n)n.classList.add('active');
-if(p=='markets')renderMarkets();if(p=='profile')loadProfile();
-}
-function renderCats(){$('cats').innerHTML=cats.map(c=>
-`<div class="${c==cat?'active':''}" onclick="cat='${c}';renderCats();render()">${c.toUpperCase()}</div>`).join('');}
+window.scrollTo(0,0);
+if(p=='markets')renderMarkets();if(p=='profile')loadProfile();}
+function setCat(c){cat=c;renderCats();render();}
+function renderCats(){
+$('cats').innerHTML=MAIN_CATS.map(c=>
+`<div class="${c==cat?'active':''}" onclick="setCat('${c}')">${c.split(' ')[0].toUpperCase()}</div>`).join('')
++`<div onclick="document.getElementById('moreCats').classList.toggle('open')">MORE ▾</div>`;
+$('moreCats').innerHTML=ALL_CATS.map(c=>
+`<button class="${c==cat?'active':''}" onclick="setCat('${c}');document.getElementById('moreCats').classList.remove('open')">${c}</button>`).join('');}
 async function load(){
 let {data}=await sb.from('products').select('*').order('created_at',{ascending:false});
 products=data||[];
 let {data:profs}=await sb.from('profiles').select('*').eq('role','seller');
-sellers={};(profs||[]).forEach(p=>sellers[p.id]=p);render();
-}
+sellers={};(profs||[]).forEach(p=>sellers[p.id]=p);render();}
 function card(p,own=false){let s=sellers[p.seller_id]||{};
 return `<div class="card"><img src="${p.image_url||FB}" onerror="this.src='${FB}'">
 <div class="cb"><h3>${p.name}</h3>
@@ -193,9 +227,9 @@ ${own?`<button class="add" onclick="delProduct(${p.id})">Delete</button>`:
 function render(){let q=$('q').value.toLowerCase();
 let list=products.filter(p=>{if(cat!='All'&&p.category!=cat)return false;
 let s=sellers[p.seller_id]||{};
-return (p.name+' '+(p.brand||'')+' '+(s.shop_name||'')+' '+(s.market||'')).toLowerCase().includes(q);});
+return (p.name+' '+(p.brand||'')+' '+(s.shop_name||'')+' '+(s.market||'')+' '+p.category).toLowerCase().includes(q);});
 $('grid').innerHTML=list.length?list.map(p=>card(p)).join(''):
-`<div class="box" style="grid-column:1/-1;text-align:center">No products yet.<br>Sellers, sign up and add the first product.</div>`;}
+`<div class="box" style="grid-column:1/-1;text-align:center">No products in ${cat} yet.<br>Sellers, sign up and add the first one.</div>`;}
 function renderMarkets(){
 let ms=[...new Set(Object.values(sellers).map(s=>s.market).filter(Boolean))];
 $('markets').innerHTML=ms.length?ms.map(m=>{
@@ -252,26 +286,49 @@ full_name:$('fullName').value,whatsapp:$('phone').value,area:$('area').value,
 shop_name:$('shopName').value,market:$('market').value,category:$('sellerCat').value});
 if(error)return $('authMsg').textContent=error.message;}
 await getProfile();
-if(profile&&profile.role!=role){let r=profile.role;await sb.auth.signOut();user=null;profile=null;
+if(profile&&profile.role!=role){let r=profile.role;await sb.auth.signOut();
+user=null;profile=null;updateHeader();
 return $('authMsg').textContent='This number is registered as '+r;}
-show('profile');load();}
-async function getProfile(){if(!user)return;
-let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();profile=data;
-$('profLabel').textContent=profile?profile.full_name.split(' ')[0]:'Login';}
+await load();show('profile');}
+async function getProfile(){if(!user){updateHeader();return}
+let {data}=await sb.from('profiles').select('*').eq('id',user.id).single();
+profile=data;updateHeader();}
 async function loadProfile(){await getProfile();if(!profile)return;
-$('profileBox').innerHTML=`<div class="box"><b>${profile.full_name}</b><br>
-<span class="small">${profile.role.toUpperCase()} • ${profile.whatsapp}<br>
-${profile.role=='seller'?profile.shop_name+' • '+profile.market:(profile.area||'')}</span></div>`;
+let mine=products.filter(p=>p.seller_id==user.id);
+let col=profile.role=='seller'?'seller_id':'buyer_id';
+let {data:orders}=await sb.from('orders').select('*').eq(col,user.id)
+.order('created_at',{ascending:false});orders=orders||[];
+$('profileBox').innerHTML=`
+<div class="profile-head">
+<div class="big-avatar" onclick="document.getElementById('avatarFile').click()">${avatarHTML(profile,true)}</div>
+<div class="small" style="color:#fff;opacity:.85">Tap photo to change profile picture</div>
+<h2 style="margin-top:8px">${profile.full_name}</h2>
+<div class="badge">${profile.role.toUpperCase()}</div>
+<div style="font-size:14px;line-height:1.6">
+${profile.role=='seller'?`<b>${profile.shop_name||''}</b><br>${profile.market||''} • ${profile.category||''}<br>`:''}
+${profile.role=='buyer'&&profile.area?profile.area+'<br>':''}
+WhatsApp: ${profile.whatsapp}</div></div>
+<div class="stats">
+<div><b>${profile.role=='seller'?mine.length:orders.length}</b>${profile.role=='seller'?'My Products':'My Purchases'}</div>
+<div><b>${orders.length}</b>${profile.role=='seller'?'Orders Received':'Orders Placed'}</div></div>`;
 $('sellerDash').style.display=profile.role=='seller'?'block':'none';
 $('ordersTitle').textContent=profile.role=='seller'?'Orders Received / Recent Sales':'My Purchases';
-$('myProducts').innerHTML=products.filter(p=>p.seller_id==user.id)
-.map(p=>card(p,true)).join('')||'No products yet';
-let col=profile.role=='seller'?'seller_id':'buyer_id';
-let {data}=await sb.from('orders').select('*').eq(col,user.id).order('created_at',{ascending:false});
-$('myOrders').innerHTML=(data||[]).map(o=>
+$('myProducts').innerHTML=mine.map(p=>card(p,true)).join('')||'No products yet';
+$('myOrders').innerHTML=orders.map(o=>
 `<div class="box"><b>${o.items}</b><br>UGX ${Number(o.total).toLocaleString()} • ${o.status}
 <br><span class="small">${new Date(o.created_at).toLocaleString()}</span></div>`).join('')
 ||'<div class="box">No orders yet</div>';}
+function uploadAvatar(e){
+let file=e.target.files[0];if(!file)return;
+let img=new Image();img.onload=async()=>{
+let c=document.createElement('canvas');c.width=c.height=256;
+let x=c.getContext('2d');let s=Math.min(img.width,img.height);
+x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+let url=c.toDataURL('image/jpeg',0.8);
+let {error}=await sb.from('profiles').update({avatar_url:url}).eq('id',user.id);
+if(error)return alert(error.message+' - Did you run the avatar SQL?');
+profile.avatar_url=url;updateHeader();loadProfile();load();};
+img.src=URL.createObjectURL(file);}
 async function addProduct(){
 if(!$('pName').value||!$('pPrice').value)return alert('Name and price required');
 let {error}=await sb.from('products').insert({seller_id:user.id,
@@ -283,7 +340,7 @@ alert('Product added!');await load();loadProfile();}
 async function delProduct(id){if(!confirm('Delete this product?'))return;
 await sb.from('products').delete().eq('id',id);await load();loadProfile();}
 async function logout(){await sb.auth.signOut();user=null;profile=null;
-$('profLabel').textContent='Login';show('home');}
+updateHeader();show('home');}
 let rates={UGX:1,USD:3720,GBP:4680,EUR:4020,JPY:24.8,CNY:515,KES:28.5,
 TZS:1.45,RWF:2.6,CDF:1.3,ZAR:210,NGN:2.4,INR:44,AED:1013,SAR:992,CAD:2650,AUD:2430};
 async function initCurr(){
@@ -296,7 +353,9 @@ $('rates').innerHTML=Object.keys(rates)
 function convert(){let r=($('amt').value*rates[$('from').value])/rates[$('to').value];
 $('cres').textContent=`${$('amt').value} ${$('from').value} = ${Math.round(r).toLocaleString()} ${$('to').value}`;}
 (async()=>{
-renderCats();
+let opts=ALL_CATS.map(c=>`<option>${c}</option>`).join('');
+$('sellerCat').innerHTML=opts;$('pCat').innerHTML=opts;
+renderCats();updateHeader();
 let start=Date.now();
 let {data}=await sb.auth.getSession();user=data.session?.user||null;
 await getProfile();await load();initCurr();
