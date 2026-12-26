@@ -34,7 +34,7 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 .cat-bar{display:flex;margin:14px 0 0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e2ebe4;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .cat-bar div{flex:1;text-align:center;padding:13px 2px;cursor:pointer;font-size:11px;font-weight:900;border-right:1px solid #edf2ee}
 .cat-bar div.active{background:var(--green);color:#fff}
-.more-cats{display:none;background:#fff;border:1px solid #e2ebe4;border-radius:14px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px;animation:pageIn .3s ease both}
+.more-cats{display:none;background:#fff;border:1px solid #e2ebe4;border-radius:14px;padding:10px;margin-top:8px;grid-template-columns:repeat(3,1fr);gap:8px}
 .more-cats.open{display:grid}
 .more-cats button{padding:11px 4px;border:1px solid #e2ebe4;background:#f6f9f7;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
 .more-cats button.active{background:var(--green);color:#fff}
@@ -82,6 +82,8 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 .shop-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e4ece6;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
 .shop-row .seller-ava{width:52px;height:52px;font-size:16px}
 #pPreview{width:100%;height:180px;object-fit:cover;border-radius:12px;display:none;margin:8px 0}
+.grow{background:linear-gradient(130deg,#14201a,#007a3d);color:#fff;border-radius:18px;padding:18px;margin:12px 0}
+.grow h3{font-size:19px}.grow p{font-size:13px;line-height:1.6;margin:8px 0}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#14201a;color:#fff;padding:12px 18px;border-radius:24px;font-weight:800;font-size:13px;z-index:2000;opacity:0;pointer-events:none;transition:.3s;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #splash{position:fixed;inset:0;background:linear-gradient(150deg,#00a651,#007a3d 60%,#ffc400 150%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
@@ -156,7 +158,6 @@ header{background:#fff;padding:10px 14px;position:sticky;top:0;z-index:50;box-sh
 <div class="signup-avatar-wrap">
 <div class="signup-avatar" id="signupAvatar" onclick="document.getElementById('signupAvatarFile').click()"></div>
 <button type="button" class="change-photo" style="background:#e9f9ef" onclick="document.getElementById('signupAvatarFile').click()">Add Profile Photo</button>
-<div class="small">Tap to choose from your gallery</div>
 <input type="file" id="signupAvatarFile" accept="image/*" style="display:none" onchange="pickSignupAvatar(event)">
 </div>
 <label>Full name</label><input id="fullName">
@@ -181,6 +182,11 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <div id="profileBox"></div>
 <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="uploadAvatar(event)">
 <div id="sellerDash" style="display:none">
+<div class="grow"><h3>Grow My Shop</h3>
+<p>Share your shop link on WhatsApp Status. Download your poster, put it in your shop. Customers scan the QR and land straight in your shop.</p>
+<button class="wa" onclick="shareShop(user.id)">Share My Shop on WhatsApp</button>
+<button class="main" style="background:var(--gold);color:#222" onclick="downloadPoster()">Download My Shop Poster</button>
+<button class="main" style="background:#fff;color:var(--deep)" onclick="copyShopLink()">Copy My Shop Link</button></div>
 <div class="box" id="productForm"><h3 id="productFormTitle">Add Product</h3>
 <img id="pPreview">
 <button class="main" style="background:#e9f9ef;color:var(--deep)" onclick="document.getElementById('pFile').click()">Upload Product Photo from Gallery</button>
@@ -197,19 +203,18 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <button class="main" style="background:#14201a;margin-bottom:30px" onclick="logout()">Log Out</button></section>
 
 <section id="page-about" class="page"><h2>About Kampala Prices</h2>
-<div class="box">Know the real price before you go to market. Sellers add their own products, buyers chat them directly on WhatsApp.
+<div class="box">Know the real price before you go to market.
 <br><br>Creator WhatsApp: <b>0794619736</b><br>Email: alextakeshi88@gmail.com</div>
 <div class="box"><h3>How it works</h3>
-<b>Buyers:</b> Search, compare, tap Chat Seller, confirm price and delivery on WhatsApp, then pay the seller directly.<br><br>
-<b>Sellers:</b> Sign up as Seller, add products with photos from your gallery, buyers chat you directly. You keep 100% of your money.<br><br>
-<b>Is delivery included?</b> Agree delivery with the seller on WhatsApp before paying.<br><br>
+<b>Buyers:</b> Search, compare, tap Chat Seller, confirm on WhatsApp, pay seller directly.<br><br>
+<b>Sellers:</b> Sign up as Seller, add products with gallery photos, share your shop poster and link, buyers chat you directly. You keep 100%.<br><br>
 <b>Fake seller?</b> Report on WhatsApp 0794619736.</div></section>
 
 <section id="page-terms" class="page"><h2>Terms, Privacy & Disclaimer</h2>
-<div class="box"><b>Terms:</b> Sellers are responsible for their prices, products and descriptions. Buyers must confirm with seller before paying. Kampala Prices only connects buyer and seller and does not hold money or deliver goods.<br><br>
-<b>Privacy:</b> We store your name, WhatsApp number, area/shop and market to run your account and show seller contact details to buyers. We do not sell your data.<br><br>
-<b>Disclaimer:</b> Prices can change. Always confirm availability and final price on WhatsApp. Do not pay a stranger without verification. Report fake sellers to 0794619736.</div>
-<button class="main" onclick="show('auth')">Back</button></section>
+<div class="box"><b>Terms:</b> Sellers are responsible for prices and products. Buyers must confirm before paying. Kampala Prices only connects buyer and seller.<br><br>
+<b>Privacy:</b> We store name, WhatsApp, area/shop and market to run your account. We do not sell your data.<br><br>
+<b>Disclaimer:</b> Prices can change. Confirm on WhatsApp. Report fake sellers to 0794619736.</div>
+<button class="main" onclick="history.back()">Back</button></section>
 </div>
 
 <nav class="bottom">
@@ -219,10 +224,10 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 <button id="nav-about" onclick="show('about')">ABOUT</button>
 </nav>
 
-<div class="modal" id="modal" onclick="if(event.target==this)closeModal()">
+<div class="modal" id="modal" onclick="if(event.target==this)history.back()">
 <div class="sheet" id="sheet"></div></div>
 <div class="drawer" id="drawer">
-<button onclick="document.getElementById('drawer').classList.remove('open')">Close</button>
+<button onclick="history.back()">Close</button>
 <h3 style="margin:12px 0">Your Basket</h3><div id="cartItems"></div>
 <h3 id="cartTotal"></h3>
 <button class="wa" onclick="checkout()">Place Order</button>
@@ -232,7 +237,7 @@ I agree to the <a href="#" onclick="show('terms');return false">Terms, Privacy P
 const sb=supabase.createClient("https://ofdppxemiapkwlxudxwj.supabase.co",
 "sb_publishable_84_5uun-Ad5kdjSGzrY28A_X5F-KU3g");
 let user=null,profile=null,products=[],sellers={},cart={},cat="All",mode="",role="",
-pendingAvatar=null,pendingProductImg=null,editingId=null;
+pendingAvatar=null,pendingProductImg=null,editingId=null,currentPage="home";
 let favs=JSON.parse(localStorage.getItem('kp_favs')||'[]');
 let recent=JSON.parse(localStorage.getItem('kp_recent')||'[]');
 const FB="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600";
@@ -257,13 +262,22 @@ $('headAvatar').innerHTML=avatarHTML(profile);
 if(user&&profile){$('profLabel').style.display='none';$('profBtn').classList.add('logged-in');}
 else{$('profLabel').style.display='inline';$('profLabel').textContent='Login';
 $('profBtn').classList.remove('logged-in');}}
-function show(p){
+/* BACK BUTTON SYSTEM */
+function show(p,push=true){
+if(push&&p!==currentPage)history.pushState({page:p},'', '#'+p);
+currentPage=p;
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
 let el=$('page-'+p);void el.offsetWidth;el.classList.add('active');
 document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
 let n=$('nav-'+p);if(n)n.classList.add('active');
 window.scrollTo(0,0);
 if(p=='markets')renderMarkets();if(p=='profile')loadProfile();}
+function pushOverlay(type){history.pushState({page:currentPage,overlay:type},'', '#'+currentPage);}
+window.addEventListener('popstate',e=>{
+if($('modal').classList.contains('open')){$('modal').classList.remove('open');return;}
+if($('drawer').classList.contains('open')){$('drawer').classList.remove('open');return;}
+let p=(e.state&&e.state.page)||'home';
+show(p,false);});
 function setCat(c){cat=c;renderCats();render();}
 function renderCats(){
 $('cats').innerHTML=MAIN_CATS.map(c=>
@@ -308,34 +322,75 @@ ${own?`<button class="add" onclick="event.stopPropagation();editProduct(${p.id})
 <button class="wa" style="background:#e53935" onclick="event.stopPropagation();delProduct(${p.id})">Delete</button>`:
 `<button class="add" onclick="event.stopPropagation();addCart(${p.id})">Add to Cart</button>
 <button class="wa" onclick="event.stopPropagation();chat(${p.id})">Chat Seller</button>`}</div></div>`;}
+function shopLink(sid){return location.origin+location.pathname+'?shop='+sid;}
+function productLink(id){return location.origin+location.pathname+'?product='+id;}
 function openShop(sid){let s=sellers[sid];if(!s)return;
 let mine=products.filter(p=>p.seller_id==sid);
 $('sheet').innerHTML=`<div class="sheet-body">
-<button onclick="closeModal()" style="float:right;border:none;background:#eef2ef;padding:8px 14px;border-radius:20px;font-weight:900">Close</button>
+<button onclick="history.back()" style="float:right;border:none;background:#eef2ef;padding:8px 14px;border-radius:20px;font-weight:900">Close</button>
 <div style="text-align:center">
 <div class="big-avatar" style="width:84px;height:84px">${avatarHTML(s)}</div>
 <h2 style="margin-top:10px">${s.shop_name||s.full_name}</h2>
 <p class="small">${s.full_name} • ${s.market||''} • ${s.category||''}<br>${mine.length} products</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(shopLink(sid))}" style="width:130px;margin:12px auto;display:block;border-radius:12px">
+<p class="small">Scan to open this shop</p>
 <button class="wa" style="padding:13px;margin-top:12px" onclick="chatShop('${sid}')">Chat Shop on WhatsApp</button>
 <button class="main" style="background:#eef2ef;color:var(--deep)" onclick="shareShop('${sid}')">Share Shop</button></div>
 <div class="section-title"><h3>Products</h3></div>
 <div class="grid">${mine.map((p,i)=>card(p,false,i)).join('')||'No products yet'}</div>
-</div>`;$('modal').classList.add('open');}
+</div>`;
+if(!$('modal').classList.contains('open'))pushOverlay('shop');
+$('modal').classList.add('open');}
 function chatShop(sid){let s=sellers[sid];
 let num=(s.whatsapp||'').replace(/\D/g,'');if(num.startsWith('0'))num='256'+num.slice(1);
 window.open(`https://wa.me/${num}?text=${encodeURIComponent('Hello '+s.shop_name+', I found your shop on Kampala Prices.')}`);}
-function shareShop(sid){let s=sellers[sid];
-let text=s.shop_name+' on Kampala Prices: '+location.href;
-if(navigator.share)navigator.share({title:s.shop_name,text});
+function shareShop(sid){let s=sellers[sid]||profile;
+let text='Shop at '+(s.shop_name||s.full_name)+' on Kampala Prices. Real prices, chat us on WhatsApp: '+shopLink(sid);
+if(navigator.share)navigator.share({title:s.shop_name,text,url:shopLink(sid)});
 else window.open('https://wa.me/?text='+encodeURIComponent(text));}
-function openProduct(id){let p=products.find(x=>x.id==id),s=sellers[p.seller_id]||{};
+function copyShopLink(){
+navigator.clipboard.writeText(shopLink(user.id))
+.then(()=>toast('Shop link copied. Paste it on WhatsApp Status'))
+.catch(()=>toast(shopLink(user.id)));}
+function downloadPoster(){
+let s=profile,link=shopLink(user.id);
+let qr=new Image();qr.crossOrigin='anonymous';
+qr.onload=()=>{
+let c=document.createElement('canvas');c.width=1080;c.height=1350;
+let x=c.getContext('2d');
+let g=x.createLinearGradient(0,0,1080,1350);
+g.addColorStop(0,'#00a651');g.addColorStop(.6,'#007a3d');g.addColorStop(1,'#ffc400');
+x.fillStyle=g;x.fillRect(0,0,1080,1350);
+x.fillStyle='#fff';x.textAlign='center';
+x.font='900 54px Arial';x.fillText('KAMPALA PRICES',540,130);
+x.font='700 34px Arial';x.fillText('Real prices. Real sellers.',540,185);
+x.font='900 76px Arial';
+let name=(s.shop_name||s.full_name||'My Shop');
+x.fillText(name.length>22?name.slice(0,22):name,540,330);
+x.font='700 40px Arial';x.fillText((s.market||'')+'  •  '+(s.category||''),540,395);
+x.fillStyle='#fff';
+x.beginPath();x.roundRect(290,470,500,500,36);x.fill();
+x.drawImage(qr,330,510,420,420);
+x.fillStyle='#fff';x.font='900 52px Arial';
+x.fillText('SCAN TO SHOP',540,1080);
+x.font='700 38px Arial';
+x.fillText('See prices. Chat us on WhatsApp.',540,1150);
+x.font='900 44px Arial';x.fillText(s.whatsapp||'',540,1240);
+let a=document.createElement('a');
+a.download=(s.shop_name||'kampala-prices-shop')+'-poster.png';
+a.href=c.toDataURL('image/png');a.click();
+toast('Poster downloaded. Post it on Status');};
+qr.onerror=()=>toast('Poster failed. Check internet and retry');
+qr.src='https://api.qrserver.com/v1/create-qr-code/?size=500x500&data='+encodeURIComponent(link);}
+function openProduct(id){let p=products.find(x=>x.id==id);if(!p)return;
+let s=sellers[p.seller_id]||{};
 recent=[id,...recent.filter(x=>x!=id)].slice(0,10);
 localStorage.setItem('kp_recent',JSON.stringify(recent));renderRecent();
 let off=p.old_price&&p.old_price>p.price?Math.round((1-p.price/p.old_price)*100):0;
 let related=products.filter(x=>x.id!=id&&x.category==p.category).slice(0,4);
 $('sheet').innerHTML=`<img src="${p.image_url||FB}" onerror="this.src='${FB}'">
 <div class="sheet-body">
-<button onclick="closeModal()" style="float:right;border:none;background:#eef2ef;padding:8px 14px;border-radius:20px;font-weight:900">Close</button>
+<button onclick="history.back()" style="float:right;border:none;background:#eef2ef;padding:8px 14px;border-radius:20px;font-weight:900">Close</button>
 <h2>${p.name}</h2>
 <div class="seller-chip" onclick="openShop('${p.seller_id}')">
 <span class="seller-ava">${avatarHTML(s)}</span>${s.shop_name||'Seller'} • ${s.market||''} - View shop</div>
@@ -345,15 +400,16 @@ ${p.old_price?`<span class="old">${Number(p.old_price).toLocaleString()}</span>`
 ${off?`<span style="color:#e53935;font-size:14px"> Save ${off}%</span>`:''}</p>
 <p style="line-height:1.6">${p.description||'Confirm details with seller on WhatsApp.'}</p>
 <button class="wa" style="padding:14px" onclick="chat(${p.id})">Chat Seller on WhatsApp</button>
-<button class="add" style="padding:14px" onclick="addCart(${p.id});closeModal()">Add to Cart</button>
+<button class="add" style="padding:14px" onclick="addCart(${p.id})">Add to Cart</button>
 <button class="main" style="background:#eef2ef;color:var(--deep)" onclick="shareProduct(${p.id})">Share Product</button>
 ${related.length?`<div class="section-title"><h3>Similar Products</h3></div>
 <div class="grid">${related.map((x,i)=>card(x,false,i)).join('')}</div>`:''}
-</div>`;$('modal').classList.add('open');}
-function closeModal(){$('modal').classList.remove('open')}
+</div>`;
+if(!$('modal').classList.contains('open'))pushOverlay('product');
+$('modal').classList.add('open');}
 function shareProduct(id){let p=products.find(x=>x.id==id);
-let text=p.name+' - UGX '+Number(p.price).toLocaleString()+' on Kampala Prices: '+location.href;
-if(navigator.share)navigator.share({title:'Kampala Prices',text});
+let text=p.name+' - UGX '+Number(p.price).toLocaleString()+' on Kampala Prices: '+productLink(id);
+if(navigator.share)navigator.share({title:'Kampala Prices',text,url:productLink(id)});
 else window.open('https://wa.me/?text='+encodeURIComponent(text));}
 function render(){let q=$('q').value.toLowerCase();
 let list=products.filter(p=>{if(cat!='All'&&p.category!=cat)return false;
@@ -365,7 +421,7 @@ if(sort=='expensive')list.sort((a,b)=>b.price-a.price);
 if(sort=='drop')list.sort((a,b)=>((b.old_price||b.price)-b.price)-((a.old_price||a.price)-a.price));
 $('countLabel').textContent=list.length+' products';
 $('grid').innerHTML=list.length?list.map((p,i)=>card(p,false,i)).join(''):
-`<div class="box" style="grid-column:1/-1;text-align:center">No products in ${cat} yet.<br>Sellers, sign up and add the first one.</div>`;}
+`<div class="box" style="grid-column:1/-1;text-align:center">No products in ${cat} yet.</div>`;}
 function renderMarkets(){
 let shops=Object.values(sellers);
 $('shops').innerHTML=shops.length?shops.map(s=>{
@@ -374,7 +430,7 @@ return `<div class="shop-row" onclick="openShop('${s.id}')">
 <span class="seller-ava">${avatarHTML(s)}</span>
 <div style="flex:1"><b>${s.shop_name||s.full_name}</b><br>
 <span class="small">${s.market||''} • ${s.category||''} • ${c} products</span></div><b>›</b></div>`}).join(''):
-`<div class="box">No shops yet. Sellers, sign up and be first.</div>`;
+`<div class="box">No shops yet.</div>`;
 let ms=[...new Set(shops.map(s=>s.market).filter(Boolean))];
 $('markets').innerHTML=ms.length?ms.map(m=>{
 let c=products.filter(p=>sellers[p.seller_id]?.market==m).length;
@@ -386,8 +442,12 @@ let num=(s.whatsapp||'').replace(/\D/g,'');if(num.startsWith('0'))num='256'+num.
 window.open(`https://wa.me/${num}?text=${encodeURIComponent(
 'Hello '+s.shop_name+', I saw '+p.name+' on Kampala Prices for UGX '+Number(p.price).toLocaleString()+'. Is it available today?')}`);}
 function addCart(id){if(!user){toast('Log in as a buyer first');profileTap();return}
-cart[id]=(cart[id]||0)+1;updateCart();openCart();}
-function openCart(){$('drawer').classList.add('open');updateCart()}
+cart[id]=(cart[id]||0)+1;updateCart();
+if($('modal').classList.contains('open'))$('modal').classList.remove('open');
+openCart();}
+function openCart(){
+if(!$('drawer').classList.contains('open'))pushOverlay('cart');
+$('drawer').classList.add('open');updateCart()}
 function cartText(){let lines=[],total=0;
 for(let id in cart){let p=products.find(x=>x.id==id);
 lines.push(p.name+' x'+cart[id]+' = UGX '+(p.price*cart[id]).toLocaleString());
@@ -418,8 +478,7 @@ by[p.seller_id].items.push(p.name+' x'+cart[id]);by[p.seller_id].total+=p.price*
 for(let sid in by){let {error}=await sb.from('orders').insert({
 buyer_id:user.id,seller_id:sid,items:by[sid].items.join(', '),total:by[sid].total});
 if(error)return toast(error.message);}
-toast('Order placed! Seller will contact you.');
-cart={};updateCart();$('drawer').classList.remove('open');}
+toast('Order placed!');cart={};updateCart();history.back();}
 function profileTap(){if(user)show('profile');
 else{show('auth');$('authChoice').style.display='block';
 $('roleChoice').style.display='none';$('authForm').style.display='none';}}
@@ -431,16 +490,15 @@ $('termsRow').style.display=mode=='signup'?'block':'none';
 $('sellerFields').style.display=r=='seller'?'block':'none';
 $('buyerFields').style.display=r=='buyer'?'block':'none';
 $('signupAvatar').innerHTML=pendingAvatar?`<img src="${pendingAvatar}">`:personSVG;
-setTimeout(()=>$('authForm').scrollIntoView({behavior:'smooth',block:'start'}),80);}
+setTimeout(()=>$('authForm').scrollIntoView({behavior:'smooth'}),80);}
 function compressPhoto(file,size,cb){
 let img=new Image();img.onload=()=>{
-let scale=Math.min(1,size/Math.max(img.width,img.height));
 let c=document.createElement('canvas');
-c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-if(size==256){c.width=c.height=256;
-let s=Math.min(img.width,img.height);
+if(size==256){c.width=c.height=256;let s=Math.min(img.width,img.height);
 c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);}
-else c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+else{let scale=Math.min(1,size/Math.max(img.width,img.height));
+c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);}
 cb(c.toDataURL('image/jpeg',0.78));};
 img.src=URL.createObjectURL(file);}
 function pickSignupAvatar(e){let f=e.target.files[0];if(!f)return;
@@ -459,8 +517,7 @@ market:$('market').value,category:$('sellerCat').value,
 avatar_url:pendingAvatar||profile?.avatar_url||null};
 let {error}=await sb.from('profiles').upsert(row);
 if(error&&String(error.message).includes('avatar_url')){
-delete row.avatar_url;
-let r=await sb.from('profiles').upsert(row);error=r.error;}
+delete row.avatar_url;let r=await sb.from('profiles').upsert(row);error=r.error;}
 return error;}
 async function submitAuth(){
 $('authMsg').textContent='Please wait...';
@@ -469,7 +526,6 @@ let email=emailFromPhone(),pass=$('pass').value,res;
 if(mode=='signup'){
 res=await sb.auth.signUp({email,password:pass});
 if(res.error&&/already|registered|exists/i.test(res.error.message)){
-$('authMsg').textContent='Already registered. Logging you in...';
 res=await sb.auth.signInWithPassword({email,password:pass});}
 }else res=await sb.auth.signInWithPassword({email,password:pass});
 if(res.error)return $('authMsg').textContent=
@@ -492,11 +548,7 @@ let {data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
 profile=data||null;updateHeader();}
 async function loadProfile(){
 if(!user){profileTap();return}
-await getProfile();
-if(!profile){
-$('profileBox').innerHTML=`<div class="box" style="text-align:center">
-<h3>Finish your profile</h3>
-<button class="main" onclick="show('auth');authMode('signup')">Complete Profile</button></div>`;return}
+await getProfile();if(!profile)return;
 let mine=products.filter(p=>p.seller_id==user.id);
 let col=profile.role=='seller'?'seller_id':'buyer_id';
 let {data:orders}=await sb.from('orders').select('*').eq(col,user.id)
@@ -516,7 +568,7 @@ WhatsApp: ${profile.whatsapp||''}</div></div>
 <div><b>${orders.length}</b>${profile.role=='seller'?'Orders Received':'Orders Placed'}</div></div>`;
 updateHeader();
 $('sellerDash').style.display=profile.role=='seller'?'block':'none';
-$('ordersTitle').textContent=profile.role=='seller'?'Orders Received / Recent Sales':'My Purchases';
+$('ordersTitle').textContent=profile.role=='seller'?'Orders Received':'My Purchases';
 $('myProducts').innerHTML=mine.map((p,i)=>card(p,true,i)).join('')||'No products yet';
 $('myOrders').innerHTML=orders.map(o=>
 `<div class="box"><b>${o.items}</b><br>UGX ${Number(o.total).toLocaleString()} • ${o.status}
@@ -524,9 +576,9 @@ $('myOrders').innerHTML=orders.map(o=>
 ||'<div class="box">No orders yet</div>';}
 function uploadAvatar(e){let f=e.target.files[0];if(!f)return;
 compressPhoto(f,256,async url=>{
-profile.avatar_url=url;pendingAvatar=url;updateHeader();toast('Updating photo...');
+profile.avatar_url=url;pendingAvatar=url;updateHeader();
 let {error}=await sb.from('profiles').update({avatar_url:url}).eq('id',user.id);
-if(error){toast(error.message);return}
+if(error)return toast(error.message);
 await getProfile();loadProfile();load();toast('Profile photo updated');});}
 function editProduct(id){let p=products.find(x=>x.id==id);editingId=id;
 $('productFormTitle').textContent='Edit Product';
@@ -572,12 +624,17 @@ $('cres').textContent=`${$('amt').value} ${$('from').value} = ${Math.round(r).to
 let opts=ALL_CATS.map(c=>`<option>${c}</option>`).join('');
 $('sellerCat').innerHTML=opts;$('pCat').innerHTML=opts;
 renderCats();updateHeader();
+history.replaceState({page:'home'},'','#home');
 let start=Date.now();
 let {data}=await sb.auth.getSession();user=data.session?.user||null;
 await getProfile();await load();initCurr();
+let params=new URLSearchParams(location.search);
 let wait=Math.max(0,2100-(Date.now()-start));
 setTimeout(()=>{$('splash').classList.add('hide');
-setTimeout(()=>$('splash').remove(),600);},wait);
+setTimeout(()=>{$('splash').remove();
+if(params.get('shop'))openShop(params.get('shop'));
+if(params.get('product'))openProduct(Number(params.get('product')));
+},600);},wait);
 })();
 </script>
 </body></html>
